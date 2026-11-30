@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>乘譽國際 WordPress 後台操作示意 ‹ 乘譽國際有限公司 — WordPress</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background-color: #f0f0f1;
+      color: #1d2327;
+    }
+    .wp-sidebar {
+      background-color: #1d2327;
+      color: #f0f0f1;
+    }
+    .wp-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      color: #c3c4c7;
+      transition: background-color 0.15s, color 0.15s;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+    }
+    .wp-nav-item:hover {
+      background-color: #191e23;
+      color: #72aee6;
+    }
+    .wp-nav-item.active {
+      background-color: #2271b1;
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .wp-card {
+      background: #ffffff;
+      border: 1px solid #c3c4c7;
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+    }
+    .wp-btn-primary {
+      background-color: #2271b1;
+      border: 1px solid #2271b1;
+      color: #ffffff;
+      border-radius: 3px;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+      transition: background-color 0.15s;
+    }
+    .wp-btn-primary:hover {
+      background-color: #135e96;
+    }
+    .wp-btn-secondary {
+      background-color: #f6f7f7;
+      border: 1px solid #2271b1;
+      color: #2271b1;
+      border-radius: 3px;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 14px;
+    }
+    .wp-btn-secondary:hover {
+      background-color: #f0f0f1;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- WordPress Top Admin Bar -->
+  <header class="h-10 bg-[#1d2327] text-[#c3c4c7] text-xs flex items-center justify-between px-3 sm:px-4 sticky top-0 z-40 border-b border-black/40">
+    <div class="flex items-center gap-4">
+      <button onclick="toggleWpSidebar()" class="md:hidden text-white p-1" aria-label="開啟選單">☰</button>
+      <div class="flex items-center gap-2 font-semibold text-white">
+        <span class="w-5 h-5 rounded-full bg-white text-[#1d2327] font-bold flex items-center justify-center text-[11px]">W</span>
+        <span>乘譽國際有限公司</span>
+      </div>
+      <a href="index.html" target="_blank" class="hidden sm:inline-flex items-center gap-1 hover:text-[#72aee6] transition-colors">
+        <span>↗ 前往官網前台</span>
+      </a>
+      <button onclick="switchTab('new-post')" class="hidden sm:inline-flex items-center gap-1 hover:text-[#72aee6] transition-colors">
+        <span>＋ 新增文章</span>
+      </button>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 text-[11px] border border-amber-400/30">互動操作示意</span>
+      <span class="hidden sm:inline text-slate-300">您好，客服人員 (EverRepute_CS)</span>
+    </div>
+  </header>
+
+  <div class="flex flex-1 min-h-0">
+    <!-- WordPress Left Admin Sidebar -->
+    <aside id="wp-sidebar" class="wp-sidebar w-52 shrink-0 hidden md:block select-none pt-2">
+      <nav class="space-y-0.5">
+        <button onclick="switchTab('dashboard')" data-tab="dashboard" class="wp-nav-item active">
+          <span>📊</span><span>控制台</span>
+        </button>
+        <div class="border-t border-white/10 my-2"></div>
+        <button onclick="switchTab('posts')" data-tab="posts" class="wp-nav-item">
+          <span>📌</span><span>文章（開課與公告）</span>
+        </button>
+        <button onclick="switchTab('new-post')" data-tab="new-post" class="wp-nav-item pl-9 text-xs">
+          <span>＋ 新增公告／課程</span>
+        </button>
+        <button onclick="switchTab('inquiries')" data-tab="inquiries" class="wp-nav-item justify-between">
+          <span class="flex items-center gap-2.5"><span>✉️</span><span>客戶諮詢紀錄</span></span>
+          <span id="unread-badge" class="px-1.5 py-0.5 rounded-full bg-[#d63638] text-white text-[10px] font-bold">2</span>
+        </button>
+        <div class="border-t border-white/10 my-2"></div>
+        <button onclick="switchTab('customizer')" data-tab="customizer" class="wp-nav-item">
+          <span>🎨</span><span>外觀 → 企業資訊設定</span>
+        </button>
+      </nav>
+
+      <div class="mx-3 mt-8 p-3 rounded bg-white/5 border border-white/10 text-[11px] text-slate-400 leading-relaxed">
+        <p class="text-slate-200 font-semibold mb-1">💡 客服日常只會用到：</p>
+        <p>1. 文章（發開課公告）</p>
+        <p>2. 客戶諮詢紀錄（看留言）</p>
+        <p>3. 企業資訊（改電話/LINE）</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Area -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 overflow-y-auto">
+
+      <!-- TAB 1: DASHBOARD -->
+      <section id="tab-dashboard" class="tab-panel space-y-6 max-w-5xl">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h1 class="text-2xl font-normal text-[#1d2327]">控制台</h1>
+          <a href="index.html" target="_blank" class="wp-btn-secondary">檢視乘譽新版官網 ↗</a>
+        </div>
+
+        <!-- Welcome Box -->
+        <div class="wp-card p-6 border-l-4 border-l-[#2271b1]">
+          <h2 class="text-lg font-bold text-[#1d2327]">歡迎使用乘譽國際有限公司 WordPress 管理後台！</h2>
+          <p class="text-sm text-slate-600 mt-1">
+            這是客服同仁日常管理官網的實際操作畫面示意。您可以直接點擊下方按鈕試用「新增課程公告」、「查閱客戶諮詢」或「修改公司聯絡資訊」。
+          </p>
+          <div class="mt-4 flex flex-wrap gap-3">
+            <button onclick="switchTab('new-post')" class="wp-btn-primary">＋ 試試新增一則開課公告</button>
+            <button onclick="switchTab('inquiries')" class="wp-btn-secondary">查看客戶諮詢紀錄 (3)</button>
+            <button onclick="switchTab('customizer')" class="wp-btn-secondary">修改電話／LINE@ 設定</button>
+          </div>
+        </div>
+
+        <!-- Summary Widgets -->
+        <div class="grid md:grid-cols-2 gap-6">
+          <div class="wp-card">
+            <div class="px-4 py-3 border-b border-[#c3c4c7] font-semibold text-sm">網站概況</div>
+            <div class="p-4 grid grid-cols-2 gap-4 text-sm">
+              <div class="p-3 bg-slate-50 border border-slate-200">
+                <p class="text-xs text-slate-500">已發佈公告／課程</p>
+                <p id="stat-posts" class="text-2xl font-bold text-[#2271b1] mt-1">3 篇</p>
+              </div>
+              <div class="p-3 bg-slate-50 border border-slate-200">
+                <p class="text-xs text-slate-500">客戶線上諮詢紀錄</p>
+                <p id="stat-inquiries" class="text-2xl font-bold text-[#d63638] mt-1">3 筆</p>
+              </div>
+              <div class="col-span-2 text-xs text-slate-500 pt-1">
+                目前啟用主題：<strong class="text-slate-700">Ever Repute Corporate (乘譽國際企業官網主題 v1.0)</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="wp-card">
+            <div class="px-4 py-3 border-b border-[#c3c4c7] font-semibold text-sm">最近收到的客戶諮詢</div>
+            <div class="divide-y divide-slate-200 text-xs">
+              <div onclick="switchTab('inquiries')" class="p-3.5 hover:bg-slate-50 cursor-pointer flex items-center justify-between">
+                <div>
+                  <span class="px-1.5 py-0.5 bg-red-100 text-red-700 font-bold rounded mr-1.5">未回覆</span>
+                  <strong class="text-slate-800">[UN 紙箱及包裝] 王先生 (台積化材協力廠)</strong>
+                </div>
+                <span class="text-slate-400">10 分鐘前</span>
+              </div>
+              <div onclick="switchTab('inquiries')" class="p-3.5 hover:bg-slate-50 cursor-pointer flex items-center justify-between">
+                <div>
+                  <span class="px-1.5 py-0.5 bg-red-100 text-red-700 font-bold rounded mr-1.5">未回覆</span>
+                  <strong class="text-slate-800">[IATA DGR 課程] 林小姐 (某空運承攬)</strong>
+                </div>
+                <span class="text-slate-400">2 小時前</span>
+              </div>
+              <div onclick="switchTab('inquiries')" class="p-3.5 hover:bg-slate-50 cursor-pointer flex items-center justify-between">
+                <div>
+                  <span class="px-1.5 py-0.5 bg-emerald-100 text-emerald-700 font-bold rounded mr-1.5">已回覆</span>
+                  <strong class="text-slate-800">[鋰電池運送] 鄭副理 (無人機科技)</strong>
+                </div>
+                <span class="text-slate-400">昨天</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: POSTS LIST -->
+      <section id="tab-posts" class="tab-panel hidden space-y-4 max-w-5xl">
+        <div class="flex flex-wrap items-center gap-3">
+          <h1 class="text-2xl font-normal text-[#1d2327]">文章（即時資訊與開課公告）</h1>
+          <button onclick="switchTab('new-post')" class="wp-btn-secondary">新增文章</button>
+        </div>
+        <p class="text-xs text-slate-600">在此發佈或修改的文章，會**自動同步顯示**在官網首頁的「即時資訊與開課公告」區塊。</p>
+
+        <div class="wp-card overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-[#c3c4c7] bg-white text-slate-700">
+                <th class="py-2.5 px-4 font-semibold">標題</th>
+                <th class="py-2.5 px-4 font-semibold">分類</th>
+                <th class="py-2.5 px-4 font-semibold">發佈日期</th>
+                <th class="py-2.5 px-4 font-semibold text-right">操作</th>
+              </tr>
+            </thead>
+            <tbody id="posts-tbody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 3: NEW POST EDITOR -->
+      <section id="tab-new-post" class="tab-panel hidden space-y-5 max-w-4xl">
+        <div class="flex items-center justify-between">
+          <h1 class="text-2xl font-normal text-[#1d2327]">新增文章（開課／法規公告）</h1>
+          <button onclick="switchTab('posts')" class="text-xs text-[#2271b1] hover:underline">← 返回文章列表</button>
+        </div>
+
+        <form onsubmit="publishDemoPost(event)" class="grid lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-8 space-y-4">
+            <div class="wp-card p-5 space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">文章標題 *</label>
+                <input id="np-title" type="text" required placeholder="例如：2027 年 3 月 IATA 鋰電池空運法規實務班開放報名" class="w-full px-3 py-2 text-base font-medium border border-[#8c8f94] rounded-sm focus:border-[#2271b1] outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">公告內容（可貼上報名表單連結、上課時間與費用）*</label>
+                <textarea id="np-content" rows="7" required placeholder="輸入課程簡介、開課時間、地點與報名方式..." class="w-full px-3 py-2 text-sm border border-[#8c8f94] rounded-sm focus:border-[#2271b1] outline-none"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-4 space-y-4">
+            <div class="wp-card">
+              <div class="px-4 py-2.5 border-b border-[#c3c4c7] font-semibold text-xs">發佈設定</div>
+              <div class="p-4 space-y-4 text-xs">
+                <div>
+                  <label class="block font-semibold text-slate-700 mb-1">文章分類（會顯示在首頁標籤）</label>
+                  <select id="np-cat" class="w-full px-2.5 py-2 border border-[#8c8f94] rounded-sm bg-white">
+                    <option value="最新法規">最新法規</option>
+                    <option value="證照課程">證照課程</option>
+                    <option value="企業專班">企業專班</option>
+                    <option value="公司公告">公司公告</option>
+                  </select>
+                </div>
+                <div class="pt-3 border-t border-slate-200 flex items-center justify-between">
+                  <span class="text-slate-500">狀態：立即公開</span>
+                  <button type="submit" class="wp-btn-primary">發佈文章</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+      </section>
+
+      <!-- TAB 4: CUSTOMER INQUIRIES -->
+      <section id="tab-inquiries" class="tab-panel hidden space-y-4 max-w-5xl">
+        <h1 class="text-2xl font-normal text-[#1d2327]">客戶諮詢紀錄</h1>
+        <p class="text-xs text-slate-600">客戶在官網送出聯絡表單後，除了自動寄信到 <span class="font-mono">sales@everrepute.com.tw</span>，系統也會同步留存紀錄於此，防止漏信。</p>
+
+        <div id="inquiries-list" class="space-y-3"></div>
+      </section>
+
+      <!-- TAB 5: CUSTOMIZER (COMPANY INFO) -->
+      <section id="tab-customizer" class="tab-panel hidden space-y-5 max-w-5xl">
+        <h1 class="text-2xl font-normal text-[#1d2327]">外觀 → 自訂 → 乘譽企業聯絡資訊設定</h1>
+        <p class="text-xs text-slate-600">免寫任何程式碼，修改後按下「發佈儲存」，全站頂部資訊列、聯絡頁面與頁尾將自動同步更新。</p>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-start">
+          <form onsubmit="saveCustomizer(event)" class="lg:col-span-6 wp-card p-5 space-y-4 text-xs">
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">公司正式 Logo</label>
+              <div class="p-3 border border-dashed border-slate-300 bg-slate-50 flex items-center justify-between">
+                <span class="text-slate-500">目前使用：預設 GoER 企業標誌</span>
+                <button type="button" onclick="alert('正式 WordPress 後台可直接點此從電腦上傳公司 PNG/SVG Logo！')" class="wp-btn-secondary text-xs py-1 px-2.5">選取標誌圖片</button>
+              </div>
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">聯絡電話</label>
+              <input id="c-phone" type="text" value="+886-3-321-2151" oninput="updateLivePreview()" class="w-full px-3 py-2 border border-[#8c8f94] rounded-sm" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">公司傳真</label>
+              <input id="c-fax" type="text" value="+886-3-321-2002" oninput="updateLivePreview()" class="w-full px-3 py-2 border border-[#8c8f94] rounded-sm" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">收件與聯絡信箱</label>
+              <input id="c-email" type="email" value="sales@everrepute.com.tw" oninput="updateLivePreview()" class="w-full px-3 py-2 border border-[#8c8f94] rounded-sm" />
+            </div>
+            <div>
+              <label class="block font-semibold text-slate-700 mb-1">公司地址（繁中）</label>
+              <input id="c-addr" type="text" value="33859 桃園市蘆竹區南崁路一段83號12樓-4" oninput="updateLivePreview()" class="w-full px-3 py-2 border border-[#8c8f94] rounded-sm" />
+            </div>
+            <div class="pt-2 flex items-center justify-between">
+              <span id="customizer-saved" class="text-emerald-700 font-semibold hidden">✓ 已儲存並同步至前台！</span>
+              <button type="submit" class="wp-btn-primary ml-auto">發佈儲存</button>
+            </div>
+          </form>
+
+          <!-- Live Mini Preview -->
+          <div class="lg:col-span-6 wp-card overflow-hidden">
+            <div class="px-4 py-2.5 bg-slate-100 border-b border-[#c3c4c7] text-xs font-semibold text-slate-600">
+              右側即時預覽（修改左側欄位立即生效）
+            </div>
+            <div class="bg-[#091a30] text-white p-6 space-y-4">
+              <div class="pb-3 border-b border-white/15">
+                <p class="text-[10px] tracking-[0.2em] text-sky-300 uppercase font-bold">TAIWAN HEADQUARTERS</p>
+                <p class="text-lg font-bold mt-1">乘譽國際有限公司</p>
+              </div>
+              <div class="space-y-2.5 text-xs">
+                <p><span class="text-slate-400">地址：</span><span id="prev-addr">33859 桃園市蘆竹區南崁路一段83號12樓-4</span></p>
+                <p><span class="text-slate-400">電話：</span><span id="prev-phone" class="font-mono">+886-3-321-2151</span></p>
+                <p><span class="text-slate-400">傳真：</span><span id="prev-fax" class="font-mono">+886-3-321-2002</span></p>
+                <p><span class="text-slate-400">信箱：</span><span id="prev-email" class="font-mono">sales@everrepute.com.tw</span></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <script>
+    const posts = [
+      { id: 1, title: '報名表：2027 最新鋰電池規定 & DGR 更新', cat: '最新法規', date: '2026-11-13' },
+      { id: 2, title: '2026~2027 IATA CBTA DGR 課程開始報名！', cat: '證照課程', date: '2026-09-14' },
+      { id: 3, title: '賴老師開課啦！危險品運輸實務與企業內訓', cat: '企業專班', date: '2026-09-14' }
+    ];
+
+    const inquiries = [
+      {
+        id: 101, status: 'unread', time: '2026-11-30 14:22',
+        service: 'UN 紙箱及 UN 包裝服務', name: '王志明', company: '台灣先進半導體化材股份有限公司',
+        phone: '03-578-9900', email: 'wang@semi-chem.com.tw',
+        message: '您好，下週預計空運 12 箱 Class 8 腐蝕性顯影液（PG II）至美國亞利桑那州，需要 UN 4G 認證紙箱與現場封裝＋DGD 申報報價，謝謝！'
+      },
+      {
+        id: 102, status: 'unread', time: '2026-11-30 11:05',
+        service: 'IATA DGR / CBTA 訓練課程報名', name: '林佳穎', company: '環球國際空運承攬有限公司',
+        phone: '02-2715-8821', email: 'lin.cy@global-air.com.tw',
+        message: '請問 2027 最新鋰電池規定更新課程，我們部門有 4 位同仁想報名，是否有團體報名優惠？'
+      },
+      {
+        id: 103, status: 'done', time: '2026-11-29 16:40',
+        service: '鋰電池／電動自行車／無人機運送', name: '鄭副理', company: '翔宇無人機科技',
+        phone: '0918-223-456', email: 'cheng@skyuav.tw',
+        message: '預計明年 1 月寄送 2 台工業無人機含 350Wh 電池赴德國參展，想先確認 UN38.3 文件與空運規範。'
+      }
+    ];
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const target = document.getElementById('tab-' + tabId);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.wp-nav-item').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === tabId);
+      });
+      if (window.innerWidth < 768) {
+        document.getElementById('wp-sidebar').classList.add('hidden');
+      }
+    }
+
+    function toggleWpSidebar() {
+      const sb = document.getElementById('wp-sidebar');
+      sb.classList.toggle('hidden');
+      sb.classList.toggle('fixed');
+      sb.classList.toggle('inset-y-10');
+      sb.classList.toggle('left-0');
+      sb.classList.toggle('z-30');
+    }
+
+    function renderPosts() {
+      document.getElementById('stat-posts').textContent = posts.length + ' 篇';
+      document.getElementById('posts-tbody').innerHTML = posts.map(p => `
+        <tr class="hover:bg-slate-50">
+          <td class="py-3 px-4 font-semibold text-[#2271b1]">${p.title}</td>
+          <td class="py-3 px-4"><span class="px-2 py-0.5 bg-slate-100 border border-slate-200 text-slate-700 text-xs">${p.cat}</span></td>
+          <td class="py-3 px-4 font-mono text-slate-500 text-xs">${p.date}</td>
+          <td class="py-3 px-4 text-right space-x-2 text-xs">
+            <button onclick="deletePost(${p.id})" class="text-red-600 hover:underline">移至垃圾桶</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function publishDemoPost(e) {
+      e.preventDefault();
+      const title = document.getElementById('np-title').value.trim();
+      const cat = document.getElementById('np-cat').value;
+      const today = new Date().toISOString().slice(0, 10);
+      posts.unshift({ id: Date.now(), title, cat, date: today });
+      renderPosts();
+      e.target.reset();
+      switchTab('posts');
+    }
+
+    function deletePost(id) {
+      const idx = posts.findIndex(p => p.id === id);
+      if (idx >= 0) { posts.splice(idx, 1); renderPosts(); }
+    }
+
+    function renderInquiries() {
+      const unread = inquiries.filter(i => i.status === 'unread').length;
+      const badge = document.getElementById('unread-badge');
+      badge.textContent = unread;
+      badge.classList.toggle('hidden', unread === 0);
+      document.getElementById('stat-inquiries').textContent = inquiries.length + ' 筆';
+
+      document.getElementById('inquiries-list').innerHTML = inquiries.map(item => `
+        <div class="wp-card p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 text-[11px] font-bold rounded ${item.status === 'unread' ? 'bg-red-100 text-red-700' : 'bg-emerald-100 text-emerald-700'}">
+                ${item.status === 'unread' ? '待回覆' : '已回覆'}
+              </span>
+              <span class="text-sm font-bold text-[#1d2327]">[${item.service}] ${item.name} — ${item.company}</span>
+            </div>
+            <span class="text-xs font-mono text-slate-400">${item.time}</span>
+          </div>
+          <p class="text-sm text-slate-700 leading-relaxed bg-slate-50 p-3.5 border border-slate-200">${item.message}</p>
+          <div class="flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+            <div class="space-x-4 font-mono">
+              <span>TEL: ${item.phone}</span>
+              <span>Email: ${item.email}</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <a href="mailto:${item.email}?subject=回覆乘譽國際官網諮詢" class="wp-btn-secondary py-1 px-3 text-xs">直接回信</a>
+              ${item.status === 'unread'
+                ? `<button onclick="markDone(${item.id})" class="wp-btn-primary py-1 px-3 text-xs">標記為已回覆</button>`
+                : `<span class="text-emerald-700 font-semibold">✓ 已完成跟進</span>`
+              }
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function markDone(id) {
+      const target = inquiries.find(i => i.id === id);
+      if (target) { target.status = 'done'; renderInquiries(); }
+    }
+
+    function updateLivePreview() {
+      document.getElementById('prev-phone').textContent = document.getElementById('c-phone').value;
+      document.getElementById('prev-fax').textContent = document.getElementById('c-fax').value;
+      document.getElementById('prev-email').textContent = document.getElementById('c-email').value;
+      document.getElementById('prev-addr').textContent = document.getElementById('c-addr').value;
+      document.getElementById('customizer-saved').classList.add('hidden');
+    }
+
+    function saveCustomizer(e) {
+      e.preventDefault();
+      document.getElementById('customizer-saved').classList.remove('hidden');
+    }
+
+    renderPosts();
+    renderInquiries();
+  </script>
+</body>
+</html>
