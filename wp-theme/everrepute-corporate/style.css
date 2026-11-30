@@ -1,0 +1,61 @@
+/*
+Theme Name: Ever Repute Corporate (乘譽國際企業官網主題)
+Theme URI: https://www.everrepute.com.tw/
+Author: Ever Repute Digital Team
+Description: 專為乘譽國際有限公司 (Ever Repute Co., LTD., GoER) 打造的跨國企業級 WordPress 佈景主題。內建繁體中文／英文雙語切換、最新消息與開課公告後台連動、客戶諮詢表單自動寄信與後台紀錄，以及企業聯絡資訊自訂面板。
+Version: 1.0.0
+Requires at least: 6.0
+Tested up to: 6.7
+Requires PHP: 7.4
+Text Domain: everrepute
+*/
+
+body {
+  font-family: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #0f172a;
+  background-color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+}
+
+.nav-scrolled {
+  box-shadow: 0 4px 20px rgba(9, 26, 48, 0.08);
+}
+
+.matrix-cell {
+  position: relative;
+  transition: background-color 0.2s ease;
+}
+
+.matrix-cell::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background-color: transparent;
+  transition: background-color 0.2s ease;
+}
+
+.matrix-cell:hover {
+  background-color: #f8fafc;
+}
+
+.matrix-cell:hover::before {
+  background-color: #005ea8;
+}
+
+.filter-tab.active {
+  color: #091a30;
+  border-bottom-color: #005ea8;
+  font-weight: 700;
+}
+
+.fade-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
