@@ -7,623 +7,607 @@
   <meta name="description" content="乘譽國際 (Ever Repute, GoER) 成立於2015年，為國際航空公司指定之危險物品授權處理公司，提供UN紙箱包裝、危險物品申報(DGD)、鋰電池空海運、SDS編寫及IATA DGR專業培訓。" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     body {
-      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Inter", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, sans-serif;
       color: #0f172a;
       background-color: #ffffff;
       -webkit-font-smoothing: antialiased;
     }
 
-    .hero-bg {
-      background: linear-gradient(135deg, #07172b 0%, #0d2747 52%, #0a345c 100%);
+    /* Full-bleed corporate aviation hero with disciplined left-to-right navy gradient */
+    .hero-aviation {
+      background-image:
+        linear-gradient(95deg, rgba(6, 19, 36, 0.94) 0%, rgba(9, 26, 48, 0.84) 46%, rgba(9, 26, 48, 0.35) 100%),
+        url('assets/hero-cargo.jpg');
+      background-size: cover;
+      background-position: center 55%;
       position: relative;
-      overflow: hidden;
     }
 
-    .hero-bg::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        radial-gradient(circle at 82% 24%, rgba(0, 163, 224, 0.18) 0%, transparent 48%),
-        radial-gradient(circle at 14% 82%, rgba(232, 150, 17, 0.10) 0%, transparent 42%);
-      pointer-events: none;
-    }
-
-    .navy-section {
-      background: linear-gradient(180deg, #0a1e36 0%, #0d2645 100%);
+    @media (max-width: 1024px) {
+      .hero-aviation {
+        background-image:
+          linear-gradient(180deg, rgba(6, 19, 36, 0.90) 0%, rgba(9, 26, 48, 0.84) 65%, rgba(6, 19, 36, 0.94) 100%),
+          url('assets/hero-cargo.jpg');
+      }
     }
 
     .nav-scrolled {
-      background-color: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      box-shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+      box-shadow: 0 4px 20px rgba(9, 26, 48, 0.08);
     }
 
-    .service-card {
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease;
+    /* Architectural service matrix cell hover */
+    .matrix-cell {
+      position: relative;
+      transition: background-color 0.2s ease;
+    }
+    .matrix-cell::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background-color: transparent;
+      transition: background-color 0.2s ease;
+    }
+    .matrix-cell:hover {
+      background-color: #f8fafc;
+    }
+    .matrix-cell:hover::before {
+      background-color: #005ea8;
     }
 
-    .service-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 18px 36px -12px rgba(11, 31, 58, 0.14);
-      border-color: #0077c8;
-    }
-
-    .filter-btn.active {
-      background-color: #0b1f3a;
-      color: #ffffff;
-      border-color: #0b1f3a;
+    .filter-tab.active {
+      color: #091a30;
+      border-bottom-color: #005ea8;
+      font-weight: 700;
     }
 
     .fade-in {
-      animation: fadeIn 0.35s ease-out forwards;
+      animation: fadeIn 0.3s ease-out forwards;
     }
 
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
-    }
-
-    ::-webkit-scrollbar {
-      width: 8px;
-      height: 8px;
-    }
-    ::-webkit-scrollbar-track {
-      background: #f1f5f9;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
-      border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
     }
   </style>
 </head>
-<body class="bg-white text-slate-900 selection:bg-sky-100 selection:text-sky-900">
+<body class="bg-white text-slate-900 selection:bg-sky-100 selection:text-sky-950">
 
-  <!-- Sticky Corporate Header -->
-  <header id="main-header" class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200/80 transition-all duration-300">
+  <!-- TOP CORPORATE UTILITY BAR -->
+  <div class="bg-[#061324] text-slate-300 text-xs border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-10 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-6 overflow-x-auto whitespace-nowrap">
+        <span class="hidden sm:inline-flex items-center gap-1.5 text-slate-300">
+          <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <span data-i18n="top_hq">台灣桃園總部・鄰近桃園國際機場 (TPE)</span>
+        </span>
+        <a href="tel:+88633212151" class="inline-flex items-center gap-1.5 hover:text-white transition-colors">
+          <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+          <span>+886-3-321-2151</span>
+        </a>
+        <a href="mailto:sales@everrepute.com.tw" class="hidden md:inline-flex items-center gap-1.5 hover:text-white transition-colors">
+          <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+          <span>sales@everrepute.com.tw</span>
+        </a>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <span class="hidden lg:inline text-slate-400" data-i18n="top_cert">國際航空公司指定危險品授權處理</span>
+        <span class="hidden lg:inline text-slate-600">|</span>
+        <div class="flex items-center gap-1 font-medium">
+          <button id="btn-zh" onclick="applyLanguage('zh')" class="px-1.5 py-0.5 text-white font-bold">繁中</button>
+          <span class="text-slate-600">/</span>
+          <button id="btn-en" onclick="applyLanguage('en')" class="px-1.5 py-0.5 text-slate-400 hover:text-white transition-colors">EN</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CORPORATE HEADER -->
+  <header id="main-header" class="sticky top-0 z-40 bg-white border-b border-slate-200 transition-shadow duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-20">
-        <!-- Brand Logo -->
-        <a href="#top" class="flex items-center gap-3 group">
-          <div class="w-10 h-10 rounded-lg bg-[#0b1f3a] flex items-center justify-center shadow-sm group-hover:bg-[#0077c8] transition-colors">
+        <!-- Brand Mark -->
+        <a href="#top" class="flex items-center gap-3.5 group">
+          <div class="w-10 h-10 bg-[#091a30] flex items-center justify-center group-hover:bg-[#005ea8] transition-colors">
             <svg class="w-6 h-6 text-white" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-              <path d="M16 3L28 10V22L16 29L4 22V10L16 3Z" stroke="currentColor" stroke-width="2" />
-              <path d="M16 3V29M4 10L28 22M28 10L4 22" stroke="#38bdf8" stroke-width="1.4" stroke-opacity="0.7" />
-              <rect x="12.5" y="12.5" width="7" height="7" transform="rotate(45 16 16)" fill="#f59e0b" />
+              <path d="M16 3L28 10V22L16 29L4 22V10L16 3Z" stroke="currentColor" stroke-width="1.8" />
+              <path d="M16 3V29M4 10L28 22M28 10L4 22" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.65" />
+              <rect x="13" y="13" width="6" height="6" transform="rotate(45 16 16)" fill="#c88a1e" />
             </svg>
           </div>
-          <div>
-            <div class="flex items-baseline gap-1.5">
-              <span class="text-lg font-bold tracking-tight text-[#0b1f3a]" data-i18n="brand_name">乘譽國際</span>
-              <span class="text-[11px] font-semibold tracking-widest text-[#0077c8] uppercase">GoER</span>
+          <div class="border-l border-slate-200 pl-3.5">
+            <div class="flex items-baseline gap-2">
+              <span class="text-lg font-bold tracking-tight text-[#091a30]" data-i18n="brand_name">乘譽國際</span>
+              <span class="text-[11px] font-bold tracking-[0.18em] text-[#005ea8] uppercase">GoER</span>
             </div>
-            <p class="text-[11px] text-slate-500 tracking-wide -mt-0.5">EVER REPUTE Co., LTD.</p>
+            <p class="text-[10px] text-slate-500 tracking-[0.12em] uppercase mt-0.5">EVER REPUTE Co., LTD.</p>
           </div>
         </a>
 
         <!-- Desktop Navigation -->
         <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-700" aria-label="Main Navigation">
+          <a href="#solutions" class="hover:text-[#005ea8] transition-colors" data-i18n="nav_solutions">企業解決方案</a>
           <div class="relative group">
-            <a href="#services" class="flex items-center gap-1 py-2 hover:text-[#0077c8] transition-colors">
+            <a href="#services" class="flex items-center gap-1 py-2 hover:text-[#005ea8] transition-colors">
               <span data-i18n="nav_services">服務項目</span>
-              <svg class="w-4 h-4 text-slate-400 group-hover:text-[#0077c8] transition-transform group-hover:rotate-180" viewBox="0 0 20 20" fill="currentColor">
+              <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-[#005ea8] transition-transform group-hover:rotate-180" viewBox="0 0 20 20" fill="currentColor">
                 <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
               </svg>
             </a>
             <div class="absolute left-0 top-full pt-2 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
-              <div class="bg-white rounded-xl shadow-xl border border-slate-200/90 py-2 overflow-hidden">
-                <a href="#services" onclick="filterServices('transport')" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#0077c8]" data-i18n="dd_transport">危險品運送與 DGD 申報</a>
-                <a href="#services" onclick="filterServices('packaging')" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#0077c8]" data-i18n="dd_packaging">UN 紙箱包裝與操作標籤</a>
-                <a href="#services" onclick="filterServices('transport')" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#0077c8]" data-i18n="dd_lithium">鋰電池／電動載具運輸</a>
-                <a href="#services" onclick="filterServices('training')" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#0077c8]" data-i18n="dd_training">IATA DGR 訓練與 SDS 編寫</a>
+              <div class="bg-white shadow-xl border border-slate-200 py-1.5">
+                <a href="#services" onclick="filterServices('transport')" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#005ea8]" data-i18n="dd_transport">危險品運送與 DGD 申報</a>
+                <a href="#services" onclick="filterServices('packaging')" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#005ea8]" data-i18n="dd_packaging">UN 紙箱包裝與操作標籤</a>
+                <a href="#services" onclick="filterServices('transport')" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#005ea8]" data-i18n="dd_lithium">鋰電池／電動載具運輸</a>
+                <a href="#services" onclick="filterServices('training')" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#005ea8]" data-i18n="dd_training">IATA DGR 訓練與 SDS 編寫</a>
               </div>
             </div>
           </div>
-          <a href="#news" class="hover:text-[#0077c8] transition-colors" data-i18n="nav_news">即時資訊</a>
-          <a href="#about" class="hover:text-[#0077c8] transition-colors" data-i18n="nav_about">關於乘譽</a>
-          <a href="#testimonials" class="hover:text-[#0077c8] transition-colors" data-i18n="nav_cases">合作迴響</a>
-          <a href="#contact" class="px-5 py-2.5 rounded-lg bg-[#0077c8] text-white font-semibold hover:bg-[#005fa3] transition-colors shadow-sm" data-i18n="nav_contact">聯絡乘譽</a>
-          <button id="lang-toggle" onclick="toggleLanguage()" class="text-xs font-semibold px-2.5 py-1.5 rounded border border-slate-300 text-slate-600 hover:border-[#0077c8] hover:text-[#0077c8] transition-colors">
-            EN
-          </button>
+          <a href="#about" class="hover:text-[#005ea8] transition-colors" data-i18n="nav_about">關於乘譽</a>
+          <a href="#news" class="hover:text-[#005ea8] transition-colors" data-i18n="nav_news">法規與開課</a>
+          <a href="#contact" class="px-5 py-2.5 bg-[#091a30] hover:bg-[#005ea8] text-white text-xs font-semibold tracking-wider uppercase transition-colors" data-i18n="nav_contact">聯絡乘譽</a>
         </nav>
 
         <!-- Mobile Menu Button -->
-        <div class="flex md:hidden items-center gap-2">
-          <button onclick="toggleLanguage()" class="lang-toggle-mobile text-xs font-semibold px-2 py-1 rounded border border-slate-300 text-slate-600">EN</button>
-          <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="p-2 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="Menu">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
-        </div>
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2 text-slate-700 hover:bg-slate-100" aria-label="Menu">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
       </div>
     </div>
 
     <!-- Mobile Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-2 shadow-lg">
-      <a href="#services" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50" data-i18n="nav_services">服務項目</a>
-      <a href="#news" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50" data-i18n="nav_news">即時資訊</a>
-      <a href="#about" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50" data-i18n="nav_about">關於乘譽</a>
-      <a href="#testimonials" onclick="closeMobileMenu()" class="block px-3 py-2 rounded-lg text-sm font-medium text-slate-700 hover:bg-slate-50" data-i18n="nav_cases">合作迴響</a>
-      <a href="#contact" onclick="closeMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-center bg-[#0077c8] text-white" data-i18n="nav_contact">聯絡乘譽</a>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-1.5 shadow-lg">
+      <a href="#solutions" onclick="closeMobileMenu()" class="block px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50" data-i18n="nav_solutions">企業解決方案</a>
+      <a href="#services" onclick="closeMobileMenu()" class="block px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50" data-i18n="nav_services">服務項目</a>
+      <a href="#about" onclick="closeMobileMenu()" class="block px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50" data-i18n="nav_about">關於乘譽</a>
+      <a href="#news" onclick="closeMobileMenu()" class="block px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50" data-i18n="nav_news">法規與開課</a>
+      <a href="#contact" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-sm font-semibold text-center bg-[#091a30] text-white mt-2" data-i18n="nav_contact">聯絡乘譽</a>
     </div>
   </header>
 
   <main id="top">
-    <!-- HERO SECTION -->
-    <section class="hero-bg text-white pt-16 pb-20 lg:pt-24 lg:pb-24">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <div class="grid lg:grid-cols-12 gap-12 items-center">
-          <!-- Left Copy -->
-          <div class="lg:col-span-7 space-y-6">
-            <p class="text-xs sm:text-sm font-semibold tracking-[0.22em] text-sky-300 uppercase">
-              EVER REPUTE CO., LTD. &bull; SINCE 2015
+    <!-- FULL-BLEED EDITORIAL AVIATION HERO -->
+    <section class="hero-aviation text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-20 lg:pt-28 lg:pb-24">
+        <div class="max-w-2xl space-y-6">
+          <div class="flex items-center gap-3">
+            <span class="w-8 h-[2px] bg-[#c88a1e]"></span>
+            <p class="text-xs font-semibold tracking-[0.22em] text-slate-200 uppercase">
+              EVER REPUTE CO., LTD. &mdash; EST. 2015
             </p>
-            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.08] text-white">
-              SAFE LOGISTICS.<br />
-              <span class="text-sky-300">GLOBAL COMPLIANCE.</span>
-            </h1>
-            <div class="space-y-3 pt-1">
-              <p class="text-xl sm:text-2xl font-semibold text-white/95" data-i18n="hero_sub">
-                乘譽國際。跨國危險品與化學品運輸安全顧問
-              </p>
-              <p class="text-sm sm:text-base text-slate-300 leading-relaxed max-w-2xl" data-i18n="hero_desc">
-                獲全球知名國際航空公司指定之危險物品授權處理公司。從 UN 認證紙箱包裝、危險物品申報（DGD）、鋰電池航空運輸到 IATA CBTA 法規訓練，協助企業產品合規佈局全球市場。
-              </p>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-4 pt-3">
-              <a href="#services" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg bg-[#0077c8] hover:bg-[#008be8] text-white font-semibold text-sm transition-all shadow-lg shadow-sky-950/40">
-                <span data-i18n="hero_cta1">深入瞭解專業服務</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </a>
-              <a href="#contact" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-lg border border-white/25 hover:border-white/60 hover:bg-white/5 text-white font-semibold text-sm transition-all">
-                <span data-i18n="hero_cta2">線上諮詢與報價</span>
-              </a>
-            </div>
-
-            <!-- Trust strip -->
-            <div class="pt-6 border-t border-white/10 flex flex-wrap items-center gap-x-8 gap-y-3 text-xs text-slate-300">
-              <div class="flex items-center gap-2">
-                <svg class="w-4 h-4 text-amber-400 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
-                <span data-i18n="trust_1">國際航空公司指定授權處理</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <svg class="w-4 h-4 text-amber-400 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
-                <span data-i18n="trust_2">符合 ICAO / IATA DGR 規範</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <svg class="w-4 h-4 text-amber-400 shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
-                <span data-i18n="trust_3">陸・海・空一站式合規方案</span>
-              </div>
-            </div>
           </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight leading-[1.08] text-white">
+            SAFE LOGISTICS.<br />
+            GLOBAL COMPLIANCE.
+          </h1>
+          <p class="text-xl sm:text-2xl font-medium text-sky-200 leading-snug" data-i18n="hero_sub">
+            跨國危險品與化學品運輸安全顧問
+          </p>
+          <p class="text-sm sm:text-base text-slate-200/90 leading-relaxed max-w-xl" data-i18n="hero_desc">
+            國際航空公司指定之危險物品授權處理公司。整合 UN 認證包裝、DGD 申報、鋰電池空海運與 IATA CBTA 法規培訓，協助企業產品合規佈局全球市場。
+          </p>
 
-          <!-- Right Visual: Compliance Architecture Card -->
-          <div class="lg:col-span-5">
-            <div class="bg-white/[0.06] backdrop-blur-md border border-white/15 rounded-2xl p-6 sm:p-7 shadow-2xl">
-              <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
-                <div>
-                  <p class="text-[11px] uppercase tracking-widest text-sky-300 font-semibold">Compliance Architecture</p>
-                  <p class="text-base font-bold text-white mt-0.5" data-i18n="flow_title">九大類危險品合規作業流程</p>
-                </div>
-                <span class="px-2.5 py-1 rounded bg-amber-500/20 border border-amber-400/40 text-amber-300 text-xs font-mono font-semibold">UN / IATA</span>
-              </div>
-
-              <div class="space-y-3.5">
-                <div class="flex items-start gap-3.5 p-3.5 rounded-xl bg-white/[0.05] border border-white/10">
-                  <div class="w-9 h-9 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center font-mono text-sm font-bold shrink-0">01</div>
-                  <div>
-                    <p class="text-sm font-semibold text-white" data-i18n="step1_t">成分鑑別與 SDS 法規審查</p>
-                    <p class="text-xs text-slate-300 mt-0.5" data-i18n="step1_d">依 CAS Number、物化特性判定 UN 編號與 PG I / II / III 包裝等級</p>
-                  </div>
-                </div>
-                <div class="flex items-start gap-3.5 p-3.5 rounded-xl bg-white/[0.05] border border-white/10">
-                  <div class="w-9 h-9 rounded-lg bg-amber-500/20 text-amber-300 flex items-center justify-center font-mono text-sm font-bold shrink-0">02</div>
-                  <div>
-                    <p class="text-sm font-semibold text-white" data-i18n="step2_t">UN 認證紙箱與溫控封裝</p>
-                    <p class="text-xs text-slate-300 mt-0.5" data-i18n="step2_d">標準與客製化 UN Box、內外包裝限量配置、乾冰／保冷袋溫控</p>
-                  </div>
-                </div>
-                <div class="flex items-start gap-3.5 p-3.5 rounded-xl bg-white/[0.05] border border-white/10">
-                  <div class="w-9 h-9 rounded-lg bg-sky-500/20 text-sky-300 flex items-center justify-center font-mono text-sm font-bold shrink-0">03</div>
-                  <div>
-                    <p class="text-sm font-semibold text-white" data-i18n="step3_t">DGD 危險物品申報與航司對接</p>
-                    <p class="text-xs text-slate-300 mt-0.5" data-i18n="step3_d">精準對接 CI、BR、EK、UPS、FedEx 航空公司特別條款</p>
-                  </div>
-                </div>
-                <div class="flex items-start gap-3.5 p-3.5 rounded-xl bg-white/[0.05] border border-white/10">
-                  <div class="w-9 h-9 rounded-lg bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-mono text-sm font-bold shrink-0">04</div>
-                  <div>
-                    <p class="text-sm font-semibold text-white" data-i18n="step4_t">IATA CBTA 企業內訓與 SOP 建置</p>
-                    <p class="text-xs text-slate-300 mt-0.5" data-i18n="step4_d">強化團隊法規認知，確保產品順利通關與長期合規出貨</p>
-                  </div>
-                </div>
-              </div>
-
-              <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-300">
-                <span data-i18n="flow_footer">涵蓋常見高規範貨品：</span>
-                <div class="flex items-center gap-2 font-mono">
-                  <span class="px-2 py-0.5 rounded bg-red-500/20 text-red-200 border border-red-400/30" data-i18n="haz_3">Class 3 易燃</span>
-                  <span class="px-2 py-0.5 rounded bg-slate-500/30 text-slate-100 border border-slate-400/30" data-i18n="haz_8">Class 8 腐蝕</span>
-                  <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-400/30" data-i18n="haz_9">Class 9 鋰電</span>
-                </div>
-              </div>
-            </div>
+          <div class="flex flex-wrap items-center gap-4 pt-3">
+            <a href="#contact" class="inline-flex items-center gap-2.5 px-7 py-3.5 bg-[#005ea8] hover:bg-[#0070c9] text-white font-semibold text-sm tracking-wide transition-colors">
+              <span data-i18n="hero_cta2">預約專業顧問諮詢</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            <a href="#services" class="inline-flex items-center gap-2 px-7 py-3.5 border border-white/40 hover:border-white hover:bg-white/10 text-white font-semibold text-sm tracking-wide transition-colors">
+              <span data-i18n="hero_cta1">瀏覽服務項目</span>
+            </a>
           </div>
         </div>
+      </div>
 
-        <!-- Scroll Cue -->
-        <div class="mt-14 pt-6 border-t border-white/10 flex justify-center">
-          <a href="#flagship" class="inline-flex items-center gap-2 text-xs tracking-wider text-slate-300 hover:text-white transition-colors">
-            <span data-i18n="scroll_more">向下滑動，查看更多資訊</span>
-            <svg class="w-4 h-4 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
-            </svg>
-          </a>
+      <!-- ANCHORED CORPORATE KPI BAR -->
+      <div class="bg-[#061324]/90 backdrop-blur-md border-t border-white/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
+            <div class="py-6 pr-6">
+              <p class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n-html="stat1_num">10<span class="text-sky-400">+</span> 年</p>
+              <p class="text-xs text-slate-300 mt-1 font-medium" data-i18n="stat1_t">危險品與化學品運輸顧問資歷</p>
+            </div>
+            <div class="py-6 lg:px-8">
+              <p class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n-html="stat2_num">2018<span class="text-sky-400"> 起</span></p>
+              <p class="text-xs text-slate-300 mt-1 font-medium" data-i18n="stat2_t">國際航空公司指定授權處理資格</p>
+            </div>
+            <div class="py-6 pr-6 lg:px-8">
+              <p class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n-html="stat3_num">9 大類</p>
+              <p class="text-xs text-slate-300 mt-1 font-medium" data-i18n="stat3_t">全類別 UN 包裝、申報與溫控方案</p>
+            </div>
+            <div class="py-6 lg:pl-8">
+              <p class="text-2xl sm:text-3xl font-bold text-white tracking-tight">IATA <span class="text-sky-400">CBTA</span></p>
+              <p class="text-xs text-slate-300 mt-1 font-medium" data-i18n="stat4_t">國際空運法規培訓與企業內訓</p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- FLAGSHIP HIGHLIGHTS & AUTHORITY METRICS -->
-    <section id="flagship" class="py-20 bg-slate-50 border-b border-slate-200">
+    <!-- INDUSTRY SECTORS SERVED STRIP -->
+    <section class="bg-slate-50 border-b border-slate-200 py-7">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-12 gap-12 items-center">
-          <div class="lg:col-span-5 space-y-5">
-            <p class="text-xs font-bold tracking-[0.2em] text-[#0077c8] uppercase">CORE COMPETENCE</p>
-            <h2 class="text-3xl sm:text-4xl font-bold text-[#0b1f3a] leading-tight" data-i18n-html="flagship_title">
-              乘譽核心方案。<br />讓危險品運輸零風險
-            </h2>
-            <p class="text-slate-600 leading-relaxed" data-i18n="flagship_desc">
-              現今美國、歐盟及主要工業國家對危險品及化學品之規範日趨嚴謹。乘譽國際以業界先進運輸模式為基礎，針對各類化學品、鋰電池與特殊載具特性，提供從包裝材料、法規文件到航空公司授權處理的完整解決方案。
-            </p>
-            <div class="pt-2 flex flex-wrap gap-3">
-              <a href="#services" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0077c8] hover:text-[#005fa3]">
-                <span data-i18n="flagship_cta">查看完整八大服務項目</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- 4 Authority Stat Cards -->
-          <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
-            <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
-              <p class="text-3xl sm:text-4xl font-extrabold text-[#0b1f3a] tracking-tight" data-i18n-html="stat1_num">10<span class="text-[#0077c8]">+</span> 年</p>
-              <p class="text-sm font-bold text-slate-800 mt-2" data-i18n="stat1_t">專業危險品運輸顧問資歷</p>
-              <p class="text-xs text-slate-500 mt-1 leading-relaxed" data-i18n="stat1_d">2015 年成立於台灣桃園，深耕陸、海、空運危險物品與化學品客製化方案。</p>
-            </div>
-            <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
-              <p class="text-3xl sm:text-4xl font-extrabold text-[#0b1f3a] tracking-tight" data-i18n-html="stat2_num">2018<span class="text-[#0077c8]"> 起</span></p>
-              <p class="text-sm font-bold text-slate-800 mt-2" data-i18n="stat2_t">國際航空公司指定授權處理</p>
-              <p class="text-xs text-slate-500 mt-1 leading-relaxed" data-i18n="stat2_d">陸續受託成為全球知名國際級航空公司指定之危險物品授權處理公司。</p>
-            </div>
-            <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
-              <p class="text-3xl sm:text-4xl font-extrabold text-[#0b1f3a] tracking-tight" data-i18n-html="stat3_num">9 大類</p>
-              <p class="text-sm font-bold text-slate-800 mt-2" data-i18n="stat3_t">全類別危險品包裝與申報</p>
-              <p class="text-xs text-slate-500 mt-1 leading-relaxed" data-i18n="stat3_d">完整涵蓋 PG I / II / III UN 認證紙箱、溫控包裝與各類操作標籤。</p>
-            </div>
-            <div class="bg-white rounded-xl p-6 border border-slate-200 shadow-sm">
-              <p class="text-3xl sm:text-4xl font-extrabold text-[#0b1f3a] tracking-tight">IATA <span class="text-[#0077c8]">CBTA</span></p>
-              <p class="text-sm font-bold text-slate-800 mt-2" data-i18n="stat4_t">企業法規培訓與年度更新</p>
-              <p class="text-xs text-slate-500 mt-1 leading-relaxed" data-i18n="stat4_d">自 2019 年起開設系列 DGR 訓練課程，協助企業建立內部標準作業流程。</p>
-            </div>
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <p class="text-xs font-bold tracking-[0.18em] text-slate-500 uppercase shrink-0" data-i18n="sectors_label">核心服務產業領域</p>
+          <div class="flex flex-wrap items-center gap-x-8 gap-y-2 text-xs sm:text-sm font-semibold text-[#091a30]">
+            <span data-i18n="sec_1">半導體與特用化學</span>
+            <span class="text-slate-300 hidden sm:inline">/</span>
+            <span data-i18n="sec_2">新能源與鋰電池</span>
+            <span class="text-slate-300 hidden sm:inline">/</span>
+            <span data-i18n="sec_3">無人機與電動載具</span>
+            <span class="text-slate-300 hidden sm:inline">/</span>
+            <span data-i18n="sec_4">生技醫療與冷鏈</span>
+            <span class="text-slate-300 hidden sm:inline">/</span>
+            <span data-i18n="sec_5">國際航空與貨運承攬</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- SERVICES SHOWCASE -->
-    <section id="services" class="py-20 bg-white">
+    <!-- EDITORIAL ENTERPRISE SOLUTIONS (PHOTO + EXECUTIVE SPECS) -->
+    <section id="solutions" class="py-24 bg-white border-b border-slate-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
+
+        <!-- Pillar 1: UN Packaging & Airline-Authorized Handling -->
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6">
+            <div class="relative border border-slate-200 bg-slate-100 overflow-hidden">
+              <img src="assets/un-packaging.jpg" alt="UN Certified Packaging and Inspection Facility" class="w-full h-[360px] sm:h-[420px] object-cover" />
+              <div class="absolute bottom-0 left-0 bg-[#091a30] text-white px-5 py-3 text-xs font-semibold tracking-wider uppercase">
+                PG I / II / III &bull; UN 4G / 4GV CERTIFIED
+              </div>
+            </div>
+          </div>
+          <div class="lg:col-span-6 space-y-6">
+            <div class="flex items-center gap-3">
+              <span class="w-6 h-[2px] bg-[#005ea8]"></span>
+              <p class="text-xs font-bold tracking-[0.2em] text-[#005ea8] uppercase">OPERATIONAL EXCELLENCE</p>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-bold text-[#091a30] leading-tight" data-i18n="p1_title">
+              國際航空授權處理與 UN 認證包裝
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed" data-i18n="p1_desc">
+              針對各類化學品、鋰電池與溫控貨品，依據 Packing Group I、II、III 危險等級與內外包裝淨量規定，提供標準與客製化 UN 紙箱、乾冰／保冷袋溫控封裝，並精準對接各大國際航空公司特別條款完成 DGD 申報。
+            </p>
+            <div class="grid sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
+              <div class="pt-3">
+                <p class="text-sm font-bold text-[#091a30]" data-i18n="p1_b1_t">精準航司規範判讀</p>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-i18n="p1_b1_d">熟悉 CI 華航、BR 長榮、EK 阿聯酋、UPS 與 FedEx 之嚴格條款與淨量限制。</p>
+              </div>
+              <div class="pt-3">
+                <p class="text-sm font-bold text-[#091a30]" data-i18n="p1_b2_t">桃園機場即時作業支援</p>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-i18n="p1_b2_d">鄰近桃園國際機場貨運樞紐，快速支援現場封裝、標籤補正與緊急出貨。</p>
+              </div>
+            </div>
+            <div class="pt-2">
+              <a href="#contact" onclick="prefillInquiry('un-box')" class="inline-flex items-center gap-2 text-sm font-bold text-[#005ea8] hover:text-[#091a30] transition-colors">
+                <span data-i18n="p1_cta">洽詢 UN 包裝與 DGD 申報服務</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pillar 2: IATA CBTA Training & Regulatory Advisory -->
+        <div class="grid lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-6 order-2 lg:order-1 space-y-6">
+            <div class="flex items-center gap-3">
+              <span class="w-6 h-[2px] bg-[#005ea8]"></span>
+              <p class="text-xs font-bold tracking-[0.2em] text-[#005ea8] uppercase">REGULATORY &amp; ADVISORY</p>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-bold text-[#091a30] leading-tight" data-i18n="p2_title">
+              IATA CBTA 企業培訓與全球法規顧問
+            </h2>
+            <p class="text-slate-600 text-sm sm:text-base leading-relaxed" data-i18n="p2_desc">
+              因應美國、歐盟及主要工業國家對危險品及化學品法規日趨嚴謹，自 2019 年起，乘譽國際持續開辦 IATA CBTA 職能導向訓練課程與企業內訓專班，並提供 GHS 規範之 SDS 物質安全資料表編寫，協助企業從研發端至物流端全面合規。
+            </p>
+            <div class="grid sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
+              <div class="pt-3">
+                <p class="text-sm font-bold text-[#091a30]" data-i18n="p2_b1_t">年度 DGR 與鋰電池法規更新</p>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-i18n="p2_b1_d">即時掌握最新年度 IATA DGR 修訂、UN38.3 規範與電池充電狀態（SoC）要求。</p>
+              </div>
+              <div class="pt-3">
+                <p class="text-sm font-bold text-[#091a30]" data-i18n="p2_b2_t">客製化企業出貨 SOP 建置</p>
+                <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-i18n="p2_b2_d">直接以貴司產品特性編寫 SDS 並建立標準作業流程，降低長期合規成本。</p>
+              </div>
+            </div>
+            <div class="pt-2">
+              <a href="#news" class="inline-flex items-center gap-2 text-sm font-bold text-[#005ea8] hover:text-[#091a30] transition-colors">
+                <span data-i18n="p2_cta">檢視 2026–2027 最新開課資訊</span>
+                <span>→</span>
+              </a>
+            </div>
+          </div>
+          <div class="lg:col-span-6 order-1 lg:order-2">
+            <div class="relative border border-slate-200 bg-slate-100 overflow-hidden">
+              <img src="assets/advisory-team.jpg" alt="IATA Compliance Advisory Team in Taipei" class="w-full h-[360px] sm:h-[420px] object-cover object-left" />
+              <div class="absolute bottom-0 right-0 bg-[#091a30] text-white px-5 py-3 text-xs font-semibold tracking-wider uppercase">
+                IATA CBTA &bull; GHS / SDS ADVISORY
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- STRUCTURED 8-SERVICE ARCHITECTURAL MATRIX -->
+    <section id="services" class="py-24 bg-slate-50 border-b border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <div>
-            <p class="text-xs font-bold tracking-[0.2em] text-[#0077c8] uppercase">OUR SERVICES</p>
-            <h2 class="text-3xl sm:text-4xl font-bold text-[#0b1f3a] mt-2" data-i18n="services_title">專業服務項目</h2>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-6 h-[2px] bg-[#005ea8]"></span>
+              <p class="text-xs font-bold tracking-[0.2em] text-[#005ea8] uppercase">SERVICE PORTFOLIO</p>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-bold text-[#091a30]" data-i18n="services_title">專業服務項目</h2>
             <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl" data-i18n="services_desc">
-              涵蓋危險品運輸前、中、後完整週期——點擊任一項目即可查看詳細規範與服務內容。
+              涵蓋危險品運輸前、中、後完整週期——點擊任一項目即可檢視詳細作業規範與服務範圍。
             </p>
           </div>
 
-          <!-- Category Filters -->
-          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Service Filters">
-            <button onclick="filterServices('all')" data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-300 text-slate-700 transition-colors" data-i18n="filter_all">全部服務 (8)</button>
-            <button onclick="filterServices('transport')" data-filter="transport" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-300 text-slate-700 hover:border-[#0b1f3a] transition-colors" data-i18n="filter_transport">運輸與申報</button>
-            <button onclick="filterServices('packaging')" data-filter="packaging" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-300 text-slate-700 hover:border-[#0b1f3a] transition-colors" data-i18n="filter_packaging">UN 包裝與標籤</button>
-            <button onclick="filterServices('training')" data-filter="training" class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-300 text-slate-700 hover:border-[#0b1f3a] transition-colors" data-i18n="filter_training">訓練與法規</button>
+          <!-- Corporate Underline Filter Tabs -->
+          <div class="flex flex-wrap gap-6 border-b border-slate-300" role="tablist" aria-label="Service Filters">
+            <button onclick="filterServices('all')" data-filter="all" class="filter-tab active pb-3 text-xs sm:text-sm font-medium text-slate-500 border-b-2 border-transparent hover:text-[#091a30] transition-colors" data-i18n="filter_all">全部服務 (8)</button>
+            <button onclick="filterServices('transport')" data-filter="transport" class="filter-tab pb-3 text-xs sm:text-sm font-medium text-slate-500 border-b-2 border-transparent hover:text-[#091a30] transition-colors" data-i18n="filter_transport">運輸與申報</button>
+            <button onclick="filterServices('packaging')" data-filter="packaging" class="filter-tab pb-3 text-xs sm:text-sm font-medium text-slate-500 border-b-2 border-transparent hover:text-[#091a30] transition-colors" data-i18n="filter_packaging">UN 包裝與標籤</button>
+            <button onclick="filterServices('training')" data-filter="training" class="filter-tab pb-3 text-xs sm:text-sm font-medium text-slate-500 border-b-2 border-transparent hover:text-[#091a30] transition-colors" data-i18n="filter_training">訓練與法規</button>
           </div>
         </div>
 
-        <!-- Services Grid -->
-        <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        <!-- Crisp Architectural Border Matrix -->
+        <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 bg-white border-t border-l border-slate-200 shadow-sm"></div>
       </div>
     </section>
 
-    <!-- BRAND PHILOSOPHY & TIMELINE -->
-    <section id="about" class="navy-section text-white py-20">
+    <!-- CORPORATE HERITAGE & MILESTONES -->
+    <section id="about" class="bg-[#091a30] text-white py-24">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="grid lg:grid-cols-12 gap-12 items-start">
-          <div class="lg:col-span-5 space-y-5">
-            <p class="text-xs font-bold tracking-[0.2em] text-sky-300 uppercase">ABOUT EVER REPUTE</p>
-            <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+        <div class="grid lg:grid-cols-12 gap-12 items-end pb-14 border-b border-white/15">
+          <div class="lg:col-span-6 space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="w-6 h-[2px] bg-[#c88a1e]"></span>
+              <p class="text-xs font-bold tracking-[0.2em] text-sky-300 uppercase">CORPORATE PROFILE</p>
+            </div>
+            <h2 class="text-3xl sm:text-4xl font-bold tracking-tight leading-tight">
               Be Compliant.<br />Ship with Confidence.
             </h2>
+          </div>
+          <div class="lg:col-span-6">
             <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="about_desc">
               乘譽國際（Ever Repute, GoER）企業總部位於台灣桃園，鄰近桃園國際機場航空物流樞紐。我們結合實務包裝技術、航空公司規範判讀與國際法規教學能量，協助台灣與全球企業在嚴格的跨國法規下，實現運輸安全最佳化。
             </p>
-            <div class="pt-3 flex flex-wrap gap-2">
-              <span class="px-3 py-1.5 rounded-md bg-white/10 text-xs font-medium text-sky-200" data-i18n="airline_ci">CI 華航規範</span>
-              <span class="px-3 py-1.5 rounded-md bg-white/10 text-xs font-medium text-sky-200" data-i18n="airline_br">BR 長榮規範</span>
-              <span class="px-3 py-1.5 rounded-md bg-white/10 text-xs font-medium text-sky-200" data-i18n="airline_ek">EK 阿聯酋規範</span>
-              <span class="px-3 py-1.5 rounded-md bg-white/10 text-xs font-medium text-sky-200" data-i18n="airline_exp">UPS / FedEx 快遞</span>
-            </div>
+          </div>
+        </div>
+
+        <!-- 3-Column Horizontal Corporate Milestones -->
+        <div class="grid md:grid-cols-3 gap-10 pt-14">
+          <div class="space-y-3 border-t-2 border-[#c88a1e] pt-6">
+            <p class="text-2xl font-extrabold font-mono text-white">2015</p>
+            <h3 class="text-lg font-bold text-white" data-i18n="ms1_t">成立乘譽國際有限公司</h3>
+            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="ms1_d">
+              深耕台灣桃園，專注為全球客戶提供化學品及危險物品於陸、海、空運運輸模式中的客製化專業顧問與安全包裝服務。
+            </p>
           </div>
 
-          <!-- 3 Milestones Timeline -->
-          <div class="lg:col-span-7 space-y-5">
-            <div class="p-6 rounded-xl bg-white/[0.05] border border-white/10 flex flex-col sm:flex-row gap-4 sm:gap-6">
-              <div class="text-2xl font-extrabold font-mono text-amber-400 sm:w-28 shrink-0">2015</div>
-              <div>
-                <h3 class="text-lg font-bold text-white" data-i18n="ms1_t">成立乘譽國際有限公司</h3>
-                <p class="text-sm text-slate-300 mt-1.5 leading-relaxed" data-i18n="ms1_d">
-                  深耕台灣桃園，專注為全球客戶提供化學品及危險物品於陸、海、空運運輸模式中的客製化專業顧問與安全包裝服務。
-                </p>
-              </div>
-            </div>
+          <div class="space-y-3 border-t-2 border-[#0077c8] pt-6">
+            <p class="text-2xl font-extrabold font-mono text-white">2018</p>
+            <h3 class="text-lg font-bold text-white" data-i18n="ms2_t">獲國際航空公司指定授權處理資格</h3>
+            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="ms2_d">
+              陸續受託成為全球知名國際級航空公司指定之危險物品授權處理公司，針對各航空公司之專業級客戶提供精確、即時的服務支援。
+            </p>
+          </div>
 
-            <div class="p-6 rounded-xl bg-white/[0.05] border border-white/10 flex flex-col sm:flex-row gap-4 sm:gap-6">
-              <div class="text-2xl font-extrabold font-mono text-sky-400 sm:w-28 shrink-0">2018</div>
-              <div>
-                <h3 class="text-lg font-bold text-white" data-i18n="ms2_t">獲國際航空公司指定授權處理資格</h3>
-                <p class="text-sm text-slate-300 mt-1.5 leading-relaxed" data-i18n="ms2_d">
-                  陸續受託成為全球知名國際級航空公司指定之危險物品授權處理公司，針對各航空公司之專業級客戶提供精確、即時的服務支援。
-                </p>
-              </div>
-            </div>
-
-            <div class="p-6 rounded-xl bg-white/[0.05] border border-white/10 flex flex-col sm:flex-row gap-4 sm:gap-6">
-              <div class="text-2xl font-extrabold font-mono text-emerald-400 sm:w-28 shrink-0" data-i18n="ms3_year">2019–今</div>
-              <div>
-                <h3 class="text-lg font-bold text-white" data-i18n="ms3_t">開創 IATA DGR 法規訓練與全球合規顧問</h3>
-                <p class="text-sm text-slate-300 mt-1.5 leading-relaxed" data-i18n="ms3_d">
-                  因應美國、歐盟及主要工業國家對危險品及化學品法規日趨嚴謹，設計一系列專業訓練課程與企業顧問服務，健全客戶全球銷售佈局。
-                </p>
-              </div>
-            </div>
+          <div class="space-y-3 border-t-2 border-sky-400 pt-6">
+            <p class="text-2xl font-extrabold font-mono text-white" data-i18n="ms3_year">2019–今</p>
+            <h3 class="text-lg font-bold text-white" data-i18n="ms3_t">開創 IATA DGR 法規訓練與全球合規顧問</h3>
+            <p class="text-sm text-slate-300 leading-relaxed" data-i18n="ms3_d">
+              因應美國、歐盟及主要工業國家對危險品及化學品法規日趨嚴謹，設計一系列專業訓練課程與企業顧問服務，健全客戶全球銷售佈局。
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- LATEST NEWS & TRAINING ANNOUNCEMENTS -->
-    <section id="news" class="py-20 bg-slate-50 border-b border-slate-200">
+    <!-- CORPORATE BULLETIN: NEWS & COURSES -->
+    <section id="news" class="py-24 bg-white border-b border-slate-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
           <div>
-            <p class="text-xs font-bold tracking-[0.2em] text-[#0077c8] uppercase">LATEST UPDATES &amp; TRAINING</p>
-            <h2 class="text-3xl font-bold text-[#0b1f3a] mt-2" data-i18n="news_title">即時資訊與開課公告</h2>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-6 h-[2px] bg-[#005ea8]"></span>
+              <p class="text-xs font-bold tracking-[0.2em] text-[#005ea8] uppercase">BULLETIN &amp; TRAINING</p>
+            </div>
+            <h2 class="text-3xl font-bold text-[#091a30]" data-i18n="news_title">即時資訊與開課公告</h2>
           </div>
-          <a href="#contact" onclick="prefillInquiry('iata-training')" class="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0077c8] hover:text-[#005fa3]">
+          <a href="#contact" onclick="prefillInquiry('iata-training')" class="inline-flex items-center gap-1.5 text-sm font-bold text-[#005ea8] hover:text-[#091a30] transition-colors">
             <span data-i18n="news_cta_all">索取最新課程簡章與報名表</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            <span>→</span>
           </a>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-6">
-          <!-- News 1 -->
-          <article class="bg-white rounded-xl border border-slate-200 p-6 flex flex-col justify-between hover:border-[#0077c8] hover:shadow-md transition-all">
-            <div>
-              <div class="flex items-center justify-between text-xs mb-3">
-                <span class="px-2.5 py-1 rounded bg-amber-50 text-amber-700 font-semibold border border-amber-200" data-i18n="news1_tag">最新法規</span>
-                <time class="font-mono text-slate-400">2026-11-13</time>
-              </div>
-              <h3 class="text-lg font-bold text-[#0b1f3a] leading-snug" data-i18n="news1_t">
-                報名表：2027 最新鋰電池規定 &amp; DGR 更新
-              </h3>
-              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed" data-i18n="news1_d">
-                針對 2027 年度 IATA DGR 危險物品規則修訂與最新鋰離子／鋰金屬電池航空運輸要求進行深度解析，協助出口企業提前因應。
-              </p>
+        <div class="divide-y divide-slate-200 border-t border-b border-slate-200">
+          <!-- Bulletin Row 1 -->
+          <article class="py-7 grid md:grid-cols-12 gap-4 items-center hover:bg-slate-50/80 transition-colors px-2">
+            <div class="md:col-span-2 flex items-center gap-3">
+              <time class="font-mono text-sm font-semibold text-slate-500">2026-11-13</time>
             </div>
-            <div class="pt-5 mt-5 border-t border-slate-100">
-              <a href="#contact" onclick="prefillInquiry('course_2027')" class="text-sm font-semibold text-[#0077c8] hover:underline" data-i18n="news_register">立即洽詢報名 →</a>
+            <div class="md:col-span-2">
+              <span class="inline-block px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider bg-[#091a30] text-white" data-i18n="news1_tag">最新法規</span>
+            </div>
+            <div class="md:col-span-6">
+              <h3 class="text-base sm:text-lg font-bold text-[#091a30]" data-i18n="news1_t">報名表：2027 最新鋰電池規定 &amp; DGR 更新</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed" data-i18n="news1_d">針對 2027 年度 IATA DGR 危險物品規則修訂與最新鋰離子／鋰金屬電池航空運輸要求進行深度解析，協助出口企業提前因應。</p>
+            </div>
+            <div class="md:col-span-2 md:text-right">
+              <a href="#contact" onclick="prefillInquiry('course_2027')" class="text-xs font-bold uppercase tracking-wider text-[#005ea8] hover:text-[#091a30]" data-i18n="news_register">立即洽詢報名 →</a>
             </div>
           </article>
 
-          <!-- News 2 -->
-          <article class="bg-white rounded-xl border border-slate-200 p-6 flex flex-col justify-between hover:border-[#0077c8] hover:shadow-md transition-all">
-            <div>
-              <div class="flex items-center justify-between text-xs mb-3">
-                <span class="px-2.5 py-1 rounded bg-sky-50 text-sky-700 font-semibold border border-sky-200" data-i18n="news2_tag">證照課程</span>
-                <time class="font-mono text-slate-400">2026-09-14</time>
-              </div>
-              <h3 class="text-lg font-bold text-[#0b1f3a] leading-snug" data-i18n="news2_t">
-                2026~2027 IATA CBTA DGR 課程開始報名！
-              </h3>
-              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed" data-i18n="news2_d">
-                依據國際航空運輸協會 CBTA（職能導向訓練評估）架構開辦，適合託運人、包裝人員、貨運承攬與供應鏈法規專員參與。
-              </p>
+          <!-- Bulletin Row 2 -->
+          <article class="py-7 grid md:grid-cols-12 gap-4 items-center hover:bg-slate-50/80 transition-colors px-2">
+            <div class="md:col-span-2 flex items-center gap-3">
+              <time class="font-mono text-sm font-semibold text-slate-500">2026-09-14</time>
             </div>
-            <div class="pt-5 mt-5 border-t border-slate-100">
-              <a href="#contact" onclick="prefillInquiry('course_cbta')" class="text-sm font-semibold text-[#0077c8] hover:underline" data-i18n="news_register">立即洽詢報名 →</a>
+            <div class="md:col-span-2">
+              <span class="inline-block px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider bg-[#005ea8] text-white" data-i18n="news2_tag">證照課程</span>
+            </div>
+            <div class="md:col-span-6">
+              <h3 class="text-base sm:text-lg font-bold text-[#091a30]" data-i18n="news2_t">2026~2027 IATA CBTA DGR 課程開始報名！</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed" data-i18n="news2_d">依據國際航空運輸協會 CBTA（職能導向訓練評估）架構開辦，適合託運人、包裝人員、貨運承攬與供應鏈法規專員參與。</p>
+            </div>
+            <div class="md:col-span-2 md:text-right">
+              <a href="#contact" onclick="prefillInquiry('course_cbta')" class="text-xs font-bold uppercase tracking-wider text-[#005ea8] hover:text-[#091a30]" data-i18n="news_register">立即洽詢報名 →</a>
             </div>
           </article>
 
-          <!-- News 3 -->
-          <article class="bg-white rounded-xl border border-slate-200 p-6 flex flex-col justify-between hover:border-[#0077c8] hover:shadow-md transition-all">
-            <div>
-              <div class="flex items-center justify-between text-xs mb-3">
-                <span class="px-2.5 py-1 rounded bg-emerald-50 text-emerald-700 font-semibold border border-emerald-200" data-i18n="news3_tag">企業專班</span>
-                <time class="font-mono text-slate-400">2026-09-14</time>
-              </div>
-              <h3 class="text-lg font-bold text-[#0b1f3a] leading-snug" data-i18n="news3_t">
-                賴老師開課啦！危險品運輸實務與企業內訓
-              </h3>
-              <p class="text-sm text-slate-600 mt-2.5 leading-relaxed" data-i18n="news3_d">
-                結合實務案例與新產品出貨 SOP 建立，可針對貴公司專屬化學品、電池或電子載具量身規劃企業包班教學。
-              </p>
+          <!-- Bulletin Row 3 -->
+          <article class="py-7 grid md:grid-cols-12 gap-4 items-center hover:bg-slate-50/80 transition-colors px-2">
+            <div class="md:col-span-2 flex items-center gap-3">
+              <time class="font-mono text-sm font-semibold text-slate-500">2026-09-14</time>
             </div>
-            <div class="pt-5 mt-5 border-t border-slate-100">
-              <a href="#contact" onclick="prefillInquiry('course_inhouse')" class="text-sm font-semibold text-[#0077c8] hover:underline" data-i18n="news_inhouse_cta">洽詢企業內訓 →</a>
+            <div class="md:col-span-2">
+              <span class="inline-block px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider bg-slate-700 text-white" data-i18n="news3_tag">企業專班</span>
+            </div>
+            <div class="md:col-span-6">
+              <h3 class="text-base sm:text-lg font-bold text-[#091a30]" data-i18n="news3_t">賴老師開課啦！危險品運輸實務與企業內訓</h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed" data-i18n="news3_d">結合實務案例與新產品出貨 SOP 建立，可針對貴公司專屬化學品、電池或電子載具量身規劃企業包班教學。</p>
+            </div>
+            <div class="md:col-span-2 md:text-right">
+              <a href="#contact" onclick="prefillInquiry('course_inhouse')" class="text-xs font-bold uppercase tracking-wider text-[#005ea8] hover:text-[#091a30]" data-i18n="news_inhouse_cta">洽詢企業內訓 →</a>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- CLIENT TESTIMONIALS CAROUSEL -->
-    <section id="testimonials" class="py-20 bg-white border-b border-slate-200">
+    <!-- CLIENT TESTIMONIALS -->
+    <section id="testimonials" class="py-20 bg-slate-50 border-b border-slate-200">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="text-center mb-12">
-          <p class="text-xs font-bold tracking-[0.2em] text-[#0077c8] uppercase">CLIENT FEEDBACK</p>
-          <h2 class="text-3xl font-bold text-[#0b1f3a] mt-2" data-i18n="testi_title">合作迴響</h2>
-        </div>
-
-        <div class="relative bg-slate-50 rounded-2xl border border-slate-200 p-8 sm:p-12">
-          <svg class="w-10 h-10 text-[#0077c8]/20 mb-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
-          </svg>
-
-          <div id="testimonial-content" class="min-h-[140px] fade-in"></div>
-
-          <div class="mt-8 pt-6 border-t border-slate-200 flex items-center justify-between">
-            <div id="testimonial-dots" class="flex items-center gap-2"></div>
-            <div class="flex items-center gap-2">
-              <button onclick="prevTestimonial()" class="w-10 h-10 rounded-full border border-slate-300 bg-white hover:border-[#0077c8] hover:text-[#0077c8] flex items-center justify-center transition-colors" aria-label="Previous">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-              </button>
-              <button onclick="nextTestimonial()" class="w-10 h-10 rounded-full border border-slate-300 bg-white hover:border-[#0077c8] hover:text-[#0077c8] flex items-center justify-center transition-colors" aria-label="Next">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-              </button>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-6 h-[2px] bg-[#005ea8]"></span>
+              <p class="text-xs font-bold tracking-[0.2em] text-[#005ea8] uppercase">CLIENT FEEDBACK</p>
             </div>
+            <h2 class="text-3xl font-bold text-[#091a30]" data-i18n="testi_title">合作迴響</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="prevTestimonial()" class="w-10 h-10 border border-slate-300 bg-white hover:border-[#091a30] hover:bg-[#091a30] hover:text-white flex items-center justify-center transition-colors" aria-label="Previous">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <button onclick="nextTestimonial()" class="w-10 h-10 border border-slate-300 bg-white hover:border-[#091a30] hover:bg-[#091a30] hover:text-white flex items-center justify-center transition-colors" aria-label="Next">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
           </div>
         </div>
+
+        <div class="bg-white border border-slate-200 border-l-4 border-l-[#005ea8] p-8 sm:p-12 shadow-sm">
+          <div id="testimonial-content" class="min-h-[120px] fade-in"></div>
+          <div id="testimonial-dots" class="flex items-center gap-2 mt-8 pt-6 border-t border-slate-100"></div>
+        </div>
       </div>
     </section>
 
-    <!-- CONTACT & HEADQUARTERS SECTION -->
-    <section id="contact" class="py-20 bg-slate-50">
+    <!-- EXECUTIVE CONTACT & HEADQUARTERS SECTION -->
+    <section id="contact" class="py-24 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="mb-12">
-          <p class="text-xs font-bold tracking-[0.2em] text-[#0077c8] uppercase">CONTACT US</p>
-          <h2 class="text-3xl sm:text-4xl font-bold text-[#0b1f3a] mt-2" data-i18n="contact_title">聯絡乘譽</h2>
+          <div class="flex items-center gap-3 mb-2">
+            <span class="w-6 h-[2px] bg-[#005ea8]"></span>
+            <p class="text-xs font-bold tracking-[0.2em] text-[#005ea8] uppercase">CONTACT &amp; INQUIRY</p>
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-bold text-[#091a30]" data-i18n="contact_title">聯絡乘譽</h2>
           <p class="text-slate-600 mt-2 text-sm sm:text-base max-w-2xl" data-i18n="contact_desc">
             無論是 UN 紙箱訂購、危險品申報諮詢、鋰電池出貨評估或企業內訓規劃，歡迎隨時與我們聯繫，專人將於工作日盡速回覆。
           </p>
         </div>
 
-        <div class="grid lg:grid-cols-12 gap-8 items-start">
-          <!-- Left: Real Company Contact Info -->
-          <div class="lg:col-span-5 space-y-6">
-            <div class="bg-[#0b1f3a] text-white rounded-2xl p-7 shadow-lg space-y-6">
-              <div>
-                <p class="text-xs font-semibold tracking-widest text-sky-300 uppercase">TAIWAN HEADQUARTERS</p>
-                <h3 class="text-xl font-bold mt-1" data-i18n="hq_name">乘譽國際有限公司</h3>
-                <p class="text-xs text-slate-300">EVER REPUTE Co., LTD.</p>
+        <div class="grid lg:grid-cols-12 border border-slate-200 shadow-sm">
+          <!-- Left: Corporate HQ Dossier -->
+          <div class="lg:col-span-5 bg-[#091a30] text-white p-8 sm:p-10 flex flex-col justify-between space-y-8">
+            <div class="space-y-6">
+              <div class="pb-5 border-b border-white/15">
+                <p class="text-[11px] font-bold tracking-[0.2em] text-sky-300 uppercase">TAIWAN HEADQUARTERS</p>
+                <h3 class="text-xl font-bold mt-1.5" data-i18n="hq_name">乘譽國際有限公司</h3>
+                <p class="text-xs text-slate-300 tracking-wider uppercase mt-0.5">EVER REPUTE Co., LTD.</p>
               </div>
 
-              <dl class="space-y-4 text-sm">
-                <div class="flex items-start gap-3">
-                  <svg class="w-5 h-5 text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                  <div>
-                    <dt class="text-xs text-slate-400" data-i18n="lbl_address">公司地址</dt>
-                    <dd class="text-white font-medium mt-0.5" data-i18n="val_address">33859 桃園市蘆竹區南崁路一段83號12樓-4</dd>
-                    <a href="https://maps.google.com/?q=33859+桃園市蘆竹區南崁路一段83號12樓-4" target="_blank" rel="noopener noreferrer" class="inline-block text-xs text-sky-300 hover:text-sky-200 underline underline-offset-2 mt-1" data-i18n="open_map">在 Google 地圖中檢視 ↗</a>
-                  </div>
+              <dl class="space-y-5 text-sm">
+                <div>
+                  <dt class="text-[11px] uppercase tracking-wider text-slate-400" data-i18n="lbl_address">公司地址</dt>
+                  <dd class="text-white font-medium mt-1" data-i18n="val_address">33859 桃園市蘆竹區南崁路一段83號12樓-4</dd>
+                  <a href="https://maps.google.com/?q=33859+桃園市蘆竹區南崁路一段83號12樓-4" target="_blank" rel="noopener noreferrer" class="inline-block text-xs text-sky-300 hover:text-white underline underline-offset-4 mt-1.5" data-i18n="open_map">在 Google 地圖中檢視 ↗</a>
                 </div>
 
-                <div class="flex items-start gap-3">
-                  <svg class="w-5 h-5 text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-                  <div>
-                    <dt class="text-xs text-slate-400" data-i18n="lbl_phone_fax">聯絡電話 / 傳真</dt>
-                    <dd class="text-white font-medium mt-0.5">TEL: <a href="tel:+88633212151" class="hover:text-sky-300">+886-3-321-2151</a></dd>
-                    <dd class="text-slate-300 text-xs mt-0.5">FAX: +886-3-321-2002</dd>
-                  </div>
+                <div>
+                  <dt class="text-[11px] uppercase tracking-wider text-slate-400" data-i18n="lbl_phone_fax">聯絡電話 / 傳真</dt>
+                  <dd class="text-white font-medium mt-1 font-mono">TEL: <a href="tel:+88633212151" class="hover:text-sky-300">+886-3-321-2151</a></dd>
+                  <dd class="text-slate-300 text-xs mt-1 font-mono">FAX: +886-3-321-2002</dd>
                 </div>
 
-                <div class="flex items-start gap-3">
-                  <svg class="w-5 h-5 text-sky-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                  <div>
-                    <dt class="text-xs text-slate-400" data-i18n="lbl_email">電子信箱</dt>
-                    <dd class="text-white font-medium mt-0.5"><a href="mailto:sales@everrepute.com.tw" class="hover:text-sky-300">sales@everrepute.com.tw</a></dd>
-                  </div>
+                <div>
+                  <dt class="text-[11px] uppercase tracking-wider text-slate-400" data-i18n="lbl_email">電子信箱</dt>
+                  <dd class="text-white font-medium mt-1 font-mono"><a href="mailto:sales@everrepute.com.tw" class="hover:text-sky-300">sales@everrepute.com.tw</a></dd>
                 </div>
               </dl>
-
-              <div class="pt-5 border-t border-white/10">
-                <p class="text-xs text-slate-300 mb-3" data-i18n="lbl_social">即時線上聯繫管道</p>
-                <div class="grid grid-cols-2 gap-3">
-                  <a href="https://www.everrepute.com.tw/contact.html" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg bg-[#06C755] hover:bg-[#05b34c] text-white text-xs font-bold transition-colors">
-                    <span data-i18n="btn_line">加入乘譽 LINE@</span>
-                  </a>
-                  <a href="https://www.everrepute.com.tw/contact.html" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg bg-[#1877F2] hover:bg-[#1466d2] text-white text-xs font-bold transition-colors">
-                    <span data-i18n="btn_fb">Facebook 粉絲團</span>
-                  </a>
-                </div>
-              </div>
             </div>
 
-            <!-- Strategic Location Highlight Card -->
-            <div class="bg-white rounded-2xl border border-slate-200 p-6">
-              <div class="flex items-center gap-3 mb-2">
-                <div class="w-8 h-8 rounded-lg bg-sky-50 text-[#0077c8] flex items-center justify-center">
-                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
-                </div>
-                <h4 class="text-sm font-bold text-[#0b1f3a]" data-i18n="hub_t">桃園航空城核心區位優勢</h4>
+            <div class="pt-6 border-t border-white/15 space-y-3">
+              <p class="text-[11px] uppercase tracking-wider text-slate-400" data-i18n="lbl_social">即時線上聯繫管道</p>
+              <div class="grid grid-cols-2 gap-3">
+                <a href="https://www.everrepute.com.tw/contact.html" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center py-2.5 px-3 bg-[#06C755] hover:bg-[#05b34c] text-white text-xs font-bold tracking-wide transition-colors">
+                  <span data-i18n="btn_line">加入乘譽 LINE@</span>
+                </a>
+                <a href="https://www.everrepute.com.tw/contact.html" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center py-2.5 px-3 bg-[#1877F2] hover:bg-[#1466d2] text-white text-xs font-bold tracking-wide transition-colors">
+                  <span data-i18n="btn_fb">Facebook 粉絲團</span>
+                </a>
               </div>
-              <p class="text-xs text-slate-600 leading-relaxed" data-i18n="hub_d">
-                總部位於桃園南崁，緊鄰桃園國際機場（TPE）貨運站與各大國際物流倉儲樞紐，提供最即時的現場緊急封裝、文件補正與航司授權處理支援。
-              </p>
             </div>
           </div>
 
-          <!-- Right: Modern Contact Form -->
-          <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-7 sm:p-9 shadow-sm">
-            <div class="flex items-center justify-between pb-5 mb-6 border-b border-slate-100">
-              <div>
-                <h3 class="text-xl font-bold text-[#0b1f3a]" data-i18n="form_title">線上諮詢與報價表單</h3>
-                <p class="text-xs text-slate-500 mt-1" data-i18n-html="form_sub">標示 <span class="text-red-500 font-bold">*</span> 為必填欄位，提交後將由專屬顧問與您聯繫。</p>
-              </div>
-              <span class="hidden sm:inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
-                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-                <span data-i18n="form_badge">快速回覆服務</span>
-              </span>
+          <!-- Right: Formal Corporate Inquiry Form -->
+          <div class="lg:col-span-7 bg-white p-8 sm:p-10">
+            <div class="pb-5 mb-6 border-b border-slate-200">
+              <h3 class="text-xl font-bold text-[#091a30]" data-i18n="form_title">線上諮詢與報價表單</h3>
+              <p class="text-xs text-slate-500 mt-1" data-i18n-html="form_sub">標示 <span class="text-red-600 font-bold">*</span> 為必填欄位，提交後將由專屬顧問與您聯繫。</p>
             </div>
 
             <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-5">
               <div class="grid sm:grid-cols-2 gap-5">
                 <div>
-                  <label for="name" class="block text-xs font-semibold text-slate-700 mb-1.5" data-i18n-html="f_name">您的大名 <span class="text-red-500">*</span></label>
-                  <input id="name" name="name" type="text" required data-i18n-placeholder="p_name" placeholder="請輸入您的姓名" class="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-300 focus:border-[#0077c8] focus:ring-2 focus:ring-sky-100 outline-none transition" />
+                  <label for="name" class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n-html="f_name">您的大名 <span class="text-red-600">*</span></label>
+                  <input id="name" name="name" type="text" required data-i18n-placeholder="p_name" placeholder="請輸入您的姓名" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 focus:border-[#005ea8] focus:ring-1 focus:ring-[#005ea8] outline-none transition" />
                 </div>
                 <div>
-                  <label for="company" class="block text-xs font-semibold text-slate-700 mb-1.5" data-i18n="f_company">公司／單位名稱</label>
-                  <input id="company" name="company" type="text" data-i18n-placeholder="p_company" placeholder="請輸入公司名稱" class="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-300 focus:border-[#0077c8] focus:ring-2 focus:ring-sky-100 outline-none transition" />
+                  <label for="company" class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="f_company">公司／單位名稱</label>
+                  <input id="company" name="company" type="text" data-i18n-placeholder="p_company" placeholder="請輸入公司名稱" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 focus:border-[#005ea8] focus:ring-1 focus:ring-[#005ea8] outline-none transition" />
                 </div>
               </div>
 
               <div class="grid sm:grid-cols-2 gap-5">
                 <div>
-                  <label for="phone" class="block text-xs font-semibold text-slate-700 mb-1.5" data-i18n="f_phone">聯絡電話／手機</label>
-                  <input id="phone" name="phone" type="tel" data-i18n-placeholder="p_phone" placeholder="例如：03-321-2151 或 0912-345-678" class="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-300 focus:border-[#0077c8] focus:ring-2 focus:ring-sky-100 outline-none transition" />
+                  <label for="phone" class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="f_phone">聯絡電話／手機</label>
+                  <input id="phone" name="phone" type="tel" data-i18n-placeholder="p_phone" placeholder="例如：03-321-2151 或 0912-345-678" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 focus:border-[#005ea8] focus:ring-1 focus:ring-[#005ea8] outline-none transition" />
                 </div>
                 <div>
-                  <label for="email" class="block text-xs font-semibold text-slate-700 mb-1.5" data-i18n-html="f_email">電子信箱 <span class="text-red-500">*</span></label>
-                  <input id="email" name="email" type="email" required placeholder="name@company.com" class="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-300 focus:border-[#0077c8] focus:ring-2 focus:ring-sky-100 outline-none transition" />
+                  <label for="email" class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n-html="f_email">電子信箱 <span class="text-red-600">*</span></label>
+                  <input id="email" name="email" type="email" required placeholder="name@company.com" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 focus:border-[#005ea8] focus:ring-1 focus:ring-[#005ea8] outline-none transition" />
                 </div>
               </div>
 
               <div>
-                <label for="service-type" class="block text-xs font-semibold text-slate-700 mb-1.5" data-i18n="f_service">諮詢服務類別</label>
-                <select id="service-type" name="service-type" class="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-300 bg-white focus:border-[#0077c8] focus:ring-2 focus:ring-sky-100 outline-none transition">
+                <label for="service-type" class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="f_service">諮詢服務類別</label>
+                <select id="service-type" name="service-type" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 bg-white focus:border-[#005ea8] focus:ring-1 focus:ring-[#005ea8] outline-none transition">
                   <option value="un-box" data-i18n="opt_unbox">UN 紙箱及 UN 包裝服務（含客製化／溫控）</option>
                   <option value="dgd" data-i18n="opt_dgd">危險物品申報 (DGD) 服務</option>
                   <option value="dg-shipping" data-i18n="opt_shipping">危險品及化學品陸海空運送</option>
@@ -636,20 +620,20 @@
               </div>
 
               <div>
-                <label for="message" class="block text-xs font-semibold text-slate-700 mb-1.5" data-i18n-html="f_msg">您想諮詢的貨品資訊、運輸需求或建議 <span class="text-red-500">*</span></label>
-                <textarea id="message" name="message" rows="4" required data-i18n-placeholder="p_msg" placeholder="建議提供：貨品名稱／UN 編號（若已知）、起運地與目的地、預計出貨方式（空運／海運／快遞）或預計參訓人數..." class="w-full px-3.5 py-2.5 text-sm rounded-lg border border-slate-300 focus:border-[#0077c8] focus:ring-2 focus:ring-sky-100 outline-none transition resize-y"></textarea>
+                <label for="message" class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n-html="f_msg">您想諮詢的貨品資訊、運輸需求或建議 <span class="text-red-600">*</span></label>
+                <textarea id="message" name="message" rows="4" required data-i18n-placeholder="p_msg" placeholder="建議提供：貨品名稱／UN 編號（若已知）、起運地與目的地、預計出貨方式（空運／海運／快遞）或預計參訓人數..." class="w-full px-3.5 py-2.5 text-sm border border-slate-300 focus:border-[#005ea8] focus:ring-1 focus:ring-[#005ea8] outline-none transition resize-y"></textarea>
               </div>
 
               <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-                <p class="text-xs text-slate-400" data-i18n="f_privacy">送出即代表同意本網站使用您的聯繫資訊以回覆本次諮詢。</p>
-                <button type="submit" class="px-7 py-3 rounded-lg bg-[#0077c8] hover:bg-[#005fa3] text-white font-semibold text-sm shadow-sm transition-colors shrink-0" data-i18n="f_submit">
+                <p class="text-xs text-slate-500" data-i18n="f_privacy">送出即代表同意本網站使用您的聯繫資訊以回覆本次諮詢。</p>
+                <button type="submit" class="px-8 py-3 bg-[#091a30] hover:bg-[#005ea8] text-white font-semibold text-sm tracking-wide transition-colors shrink-0" data-i18n="f_submit">
                   送出諮詢表單
                 </button>
               </div>
             </form>
 
-            <!-- Success Message State -->
-            <div id="form-success" class="hidden mt-5 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm flex items-start gap-3">
+            <!-- Success Message -->
+            <div id="form-success" class="hidden mt-5 p-4 bg-emerald-50 border-l-4 border-emerald-600 text-emerald-950 text-sm flex items-start gap-3">
               <svg class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.857-9.809a.75.75 0 00-1.214-.882l-3.483 4.79-1.88-1.88a.75.75 0 10-1.06 1.061l2.5 2.5a.75.75 0 001.137-.089l4-5.5z" clip-rule="evenodd"/></svg>
               <div>
                 <p class="font-bold" data-i18n="success_t">已收到您的諮詢訊息，感謝您的聯繫！</p>
@@ -662,17 +646,17 @@
     </section>
   </main>
 
-  <!-- CORPORATE FOOTER -->
-  <footer class="bg-[#071526] text-slate-300 pt-16 pb-10 border-t border-slate-800">
+  <!-- ENTERPRISE FOOTER -->
+  <footer class="bg-[#061324] text-slate-300 pt-16 pb-10 border-t border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+      <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
         <!-- Brand Column -->
         <div class="md:col-span-4 space-y-4">
-          <div class="flex items-center gap-2.5">
-            <div class="w-8 h-8 rounded bg-[#0077c8] flex items-center justify-center text-white font-bold text-xs">GoER</div>
+          <div class="flex items-center gap-3">
+            <div class="w-8 h-8 bg-[#005ea8] flex items-center justify-center text-white font-bold text-xs tracking-wider">GoER</div>
             <div>
               <p class="text-base font-bold text-white" data-i18n="hq_name">乘譽國際有限公司</p>
-              <p class="text-[11px] text-slate-400">EVER REPUTE Co., LTD.</p>
+              <p class="text-[10px] text-slate-400 tracking-[0.14em] uppercase">EVER REPUTE Co., LTD.</p>
             </div>
           </div>
           <p class="text-xs text-slate-400 leading-relaxed" data-i18n-html="footer_info">
@@ -684,24 +668,24 @@
 
         <!-- Quick Links -->
         <div class="md:col-span-4">
-          <h4 class="text-xs font-bold uppercase tracking-widest text-white mb-4" data-i18n="footer_links">快速連結</h4>
-          <ul class="grid grid-cols-2 gap-y-2.5 gap-x-4 text-xs">
-            <li><a href="#services" onclick="filterServices('packaging')" class="hover:text-sky-400 transition-colors" data-i18n="ql_1">UN 紙箱及包裝服務</a></li>
-            <li><a href="#services" onclick="filterServices('transport')" class="hover:text-sky-400 transition-colors" data-i18n="ql_2">危險物品申報 (DGD)</a></li>
-            <li><a href="#services" onclick="filterServices('transport')" class="hover:text-sky-400 transition-colors" data-i18n="ql_3">鋰電池航空運輸</a></li>
-            <li><a href="#services" onclick="filterServices('training')" class="hover:text-sky-400 transition-colors" data-i18n="ql_4">IATA DGR 規則訓練</a></li>
-            <li><a href="#services" onclick="filterServices('training')" class="hover:text-sky-400 transition-colors" data-i18n="ql_5">SDS 物質安全資料表</a></li>
-            <li><a href="#news" class="hover:text-sky-400 transition-colors" data-i18n="ql_6">最新課程與公告</a></li>
+          <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-white mb-4" data-i18n="footer_links">快速連結</h4>
+          <ul class="grid grid-cols-2 gap-y-2.5 gap-x-4 text-xs text-slate-400">
+            <li><a href="#services" onclick="filterServices('packaging')" class="hover:text-white transition-colors" data-i18n="ql_1">UN 紙箱及包裝服務</a></li>
+            <li><a href="#services" onclick="filterServices('transport')" class="hover:text-white transition-colors" data-i18n="ql_2">危險物品申報 (DGD)</a></li>
+            <li><a href="#services" onclick="filterServices('transport')" class="hover:text-white transition-colors" data-i18n="ql_3">鋰電池航空運輸</a></li>
+            <li><a href="#services" onclick="filterServices('training')" class="hover:text-white transition-colors" data-i18n="ql_4">IATA DGR 規則訓練</a></li>
+            <li><a href="#services" onclick="filterServices('training')" class="hover:text-white transition-colors" data-i18n="ql_5">SDS 物質安全資料表</a></li>
+            <li><a href="#news" class="hover:text-white transition-colors" data-i18n="ql_6">最新課程與公告</a></li>
           </ul>
         </div>
 
         <!-- Newsletter -->
         <div class="md:col-span-4">
-          <h4 class="text-xs font-bold uppercase tracking-widest text-white mb-4" data-i18n="nl_title">訂閱法規與開課快訊</h4>
+          <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-white mb-4" data-i18n="nl_title">訂閱法規與開課快訊</h4>
           <p class="text-xs text-slate-400 mb-3" data-i18n="nl_desc">第一時間掌握最新 IATA DGR 修訂與開課日期。</p>
-          <form onsubmit="handleNewsletter(event)" class="flex gap-2">
-            <input id="newsletter-email" type="email" required data-i18n-placeholder="p_nl" placeholder="輸入您的 Email" class="flex-1 min-w-0 px-3 py-2 text-xs rounded-lg bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:border-sky-400 outline-none" />
-            <button type="submit" class="px-4 py-2 rounded-lg bg-[#0077c8] hover:bg-[#008be8] text-white text-xs font-semibold shrink-0 transition-colors" data-i18n="nl_btn">訂閱</button>
+          <form onsubmit="handleNewsletter(event)" class="flex">
+            <input id="newsletter-email" type="email" required data-i18n-placeholder="p_nl" placeholder="輸入您的 Email" class="flex-1 min-w-0 px-3 py-2.5 text-xs bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:border-sky-400 outline-none" />
+            <button type="submit" class="px-4 py-2.5 bg-[#005ea8] hover:bg-[#0070c9] text-white text-xs font-semibold shrink-0 transition-colors" data-i18n="nl_btn">訂閱</button>
           </form>
           <p id="newsletter-msg" class="hidden text-xs text-emerald-400 mt-2" data-i18n="nl_success">感謝訂閱！您將收到最新的危險品法規與課程通知。</p>
         </div>
@@ -721,29 +705,29 @@
   </footer>
 
   <!-- Go to Top Floating Button -->
-  <button id="go-top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="fixed bottom-6 right-6 z-30 w-11 h-11 rounded-full bg-[#0b1f3a] hover:bg-[#0077c8] text-white shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300" aria-label="Go to top">
-    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+  <button id="go-top-btn" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="fixed bottom-6 right-6 z-30 w-10 h-10 bg-[#091a30] hover:bg-[#005ea8] text-white shadow-lg flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 border border-white/15" aria-label="Go to top">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
   </button>
 
   <!-- Service Detail Modal -->
-  <div id="service-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" onclick="if(event.target === this) closeModal()">
-    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
-      <div class="bg-[#0b1f3a] text-white px-6 py-5 flex items-start justify-between gap-4">
+  <div id="service-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm" onclick="if(event.target === this) closeModal()">
+    <div class="bg-white max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden fade-in">
+      <div class="bg-[#091a30] text-white px-7 py-5 flex items-start justify-between gap-4">
         <div>
-          <span id="modal-tag" class="text-[11px] font-semibold uppercase tracking-widest text-sky-300"></span>
+          <span id="modal-tag" class="text-[11px] font-bold uppercase tracking-[0.18em] text-sky-300"></span>
           <h3 id="modal-title" class="text-xl font-bold mt-1"></h3>
         </div>
         <button onclick="closeModal()" class="text-slate-300 hover:text-white p-1" aria-label="Close">✕</button>
       </div>
-      <div class="p-6 space-y-4">
+      <div class="p-7 space-y-5">
         <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed"></p>
-        <div class="bg-slate-50 rounded-xl p-4 border border-slate-200">
-          <p class="text-xs font-bold text-[#0b1f3a] mb-2" data-i18n="modal_highlights">重點服務內容與規範</p>
-          <ul id="modal-bullets" class="space-y-1.5 text-xs text-slate-600 list-disc pl-4"></ul>
+        <div class="bg-slate-50 p-5 border border-slate-200">
+          <p class="text-xs font-bold text-[#091a30] uppercase tracking-wider mb-2.5" data-i18n="modal_highlights">重點服務內容與規範</p>
+          <ul id="modal-bullets" class="space-y-1.5 text-xs text-slate-700 list-disc pl-4"></ul>
         </div>
         <div class="pt-2 flex items-center justify-end gap-3">
-          <button onclick="closeModal()" class="px-4 py-2 rounded-lg border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50" data-i18n="modal_close">關閉</button>
-          <button id="modal-cta" class="px-5 py-2 rounded-lg bg-[#0077c8] hover:bg-[#005fa3] text-white text-xs font-semibold" data-i18n="modal_inquire">諮詢此項服務 →</button>
+          <button onclick="closeModal()" class="px-5 py-2.5 border border-slate-300 text-xs font-semibold text-slate-700 hover:bg-slate-50" data-i18n="modal_close">關閉</button>
+          <button id="modal-cta" class="px-6 py-2.5 bg-[#005ea8] hover:bg-[#091a30] text-white text-xs font-semibold transition-colors" data-i18n="modal_inquire">諮詢此項服務 →</button>
         </div>
       </div>
     </div>
@@ -754,7 +738,6 @@
     let currentFilter = 'all';
     let currentTestimonial = 0;
 
-    // Bilingual Services Data
     const services = [
       {
         id: 'dg-shipping',
@@ -982,7 +965,6 @@
       }
     ];
 
-    // Bilingual Testimonials
     const testimonials = [
       {
         zh: {
@@ -1022,66 +1004,59 @@
       }
     ];
 
-    // Complete UI Translation Dictionary
     const i18n = {
       zh: {
+        top_hq: '台灣桃園總部・鄰近桃園國際機場 (TPE)',
+        top_cert: '國際航空公司指定危險品授權處理',
         brand_name: '乘譽國際',
+        nav_solutions: '企業解決方案',
         nav_services: '服務項目',
-        nav_news: '即時資訊',
         nav_about: '關於乘譽',
-        nav_cases: '合作迴響',
+        nav_news: '法規與開課',
         nav_contact: '聯絡乘譽',
         dd_transport: '危險品運送與 DGD 申報',
         dd_packaging: 'UN 紙箱包裝與操作標籤',
         dd_lithium: '鋰電池／電動載具運輸',
         dd_training: 'IATA DGR 訓練與 SDS 編寫',
-        hero_sub: '乘譽國際。跨國危險品與化學品運輸安全顧問',
-        hero_desc: '獲全球知名國際航空公司指定之危險物品授權處理公司。從 UN 認證紙箱包裝、危險物品申報（DGD）、鋰電池航空運輸到 IATA CBTA 法規訓練，協助企業產品合規佈局全球市場。',
-        hero_cta1: '深入瞭解專業服務',
-        hero_cta2: '線上諮詢與報價',
-        trust_1: '國際航空公司指定授權處理',
-        trust_2: '符合 ICAO / IATA DGR 規範',
-        trust_3: '陸・海・空一站式合規方案',
-        flow_title: '九大類危險品合規作業流程',
-        step1_t: '成分鑑別與 SDS 法規審查',
-        step1_d: '依 CAS Number、物化特性判定 UN 編號與 PG I / II / III 包裝等級',
-        step2_t: 'UN 認證紙箱與溫控封裝',
-        step2_d: '標準與客製化 UN Box、內外包裝限量配置、乾冰／保冷袋溫控',
-        step3_t: 'DGD 危險物品申報與航司對接',
-        step3_d: '精準對接 CI、BR、EK、UPS、FedEx 航空公司特別條款',
-        step4_t: 'IATA CBTA 企業內訓與 SOP 建置',
-        step4_d: '強化團隊法規認知，確保產品順利通關與長期合規出貨',
-        flow_footer: '涵蓋常見高規範貨品：',
-        haz_3: 'Class 3 易燃',
-        haz_8: 'Class 8 腐蝕',
-        haz_9: 'Class 9 鋰電',
-        scroll_more: '向下滑動，查看更多資訊',
-        flagship_title: '乘譽核心方案。<br />讓危險品運輸零風險',
-        flagship_desc: '現今美國、歐盟及主要工業國家對危險品及化學品之規範日趨嚴謹。乘譽國際以業界先進運輸模式為基礎，針對各類化學品、鋰電池與特殊載具特性，提供從包裝材料、法規文件到航空公司授權處理的完整解決方案。',
-        flagship_cta: '查看完整八大服務項目',
-        stat1_num: '10<span class="text-[#0077c8]">+</span> 年',
-        stat1_t: '專業危險品運輸顧問資歷',
-        stat1_d: '2015 年成立於台灣桃園，深耕陸、海、空運危險物品與化學品客製化方案。',
-        stat2_num: '2018<span class="text-[#0077c8]"> 起</span>',
-        stat2_t: '國際航空公司指定授權處理',
-        stat2_d: '陸續受託成為全球知名國際級航空公司指定之危險物品授權處理公司。',
+        hero_sub: '跨國危險品與化學品運輸安全顧問',
+        hero_desc: '國際航空公司指定之危險物品授權處理公司。整合 UN 認證包裝、DGD 申報、鋰電池空海運與 IATA CBTA 法規培訓，協助企業產品合規佈局全球市場。',
+        hero_cta1: '瀏覽服務項目',
+        hero_cta2: '預約專業顧問諮詢',
+        stat1_num: '10<span class="text-sky-400">+</span> 年',
+        stat1_t: '危險品與化學品運輸顧問資歷',
+        stat2_num: '2018<span class="text-sky-400"> 起</span>',
+        stat2_t: '國際航空公司指定授權處理資格',
         stat3_num: '9 大類',
-        stat3_t: '全類別危險品包裝與申報',
-        stat3_d: '完整涵蓋 PG I / II / III UN 認證紙箱、溫控包裝與各類操作標籤。',
-        stat4_t: '企業法規培訓與年度更新',
-        stat4_d: '自 2019 年起開設系列 DGR 訓練課程，協助企業建立內部標準作業流程。',
+        stat3_t: '全類別 UN 包裝、申報與溫控方案',
+        stat4_t: '國際空運法規培訓與企業內訓',
+        sectors_label: '核心服務產業領域',
+        sec_1: '半導體與特用化學',
+        sec_2: '新能源與鋰電池',
+        sec_3: '無人機與電動載具',
+        sec_4: '生技醫療與冷鏈',
+        sec_5: '國際航空與貨運承攬',
+        p1_title: '國際航空授權處理與 UN 認證包裝',
+        p1_desc: '針對各類化學品、鋰電池與溫控貨品，依據 Packing Group I、II、III 危險等級與內外包裝淨量規定，提供標準與客製化 UN 紙箱、乾冰／保冷袋溫控封裝，並精準對接各大國際航空公司特別條款完成 DGD 申報。',
+        p1_b1_t: '精準航司規範判讀',
+        p1_b1_d: '熟悉 CI 華航、BR 長榮、EK 阿聯酋、UPS 與 FedEx 之嚴格條款與淨量限制。',
+        p1_b2_t: '桃園機場即時作業支援',
+        p1_b2_d: '鄰近桃園國際機場貨運樞紐，快速支援現場封裝、標籤補正與緊急出貨。',
+        p1_cta: '洽詢 UN 包裝與 DGD 申報服務',
+        p2_title: 'IATA CBTA 企業培訓與全球法規顧問',
+        p2_desc: '因應美國、歐盟及主要工業國家對危險品及化學品法規日趨嚴謹，自 2019 年起，乘譽國際持續開辦 IATA CBTA 職能導向訓練課程與企業內訓專班，並提供 GHS 規範之 SDS 物質安全資料表編寫，協助企業從研發端至物流端全面合規。',
+        p2_b1_t: '年度 DGR 與鋰電池法規更新',
+        p2_b1_d: '即時掌握最新年度 IATA DGR 修訂、UN38.3 規範與電池充電狀態（SoC）要求。',
+        p2_b2_t: '客製化企業出貨 SOP 建置',
+        p2_b2_d: '直接以貴司產品特性編寫 SDS 並建立標準作業流程，降低長期合規成本。',
+        p2_cta: '檢視 2026–2027 最新開課資訊',
         services_title: '專業服務項目',
-        services_desc: '涵蓋危險品運輸前、中、後完整週期——點擊任一項目即可查看詳細規範與服務內容。',
+        services_desc: '涵蓋危險品運輸前、中、後完整週期——點擊任一項目即可檢視詳細作業規範與服務範圍。',
         filter_all: '全部服務 (8)',
         filter_transport: '運輸與申報',
         filter_packaging: 'UN 包裝與標籤',
         filter_training: '訓練與法規',
-        card_more: '查看詳細規範',
+        card_more: '檢視詳細規範',
         about_desc: '乘譽國際（Ever Repute, GoER）企業總部位於台灣桃園，鄰近桃園國際機場航空物流樞紐。我們結合實務包裝技術、航空公司規範判讀與國際法規教學能量，協助台灣與全球企業在嚴格的跨國法規下，實現運輸安全最佳化。',
-        airline_ci: 'CI 華航規範',
-        airline_br: 'BR 長榮規範',
-        airline_ek: 'EK 阿聯酋規範',
-        airline_exp: 'UPS / FedEx 快遞',
         ms1_t: '成立乘譽國際有限公司',
         ms1_d: '深耕台灣桃園，專注為全球客戶提供化學品及危險物品於陸、海、空運運輸模式中的客製化專業顧問與安全包裝服務。',
         ms2_t: '獲國際航空公司指定授權處理資格',
@@ -1114,17 +1089,14 @@
         lbl_social: '即時線上聯繫管道',
         btn_line: '加入乘譽 LINE@',
         btn_fb: 'Facebook 粉絲團',
-        hub_t: '桃園航空城核心區位優勢',
-        hub_d: '總部位於桃園南崁，緊鄰桃園國際機場（TPE）貨運站與各大國際物流倉儲樞紐，提供最即時的現場緊急封裝、文件補正與航司授權處理支援。',
         form_title: '線上諮詢與報價表單',
-        form_sub: '標示 <span class="text-red-500 font-bold">*</span> 為必填欄位，提交後將由專屬顧問與您聯繫。',
-        form_badge: '快速回覆服務',
-        f_name: '您的大名 <span class="text-red-500">*</span>',
+        form_sub: '標示 <span class="text-red-600 font-bold">*</span> 為必填欄位，提交後將由專屬顧問與您聯繫。',
+        f_name: '您的大名 <span class="text-red-600">*</span>',
         f_company: '公司／單位名稱',
         f_phone: '聯絡電話／手機',
-        f_email: '電子信箱 <span class="text-red-500">*</span>',
+        f_email: '電子信箱 <span class="text-red-600">*</span>',
         f_service: '諮詢服務類別',
-        f_msg: '您想諮詢的貨品資訊、運輸需求或建議 <span class="text-red-500">*</span>',
+        f_msg: '您想諮詢的貨品資訊、運輸需求或建議 <span class="text-red-600">*</span>',
         f_privacy: '送出即代表同意本網站使用您的聯繫資訊以回覆本次諮詢。',
         f_submit: '送出諮詢表單',
         p_name: '請輸入您的姓名',
@@ -1159,63 +1131,57 @@
         modal_inquire: '諮詢此項服務 →'
       },
       en: {
+        top_hq: 'Taoyuan HQ, Taiwan · Adjacent to TPE Airport',
+        top_cert: 'Airline-Authorized DG Handler',
         brand_name: 'Ever Repute',
+        nav_solutions: 'Solutions',
         nav_services: 'Services',
+        nav_about: 'About Us',
         nav_news: 'Updates & Courses',
-        nav_about: 'About GoER',
-        nav_cases: 'Testimonials',
         nav_contact: 'Contact Us',
         dd_transport: 'DG Shipping & DGD Filing',
         dd_packaging: 'UN Boxes & Handling Labels',
         dd_lithium: 'Lithium Battery & EV Logistics',
         dd_training: 'IATA DGR Training & SDS Authoring',
-        hero_sub: 'Ever Repute — Global Dangerous Goods & Chemical Logistics Advisory',
-        hero_desc: 'Authorized dangerous goods handling partner for leading international airlines. From UN-certified packaging, DG Declaration (DGD), and lithium battery air freight to IATA CBTA compliance training.',
+        hero_sub: 'Global Dangerous Goods & Chemical Logistics Advisory',
+        hero_desc: 'Authorized dangerous goods handling partner for leading international airlines. Delivering UN-certified packaging, DGD filing, lithium battery air freight, and IATA CBTA regulatory training worldwide.',
         hero_cta1: 'Explore Services',
-        hero_cta2: 'Request a Quote',
-        trust_1: 'Authorized by Leading International Airlines',
-        trust_2: 'ICAO / IATA DGR Compliant',
-        trust_3: 'One-Stop Air, Ocean & Road Solutions',
-        flow_title: 'End-to-End 9-Class DG Compliance Workflow',
-        step1_t: 'Classification & SDS Regulatory Review',
-        step1_d: 'Determine UN Number & PG I / II / III by CAS number and physicochemical hazards',
-        step2_t: 'UN-Certified Packaging & Cold Chain',
-        step2_d: 'Standard & custom UN boxes, net quantity limits, dry ice / gel pack thermal control',
-        step3_t: 'DGD Filing & Airline Alignment',
-        step3_d: 'Precise alignment with CI, BR, EK, UPS, and FedEx carrier-specific variations',
-        step4_t: 'IATA CBTA Training & SOP Setup',
-        step4_d: 'Empower your team with regulatory expertise for smooth global customs clearance',
-        flow_footer: 'Core Regulated Cargo:',
-        haz_3: 'Class 3 Flammable',
-        haz_8: 'Class 8 Corrosive',
-        haz_9: 'Class 9 Lithium',
-        scroll_more: 'Scroll down to explore more',
-        flagship_title: 'Core Competence.<br />Zero-Risk DG Logistics',
-        flagship_desc: 'With increasingly stringent chemical and dangerous goods regulations in the US, EU, and major markets, Ever Repute delivers end-to-end solutions—from UN packaging and SDS authoring to airline-authorized DG handling.',
-        flagship_cta: 'View All 8 Core Services',
-        stat1_num: '10<span class="text-[#0077c8]">+</span> Yrs',
-        stat1_t: 'DG Logistics Advisory Experience',
-        stat1_d: 'Founded in Taoyuan, Taiwan in 2015, delivering tailored air, ocean, and road DG solutions.',
-        stat2_num: 'Since <span class="text-[#0077c8]">2018</span>',
+        hero_cta2: 'Request Consultation',
+        stat1_num: '10<span class="text-sky-400">+</span> Yrs',
+        stat1_t: 'DG & Chemical Advisory Experience',
+        stat2_num: 'Since <span class="text-sky-400">2018</span>',
         stat2_t: 'Airline-Authorized DG Handler',
-        stat2_d: 'Appointed by leading international airlines to provide precision DG handling support.',
         stat3_num: 'All 9 Classes',
-        stat3_t: 'Full-Spectrum Packing & DGD',
-        stat3_d: 'Complete coverage of PG I / II / III UN cartons, cold-chain packing, and hazard labels.',
-        stat4_t: 'Corporate Training & Annual Updates',
-        stat4_d: 'Delivering IATA DGR training since 2019 to help enterprises build compliant shipping SOPs.',
+        stat3_t: 'Full UN Packaging, DGD & Cold Chain',
+        stat4_t: 'Air Freight Compliance & In-House Training',
+        sectors_label: 'KEY INDUSTRIES SERVED',
+        sec_1: 'Semiconductor & Specialty Chemicals',
+        sec_2: 'New Energy & Lithium Batteries',
+        sec_3: 'UAV / Drones & E-Mobility',
+        sec_4: 'Biotech & Cold Chain',
+        sec_5: 'Airlines & Global Freight Forwarders',
+        p1_title: 'Airline-Authorized Handling & UN Certified Packaging',
+        p1_desc: 'From Packing Group I, II, and III hazard classification to custom UN cartons, dry ice / gel pack cold-chain packing, and strict airline DGD compliance—we engineer every shipment for zero rejection.',
+        p1_b1_t: 'Precision Carrier Variation Mastery',
+        p1_b1_d: 'Deep operational alignment with China Airlines (CI), EVA Air (BR), Emirates (EK), UPS, and FedEx.',
+        p1_b2_t: 'Rapid TPE Airport Cargo Support',
+        p1_b2_d: 'Strategically positioned near Taoyuan International Airport for urgent on-site packing and compliance.',
+        p1_cta: 'Inquire UN Packaging & DGD Services',
+        p2_title: 'IATA CBTA Corporate Training & Global Compliance',
+        p2_desc: 'As US, EU, and global chemical regulations tighten, Ever Repute has delivered IATA CBTA competency-based training and GHS-compliant SDS authoring since 2019—aligning your R&D, warehouse, and export operations.',
+        p2_b1_t: 'Annual DGR & Lithium Battery Updates',
+        p2_b1_d: 'Stay ahead of yearly IATA DGR amendments, UN38.3 mandates, and State of Charge (SoC) rules.',
+        p2_b2_t: 'Tailored Enterprise Shipping SOPs',
+        p2_b2_d: 'Custom SDS authoring and internal compliance SOPs built around your exact product portfolio.',
+        p2_cta: 'View 2026–2027 Training Schedule',
         services_title: 'Professional Services',
-        services_desc: 'Covering every stage of dangerous goods logistics—click any card for full specifications and compliance scope.',
+        services_desc: 'Covering every stage of dangerous goods logistics—click any service for detailed specifications and compliance scope.',
         filter_all: 'All Services (8)',
         filter_transport: 'Transport & DGD',
         filter_packaging: 'UN Packaging & Labels',
         filter_training: 'Training & Compliance',
-        card_more: 'View Details',
+        card_more: 'View Specifications',
         about_desc: 'Headquartered in Taoyuan, Taiwan—minutes from Taoyuan International Airport (TPE)—Ever Repute (GoER) combines hands-on packaging expertise, airline variation mastery, and international regulatory training to optimize shipping safety worldwide.',
-        airline_ci: 'China Airlines (CI)',
-        airline_br: 'EVA Air (BR)',
-        airline_ek: 'Emirates (EK)',
-        airline_exp: 'UPS / FedEx Express',
         ms1_t: 'Ever Repute Co., LTD. Founded',
         ms1_d: 'Established in Taoyuan, Taiwan to provide customized chemical and dangerous goods advisory and safe packaging across road, ocean, and air transport.',
         ms2_t: 'Appointed Airline-Authorized DG Handler',
@@ -1248,17 +1214,14 @@
         lbl_social: 'Direct Messaging Channels',
         btn_line: 'Add Official LINE@',
         btn_fb: 'Facebook Page',
-        hub_t: 'Strategic TPE Airport Hub Location',
-        hub_d: 'Located in Nankan, Taoyuan—right beside Taoyuan International Airport (TPE) cargo terminals—enabling rapid on-site packing, document corrections, and airline support.',
         form_title: 'Online Inquiry & Quote Form',
-        form_sub: 'Fields marked with <span class="text-red-500 font-bold">*</span> are required. Our dedicated specialist will follow up shortly.',
-        form_badge: 'Prompt Response',
-        f_name: 'Your Name <span class="text-red-500">*</span>',
+        form_sub: 'Fields marked with <span class="text-red-600 font-bold">*</span> are required. Our dedicated specialist will follow up shortly.',
+        f_name: 'Your Name <span class="text-red-600">*</span>',
         f_company: 'Company / Organization',
         f_phone: 'Phone / Mobile',
-        f_email: 'Email Address <span class="text-red-500">*</span>',
+        f_email: 'Email Address <span class="text-red-600">*</span>',
         f_service: 'Service Category',
-        f_msg: 'Cargo Details, Shipping Requirements or Inquiry <span class="text-red-500">*</span>',
+        f_msg: 'Cargo Details, Shipping Requirements or Inquiry <span class="text-red-600">*</span>',
         f_privacy: 'By submitting, you agree to let us use your contact details to respond to this inquiry.',
         f_submit: 'Submit Inquiry',
         p_name: 'Enter your full name',
@@ -1302,16 +1265,16 @@
       grid.innerHTML = filtered.map(s => {
         const t = s[currentLang];
         return `
-          <div onclick="openServiceModal('${s.id}')" class="service-card cursor-pointer bg-white rounded-xl border border-slate-200 p-6 flex flex-col justify-between fade-in">
+          <div onclick="openServiceModal('${s.id}')" class="matrix-cell cursor-pointer border-r border-b border-slate-200 p-7 flex flex-col justify-between fade-in">
             <div>
-              <div class="flex items-center justify-between mb-4">
-                <span class="text-xs font-mono font-bold text-[#0077c8] bg-sky-50 px-2.5 py-1 rounded">${s.code}</span>
-                <span class="text-[11px] font-medium text-slate-500">${t.tag}</span>
+              <div class="flex items-center justify-between mb-5">
+                <span class="text-xs font-mono font-bold text-[#005ea8]">${s.code}</span>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">${t.tag}</span>
               </div>
-              <h3 class="text-lg font-bold text-[#0b1f3a] leading-snug mb-2.5">${t.title}</h3>
+              <h3 class="text-base sm:text-lg font-bold text-[#091a30] leading-snug mb-3">${t.title}</h3>
               <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${t.summary}</p>
             </div>
-            <div class="pt-5 mt-5 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-[#0077c8]">
+            <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-[#005ea8]">
               <span>${moreLabel}</span>
               <span>→</span>
             </div>
@@ -1321,7 +1284,7 @@
     }
 
     function filterServices(cat) {
-      document.querySelectorAll('.filter-btn').forEach(btn => {
+      document.querySelectorAll('.filter-tab').forEach(btn => {
         btn.classList.toggle('active', btn.dataset.filter === cat);
       });
       renderServices(cat);
@@ -1388,12 +1351,12 @@
       box.innerHTML = `
         <blockquote class="text-base sm:text-lg text-slate-700 leading-relaxed font-medium">${t.quote}</blockquote>
         <div class="mt-6">
-          <p class="text-base font-bold text-[#0b1f3a]">${t.author}</p>
+          <p class="text-base font-bold text-[#091a30]">${t.author}</p>
           <p class="text-xs text-slate-500 mt-0.5">${t.role}</p>
         </div>
       `;
       document.getElementById('testimonial-dots').innerHTML = testimonials.map((_, i) => `
-        <button onclick="goTestimonial(${i})" class="h-2 rounded-full transition-all ${i === currentTestimonial ? 'w-7 bg-[#0077c8]' : 'w-2 bg-slate-300 hover:bg-slate-400'}" aria-label="Slide ${i+1}"></button>
+        <button onclick="goTestimonial(${i})" class="h-1.5 transition-all ${i === currentTestimonial ? 'w-8 bg-[#005ea8]' : 'w-3 bg-slate-300 hover:bg-slate-400'}" aria-label="Slide ${i+1}"></button>
       `).join('');
     }
 
@@ -1450,9 +1413,15 @@
         if (dict[key] !== undefined) el.setAttribute('placeholder', dict[key]);
       });
 
-      const toggleLabel = lang === 'en' ? '繁中' : 'EN';
-      document.getElementById('lang-toggle').textContent = toggleLabel;
-      document.querySelectorAll('.lang-toggle-mobile').forEach(b => b.textContent = toggleLabel);
+      const btnZh = document.getElementById('btn-zh');
+      const btnEn = document.getElementById('btn-en');
+      if (lang === 'zh') {
+        btnZh.className = 'px-1.5 py-0.5 text-white font-bold';
+        btnEn.className = 'px-1.5 py-0.5 text-slate-400 hover:text-white transition-colors';
+      } else {
+        btnEn.className = 'px-1.5 py-0.5 text-white font-bold';
+        btnZh.className = 'px-1.5 py-0.5 text-slate-400 hover:text-white transition-colors';
+      }
 
       renderServices(currentFilter);
       renderTestimonial();
@@ -1481,7 +1450,6 @@
       if (e.key === 'Escape') closeModal();
     });
 
-    // Init
     applyLanguage('zh');
   </script>
 </body>
