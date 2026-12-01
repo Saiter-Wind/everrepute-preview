@@ -345,6 +345,7 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
     </div>
   </section>
 
+  <?php if (get_theme_mod('er_show_testimonials', false)) : ?>
   <!-- CLIENT TESTIMONIALS -->
   <section id="testimonials" class="py-20 bg-slate-50 border-b border-slate-200">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -372,6 +373,7 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
       </div>
     </div>
   </section>
+  <?php endif; ?>
 
   <!-- EXECUTIVE CONTACT & HEADQUARTERS SECTION -->
   <section id="contact" class="py-24 bg-white">

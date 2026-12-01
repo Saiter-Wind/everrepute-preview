@@ -368,8 +368,19 @@ $home_url   = home_url('/');
       }
     }
 
-    function handleNewsletter(e) {
+    async function handleNewsletter(e) {
       e.preventDefault();
+      const emailInput = document.getElementById('newsletter-email');
+      const nonceEl = document.getElementById('er-nonce');
+      if (cfg.ajaxUrl && nonceEl) {
+        const fd = new FormData();
+        fd.append('action', 'er_subscribe_newsletter');
+        fd.append('nonce', nonceEl.value);
+        fd.append('email', emailInput.value);
+        try {
+          await fetch(cfg.ajaxUrl, { method: 'POST', body: fd });
+        } catch (err) {}
+      }
       document.getElementById('newsletter-msg').classList.remove('hidden');
       e.target.reset();
     }

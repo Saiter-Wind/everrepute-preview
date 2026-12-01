@@ -94,6 +94,18 @@ function er_customize_register($wp_customize) {
             'type'    => 'text',
         ));
     }
+
+    // 正式版開關：預設隱藏示意「合作迴響」，待填入真實客戶評價後再勾選顯示
+    $wp_customize->add_setting('er_show_testimonials', array(
+        'default'           => false,
+        'sanitize_callback' => 'wp_validate_boolean',
+    ));
+    $wp_customize->add_control('er_show_testimonials', array(
+        'label'       => '顯示「合作迴響」區塊',
+        'description' => '正式上線預設隱藏，待替換為真實客戶見證後可勾選開啟。',
+        'section'     => 'er_company_info',
+        'type'        => 'checkbox',
+    ));
 }
 add_action('customize_register', 'er_customize_register');
 
@@ -129,7 +141,6 @@ function er_handle_contact_inquiry() {
         current_time('Y-m-d H:i:s')
     );
 
-    // 1. 存入 WordPress 後台「客戶諮詢紀錄」
     wp_insert_post(array(
         'post_type'    => 'er_inquiry',
         'post_status'  => 'publish',
@@ -137,7 +148,6 @@ function er_handle_contact_inquiry() {
         'post_content' => $body,
     ));
 
-    // 2. 寄送 Email 通知至公司業務信箱
     $to      = er_get_opt('er_email', 'sales@everrepute.com.tw');
     $subject = sprintf('【乘譽官網諮詢】%s - %s', $service, $name);
     $headers = array(
@@ -150,3 +160,29 @@ function er_handle_contact_inquiry() {
 }
 add_action('wp_ajax_er_submit_inquiry', 'er_handle_contact_inquiry');
 add_action('wp_ajax_nopriv_er_submit_inquiry', 'er_handle_contact_inquiry');
+
+/**
+ * 5. 處理頁尾電子報訂閱（寫入後台紀錄並通知業務信箱）
+ */
+function er_handle_newsletter_subscribe() {
+    check_ajax_referer('er_contact_nonce', 'nonce');
+    $email = isset($_POST['email']) ? sanitize_email(wp_unslash($_POST['email'])) : '';
+    if (!is_email($email)) {
+        wp_send_json_error(array('msg' => '請輸入有效的電子信箱。'));
+    }
+
+    $body = sprintf("訂閱者 Email：%s\n訂閱時間：%s", $email, current_time('Y-m-d H:i:s'));
+    wp_insert_post(array(
+        'post_type'    => 'er_inquiry',
+        'post_status'  => 'publish',
+        'post_title'   => sprintf('[法規快訊訂閱] %s', $email),
+        'post_content' => $body,
+    ));
+
+    $to = er_get_opt('er_email', 'sales@everrepute.com.tw');
+    wp_mail($to, '【乘譽官網】法規與開課快訊新訂閱：' . $email, $body);
+
+    wp_send_json_success(array('msg' => 'ok'));
+}
+add_action('wp_ajax_er_subscribe_newsletter', 'er_handle_newsletter_subscribe');
+add_action('wp_ajax_nopriv_er_subscribe_newsletter', 'er_handle_newsletter_subscribe');
