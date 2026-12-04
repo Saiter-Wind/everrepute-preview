@@ -29,6 +29,7 @@ $home_url = home_url('/');
       }
     }
   </style>
+  <link rel="icon" type="image/png" href="<?php echo esc_url(get_template_directory_uri() . '/assets/favicon.png'); ?>" />
 </head>
 <body <?php body_class('bg-white text-slate-900 selection:bg-sky-100 selection:text-sky-950'); ?>>
 <?php wp_body_open(); ?>
@@ -72,19 +73,10 @@ $home_url = home_url('/');
           <?php if (has_custom_logo()) : ?>
             <div class="max-h-12 flex items-center"><?php the_custom_logo(); ?></div>
           <?php else : ?>
-            <div class="w-10 h-10 bg-[#091a30] flex items-center justify-center group-hover:bg-[#005ea8] transition-colors">
-              <svg class="w-6 h-6 text-white" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-                <path d="M16 3L28 10V22L16 29L4 22V10L16 3Z" stroke="currentColor" stroke-width="1.8" />
-                <path d="M16 3V29M4 10L28 22M28 10L4 22" stroke="#38bdf8" stroke-width="1.2" stroke-opacity="0.65" />
-                <rect x="13" y="13" width="6" height="6" transform="rotate(45 16 16)" fill="#c88a1e" />
-              </svg>
-            </div>
+            <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/goer-logo.png'); ?>" alt="乘譽國際 GoER Logo" class="h-11 sm:h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]" />
             <div class="border-l border-slate-200 pl-3.5">
-              <div class="flex items-baseline gap-2">
-                <span class="text-lg font-bold tracking-tight text-[#091a30]" data-i18n="brand_name">乘譽國際</span>
-                <span class="text-[11px] font-bold tracking-[0.18em] text-[#005ea8] uppercase">GoER</span>
-              </div>
-              <p class="text-[10px] text-slate-500 tracking-[0.12em] uppercase mt-0.5">EVER REPUTE Co., LTD.</p>
+              <span class="block text-base sm:text-lg font-bold tracking-tight text-[#091a30]" data-i18n="brand_name">乘譽國際</span>
+              <p class="text-[10px] text-slate-500 tracking-[0.12em] uppercase -mt-0.5">EVER REPUTE Co., LTD.</p>
             </div>
           <?php endif; ?>
         </a>

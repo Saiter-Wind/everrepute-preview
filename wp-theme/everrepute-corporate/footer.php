@@ -14,9 +14,9 @@ $home_url   = home_url('/');
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
         <div class="md:col-span-4 space-y-4">
-          <div class="flex items-center gap-3">
-            <div class="w-8 h-8 bg-[#005ea8] flex items-center justify-center text-white font-bold text-xs tracking-wider">GoER</div>
-            <div>
+          <div class="flex items-center gap-3.5">
+            <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/goer-logo-white.png'); ?>" alt="GoER Ever Repute Logo" class="h-10 w-auto object-contain" />
+            <div class="border-l border-white/15 pl-3.5">
               <p class="text-base font-bold text-white" data-i18n="hq_name">乘譽國際有限公司</p>
               <p class="text-[10px] text-slate-400 tracking-[0.14em] uppercase">EVER REPUTE Co., LTD.</p>
             </div>
