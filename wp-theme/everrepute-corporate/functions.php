@@ -261,6 +261,74 @@ function er_get_services_for_js() {
 }
 
 /**
+ * 2c. 自動建立預設 3 則「即時資訊與開課公告」文章與分類（僅執行一次，方便後台直接修改或刪除）
+ */
+function er_seed_default_news_posts() {
+    if (get_option('er_news_seeded')) return;
+
+    $existing = get_posts(array(
+        'post_type'      => 'post',
+        'post_status'    => 'publish',
+        'posts_per_page' => 5,
+    ));
+    foreach ($existing as $ep) {
+        if ($ep->post_title !== 'Hello world!' && $ep->post_title !== '網站第一篇文章') {
+            update_option('er_news_seeded', 1);
+            return;
+        }
+    }
+
+    $posts_data = array(
+        array(
+            'title'   => '報名表：2027 最新鋰電池規定 & DGR 更新',
+            'date'    => '2026-11-13 09:00:00',
+            'cat'     => '最新法規',
+            'excerpt' => '針對 2027 年度 IATA DGR 危險物品規則修訂與最新鋰離子／鋰金屬電池航空運輸要求進行深度解析，協助出口企業提前因應。',
+            'content' => "針對 2027 年度 IATA DGR 危險物品規則修訂與最新鋰離子／鋰金屬電池航空運輸要求進行深度解析，協助出口企業提前因應。\n\n歡迎點擊下方聯絡按鈕索取最新報名表與課程簡章，或來電 +886-3-321-2151 洽詢。",
+        ),
+        array(
+            'title'   => '2026~2027 IATA CBTA DGR 課程開始報名！',
+            'date'    => '2026-09-14 10:00:00',
+            'cat'     => '證照課程',
+            'excerpt' => '依據國際航空運輸協會 CBTA（職能導向訓練評估）架構開辦，適合託運人、包裝人員、貨運承攬與供應鏈法規專員參與。',
+            'content' => "依據國際航空運輸協會 CBTA（職能導向訓練評估）架構開辦，適合託運人、包裝人員、貨運承攬與供應鏈法規專員參與。\n\n歡迎預約報名，或洽詢企業專班包班。",
+        ),
+        array(
+            'title'   => '賴老師開課啦！危險品運輸實務與企業內訓',
+            'date'    => '2026-09-14 09:00:00',
+            'cat'     => '企業專班',
+            'excerpt' => '結合實務案例與新產品出貨 SOP 建立，可針對貴公司專屬化學品、電池或電子載具量身規劃企業包班教學。',
+            'content' => "結合實務案例與新產品出貨 SOP 建立，可針對貴公司專屬化學品、電池或電子載具量身規劃企業包班教學。\n\n請透過官網諮詢表單或官方 LINE@ 預約課程時間。",
+        ),
+    );
+
+    if (!function_exists('wp_insert_term')) {
+        require_once ABSPATH . 'wp-admin/includes/taxonomy.php';
+    }
+
+    foreach ($posts_data as $item) {
+        $term = term_exists($item['cat'], 'category');
+        if (!$term) {
+            $term = wp_insert_term($item['cat'], 'category');
+        }
+        $cat_id = is_array($term) ? (int)$term['term_id'] : (int)$term;
+
+        wp_insert_post(array(
+            'post_type'     => 'post',
+            'post_status'   => 'publish',
+            'post_title'    => $item['title'],
+            'post_excerpt'  => $item['excerpt'],
+            'post_content'  => $item['content'],
+            'post_date'     => $item['date'],
+            'post_category' => $cat_id ? array($cat_id) : array(),
+        ));
+    }
+
+    update_option('er_news_seeded', 1);
+}
+add_action('init', 'er_seed_default_news_posts', 25);
+
+/**
  * 3. 在 WordPress「外觀 → 自訂」建立「乘譽企業資訊設定」面板（免寫程式就能改電話、信箱、地址、LINE@）
  */
 function er_customize_register($wp_customize) {
