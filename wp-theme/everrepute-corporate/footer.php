@@ -80,8 +80,9 @@ $home_url   = home_url('/');
         <button onclick="closeModal()" class="text-slate-300 hover:text-white p-1" aria-label="Close">✕</button>
       </div>
       <div class="p-7 space-y-5">
+        <img id="modal-img" src="" alt="" class="hidden w-full h-52 object-cover border border-slate-200" />
         <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed"></p>
-        <div class="bg-slate-50 p-5 border border-slate-200">
+        <div id="modal-bullets-wrap" class="bg-slate-50 p-5 border border-slate-200">
           <p class="text-xs font-bold text-[#091a30] uppercase tracking-wider mb-2.5" data-i18n="modal_highlights">重點服務內容與規範</p>
           <ul id="modal-bullets" class="space-y-1.5 text-xs text-slate-700 list-disc pl-4"></ul>
         </div>
@@ -107,7 +108,7 @@ $home_url   = home_url('/');
       email: 'sales@everrepute.com.tw'
     };
 
-    const services = [
+    const defaultServices = [
       { id: 'dg-shipping', category: 'transport', code: '01', selectKey: 'dg-shipping',
         zh: { tag: '運輸與申報', title: '危險品及化學品運送', summary: '九大類危險物品陸、海、空運合規封裝、申報與化學品登錄，確保安全送達全球目的地。', detail: '在九大類危險物品當中，常見品項如瓦斯罐、酒精、乾洗手、次氯酸水、顯影液或腐蝕性液體等，為符合危險物品運輸規則（DGR）、航空公司及內陸卡車運送之規範，事前必須依據相關規定做正確數量之封裝、申報或化學品登錄，方能安全合規運往目的地。', bullets: ['涵蓋九大類危險物品（易燃液體、氣體、腐蝕性物質、氧化劑等）', '整合陸運、海運、空運多模式客製化運輸規劃', '事前法規檢核，大幅降低退關與罰鍰風險'] },
         en: { tag: 'Transport & DGD', title: 'Dangerous Goods & Chemical Shipping', summary: 'Compliant multimodal road, ocean, and air transport solutions across all 9 UN hazard classes.', detail: 'Across all 9 classes of dangerous goods—such as aerosols, alcohol, hand sanitizers, developers, and corrosive liquids—shipments must comply with IATA DGR, airline variations, and inland transport rules prior to dispatch.', bullets: ['Full coverage of UN Classes 1–9 (flammables, gases, corrosives, oxidizers, etc.)', 'Tailored multimodal planning for air, ocean, and inland trucking', 'Pre-shipment regulatory verification to prevent customs holds and penalties'] }
@@ -141,6 +142,7 @@ $home_url   = home_url('/');
         en: { tag: 'UN Packaging & Labels', title: 'Hazard & Handling Labels', summary: 'IATA / IMDG compliant hazard diamonds, Cargo Aircraft Only (CAO), and lithium battery marks.', detail: 'We supply durable, specification-grade hazard labels across all 9 classes, plus Cargo Aircraft Only (CAO), orientation arrows, and lithium battery handling marks.', bullets: ['Standard diamond Hazard Labels for UN Classes 1–9', 'Cargo Aircraft Only (CAO), Orientation Arrows, and Lithium Battery Marks', 'One-stop supply alongside UN boxes for error-free application'] }
       }
     ];
+    const services = (cfg.services && cfg.services.length) ? cfg.services : defaultServices;
 
     const testimonials = [
       {
@@ -254,10 +256,14 @@ $home_url   = home_url('/');
       const moreLabel = i18n[currentLang].card_more;
       grid.innerHTML = filtered.map(s => {
         const t = s[currentLang];
+        const imgHtml = s.image
+          ? `<div class="mb-4 -mx-2 -mt-2 overflow-hidden border border-slate-200 bg-slate-100"><img src="${s.image}" alt="${t.title}" class="w-full h-36 object-cover" /></div>`
+          : '';
         return `
           <div onclick="openServiceModal('${s.id}')" class="matrix-cell cursor-pointer border-r border-b border-slate-200 p-7 flex flex-col justify-between fade-in">
             <div>
-              <div class="flex items-center justify-between mb-5">
+              ${imgHtml}
+              <div class="flex items-center justify-between mb-4">
                 <span class="text-xs font-mono font-bold text-[#005ea8]">${s.code}</span>
                 <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">${t.tag}</span>
               </div>
@@ -286,9 +292,23 @@ $home_url   = home_url('/');
       const t = s[currentLang];
       document.getElementById('modal-tag').textContent = t.tag;
       document.getElementById('modal-title').textContent = t.title;
+      const imgEl = document.getElementById('modal-img');
+      if (s.image) {
+        imgEl.src = s.image;
+        imgEl.alt = t.title;
+        imgEl.classList.remove('hidden');
+      } else {
+        imgEl.classList.add('hidden');
+      }
       document.getElementById('modal-desc').textContent = t.detail;
-      document.getElementById('modal-bullets').innerHTML = t.bullets.map(b => `<li>${b}</li>`).join('');
-      document.getElementById('modal-cta').onclick = () => { closeModal(); prefillInquiry(s.selectKey); };
+      const bulletsWrap = document.getElementById('modal-bullets-wrap');
+      if (t.bullets && t.bullets.length) {
+        document.getElementById('modal-bullets').innerHTML = t.bullets.map(b => `<li>${b}</li>`).join('');
+        bulletsWrap.classList.remove('hidden');
+      } else {
+        bulletsWrap.classList.add('hidden');
+      }
+      document.getElementById('modal-cta').onclick = () => { closeModal(); prefillInquiry(s.selectKey || t.title); };
       const modal = document.getElementById('service-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
@@ -308,8 +328,20 @@ $home_url   = home_url('/');
         course_cbta: { zh: '您好，我想洽詢「2026~2027 IATA CBTA DGR 課程」簡章與報名方式。', en: 'Hello, I would like to request the brochure and registration details for the 2026–2027 IATA CBTA DGR course.' },
         course_inhouse: { zh: '您好，我們想洽詢企業內訓專班規劃，請與我們聯繫。', en: 'Hello, we would like to inquire about scheduling a tailored corporate in-house DG training workshop.' }
       };
-      if (courseMessages[key]) { select.value = 'iata-training'; msg.value = courseMessages[key][currentLang]; }
-      else { select.value = key; }
+      if (courseMessages[key]) {
+        select.value = 'iata-training';
+        msg.value = courseMessages[key][currentLang];
+      } else if (Array.from(select.options).some(o => o.value === key)) {
+        select.value = key;
+      } else {
+        const matched = Array.from(select.options).find(o => o.text.includes(key) || key.includes(o.text.slice(0, 4)));
+        if (matched) {
+          select.value = matched.value;
+        } else {
+          select.value = 'other';
+          msg.value = currentLang === 'en' ? `Inquiry regarding: ${key}\n` : `您好，我想諮詢「${key}」相關服務：\n`;
+        }
+      }
       document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
       setTimeout(() => document.getElementById('name').focus(), 500);
     }

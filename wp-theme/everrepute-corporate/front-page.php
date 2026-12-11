@@ -511,7 +511,8 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
     addrEn: <?php echo wp_json_encode($er_addr_en); ?>,
     phone: <?php echo wp_json_encode($er_phone); ?>,
     fax: <?php echo wp_json_encode($er_fax); ?>,
-    email: <?php echo wp_json_encode($er_email); ?>
+    email: <?php echo wp_json_encode($er_email); ?>,
+    services: <?php echo wp_json_encode(er_get_services_for_js()); ?>
   };
 </script>
 
