@@ -23,18 +23,18 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
         <div class="flex items-center gap-3">
           <span class="w-8 h-[2px] bg-[#c88a1e]"></span>
           <p class="text-xs font-semibold tracking-[0.22em] text-slate-200 uppercase">
-            EVER REPUTE CO., LTD. &mdash; EST. 2015
+            <?php echo esc_html(er_get_opt('er_hero_eyebrow', 'EVER REPUTE CO., LTD. — EST. 2015')); ?>
           </p>
         </div>
         <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight leading-[1.08] text-white">
-          SAFE LOGISTICS.<br />
-          GLOBAL COMPLIANCE.
+          <?php echo esc_html(er_get_opt('er_hero_h1_1', 'SAFE LOGISTICS.')); ?><br />
+          <?php echo esc_html(er_get_opt('er_hero_h1_2', 'GLOBAL COMPLIANCE.')); ?>
         </h1>
         <p class="text-xl sm:text-2xl font-medium text-sky-200 leading-snug" data-i18n="hero_sub">
-          跨國危險品與化學品運輸安全顧問
+          <?php echo esc_html(er_get_opt('er_hero_sub', '跨國危險品與化學品運輸安全顧問')); ?>
         </p>
         <p class="text-sm sm:text-base text-slate-200/90 leading-relaxed max-w-xl" data-i18n="hero_desc">
-          國際航空公司指定之危險物品授權處理公司。整合 UN 認證包裝、DGD 申報、鋰電池空海運與 IATA CBTA 法規培訓，協助企業產品合規佈局全球市場。
+          <?php echo esc_html(er_get_opt('er_hero_desc', '國際航空公司指定之危險物品授權處理公司。整合 UN 認證包裝、DGD 申報、鋰電池空海運與 IATA CBTA 法規培訓，協助企業產品合規佈局全球市場。')); ?>
         </p>
 
         <div class="flex flex-wrap items-center gap-4 pt-3">
@@ -54,20 +54,20 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
           <div class="py-6 pr-6">
-            <p class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n-html="stat1_num">10<span class="text-sky-400">+</span> 年</p>
-            <p class="text-xs text-slate-300 mt-1 font-medium" data-i18n="stat1_t">危險品與化學品運輸顧問資歷</p>
+            <p class="text-2xl sm:text-3xl font-bold text-white tracking-tight"><?php echo esc_html(er_get_opt('er_stat1_num', '10+ 年')); ?></p>
+            <p class="text-xs text-slate-300 mt-1 font-medium" data-i18n="stat1_t"><?php echo esc_html(er_get_opt('er_stat1_t', '危險品與化學品運輸顧問資歷')); ?></p>
           </div>
           <div class="py-6 lg:px-8">
-            <p class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n-html="stat2_num">2018<span class="text-sky-400"> 起</span></p>
-            <p class="text-xs text-slate-300 mt-1 font-medium" data-i18n="stat2_t">國際航空公司指定授權處理資格</p>
+            <p class="text-2xl sm:text-3xl font-bold text-white tracking-tight"><?php echo esc_html(er_get_opt('er_stat2_num', '2018 起')); ?></p>
+            <p class="text-xs text-slate-300 mt-1 font-medium" data-i18n="stat2_t"><?php echo esc_html(er_get_opt('er_stat2_t', '國際航空公司指定授權處理資格')); ?></p>
           </div>
           <div class="py-6 pr-6 lg:px-8">
-            <p class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n-html="stat3_num">9 大類</p>
-            <p class="text-xs text-slate-300 mt-1 font-medium" data-i18n="stat3_t">全類別 UN 包裝、申報與溫控方案</p>
+            <p class="text-2xl sm:text-3xl font-bold text-white tracking-tight"><?php echo esc_html(er_get_opt('er_stat3_num', '9 大類')); ?></p>
+            <p class="text-xs text-slate-300 mt-1 font-medium" data-i18n="stat3_t"><?php echo esc_html(er_get_opt('er_stat3_t', '全類別 UN 包裝、申報與溫控方案')); ?></p>
           </div>
           <div class="py-6 lg:pl-8">
-            <p class="text-2xl sm:text-3xl font-bold text-white tracking-tight">IATA <span class="text-sky-400">CBTA</span></p>
-            <p class="text-xs text-slate-300 mt-1 font-medium" data-i18n="stat4_t">國際空運法規培訓與企業內訓</p>
+            <p class="text-2xl sm:text-3xl font-bold text-white tracking-tight"><?php echo esc_html(er_get_opt('er_stat4_num', 'IATA CBTA')); ?></p>
+            <p class="text-xs text-slate-300 mt-1 font-medium" data-i18n="stat4_t"><?php echo esc_html(er_get_opt('er_stat4_t', '國際空運法規培訓與企業內訓')); ?></p>
           </div>
         </div>
       </div>
@@ -80,15 +80,15 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
       <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <p class="text-xs font-bold tracking-[0.18em] text-slate-500 uppercase shrink-0" data-i18n="sectors_label">核心服務產業領域</p>
         <div class="flex flex-wrap items-center gap-x-8 gap-y-2 text-xs sm:text-sm font-semibold text-[#091a30]">
-          <span data-i18n="sec_1">半導體與特用化學</span>
+          <span data-i18n="sec_1"><?php echo esc_html(er_get_opt('er_sec_1', '半導體與特用化學')); ?></span>
           <span class="text-slate-300 hidden sm:inline">/</span>
-          <span data-i18n="sec_2">新能源與鋰電池</span>
+          <span data-i18n="sec_2"><?php echo esc_html(er_get_opt('er_sec_2', '新能源與鋰電池')); ?></span>
           <span class="text-slate-300 hidden sm:inline">/</span>
-          <span data-i18n="sec_3">無人機與電動載具</span>
+          <span data-i18n="sec_3"><?php echo esc_html(er_get_opt('er_sec_3', '無人機與電動載具')); ?></span>
           <span class="text-slate-300 hidden sm:inline">/</span>
-          <span data-i18n="sec_4">生技醫療與冷鏈</span>
+          <span data-i18n="sec_4"><?php echo esc_html(er_get_opt('er_sec_4', '生技醫療與冷鏈')); ?></span>
           <span class="text-slate-300 hidden sm:inline">/</span>
-          <span data-i18n="sec_5">國際航空與貨運承攬</span>
+          <span data-i18n="sec_5"><?php echo esc_html(er_get_opt('er_sec_5', '國際航空與貨運承攬')); ?></span>
         </div>
       </div>
     </div>
@@ -101,9 +101,9 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
       <div class="grid lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-6">
           <div class="relative border border-slate-200 bg-slate-100 overflow-hidden">
-            <img src="<?php echo esc_url($theme_uri . '/assets/un-packaging.jpg'); ?>" alt="UN Certified Packaging and Inspection Facility" class="w-full h-[360px] sm:h-[420px] object-cover" />
+            <img src="<?php echo esc_url(er_get_opt('er_p1_img', $theme_uri . '/assets/un-packaging.jpg')); ?>" alt="UN Certified Packaging and Inspection Facility" class="w-full h-[360px] sm:h-[420px] object-cover" />
             <div class="absolute bottom-0 left-0 bg-[#091a30] text-white px-5 py-3 text-xs font-semibold tracking-wider uppercase">
-              PG I / II / III &bull; UN 4G / 4GV CERTIFIED
+              <?php echo esc_html(er_get_opt('er_p1_badge', 'PG I / II / III • UN 4G / 4GV CERTIFIED')); ?>
             </div>
           </div>
         </div>
@@ -112,18 +112,18 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
             <span class="w-6 h-[2px] bg-[#005ea8]"></span>
             <p class="text-xs font-bold tracking-[0.2em] text-[#005ea8] uppercase">OPERATIONAL EXCELLENCE</p>
           </div>
-          <h2 class="text-3xl sm:text-4xl font-bold text-[#091a30] leading-tight" data-i18n="p1_title">國際航空授權處理與 UN 認證包裝</h2>
+          <h2 class="text-3xl sm:text-4xl font-bold text-[#091a30] leading-tight" data-i18n="p1_title"><?php echo esc_html(er_get_opt('er_p1_title', '國際航空授權處理與 UN 認證包裝')); ?></h2>
           <p class="text-slate-600 text-sm sm:text-base leading-relaxed" data-i18n="p1_desc">
-            針對各類化學品、鋰電池與溫控貨品，依據 Packing Group I、II、III 危險等級與內外包裝淨量規定，提供標準與客製化 UN 紙箱、乾冰／保冷袋溫控封裝，並精準對接各大國際航空公司特別條款完成 DGD 申報。
+            <?php echo esc_html(er_get_opt('er_p1_desc', '針對各類化學品、鋰電池與溫控貨品，依據 Packing Group I、II、III 危險等級與內外包裝淨量規定，提供標準與客製化 UN 紙箱、乾冰／保冷袋溫控封裝，並精準對接各大國際航空公司特別條款完成 DGD 申報。')); ?>
           </p>
           <div class="grid sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
             <div class="pt-3">
-              <p class="text-sm font-bold text-[#091a30]" data-i18n="p1_b1_t">精準航司規範判讀</p>
-              <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-i18n="p1_b1_d">熟悉 CI 華航、BR 長榮、EK 阿聯酋、UPS 與 FedEx 之嚴格條款與淨量限制。</p>
+              <p class="text-sm font-bold text-[#091a30]" data-i18n="p1_b1_t"><?php echo esc_html(er_get_opt('er_p1_b1_t', '精準航司規範判讀')); ?></p>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-i18n="p1_b1_d"><?php echo esc_html(er_get_opt('er_p1_b1_d', '熟悉 CI 華航、BR 長榮、EK 阿聯酋、UPS 與 FedEx 之嚴格條款與淨量限制。')); ?></p>
             </div>
             <div class="pt-3">
-              <p class="text-sm font-bold text-[#091a30]" data-i18n="p1_b2_t">桃園機場即時作業支援</p>
-              <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-i18n="p1_b2_d">鄰近桃園國際機場貨運樞紐，快速支援現場封裝、標籤補正與緊急出貨。</p>
+              <p class="text-sm font-bold text-[#091a30]" data-i18n="p1_b2_t"><?php echo esc_html(er_get_opt('er_p1_b2_t', '桃園機場即時作業支援')); ?></p>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-i18n="p1_b2_d"><?php echo esc_html(er_get_opt('er_p1_b2_d', '鄰近桃園國際機場貨運樞紐，快速支援現場封裝、標籤補正與緊急出貨。')); ?></p>
             </div>
           </div>
           <div class="pt-2">
@@ -142,18 +142,18 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
             <span class="w-6 h-[2px] bg-[#005ea8]"></span>
             <p class="text-xs font-bold tracking-[0.2em] text-[#005ea8] uppercase">REGULATORY &amp; ADVISORY</p>
           </div>
-          <h2 class="text-3xl sm:text-4xl font-bold text-[#091a30] leading-tight" data-i18n="p2_title">IATA CBTA 企業培訓與全球法規顧問</h2>
+          <h2 class="text-3xl sm:text-4xl font-bold text-[#091a30] leading-tight" data-i18n="p2_title"><?php echo esc_html(er_get_opt('er_p2_title', 'IATA CBTA 企業培訓與全球法規顧問')); ?></h2>
           <p class="text-slate-600 text-sm sm:text-base leading-relaxed" data-i18n="p2_desc">
-            因應美國、歐盟及主要工業國家對危險品及化學品法規日趨嚴謹，自 2019 年起，乘譽國際持續開辦 IATA CBTA 職能導向訓練課程與企業內訓專班，並提供 GHS 規範之 SDS 物質安全資料表編寫，協助企業從研發端至物流端全面合規。
+            <?php echo esc_html(er_get_opt('er_p2_desc', '因應美國、歐盟及主要工業國家對危險品及化學品法規日趨嚴謹，自 2019 年起，乘譽國際持續開辦 IATA CBTA 職能導向訓練課程與企業內訓專班，並提供 GHS 規範之 SDS 物質安全資料表編寫，協助企業從研發端至物流端全面合規。')); ?>
           </p>
           <div class="grid sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
             <div class="pt-3">
-              <p class="text-sm font-bold text-[#091a30]" data-i18n="p2_b1_t">年度 DGR 與鋰電池法規更新</p>
-              <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-i18n="p2_b1_d">即時掌握最新年度 IATA DGR 修訂、UN38.3 規範與電池充電狀態（SoC）要求。</p>
+              <p class="text-sm font-bold text-[#091a30]" data-i18n="p2_b1_t"><?php echo esc_html(er_get_opt('er_p2_b1_t', '年度 DGR 與鋰電池法規更新')); ?></p>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-i18n="p2_b1_d"><?php echo esc_html(er_get_opt('er_p2_b1_d', '即時掌握最新年度 IATA DGR 修訂、UN38.3 規範與電池充電狀態（SoC）要求。')); ?></p>
             </div>
             <div class="pt-3">
-              <p class="text-sm font-bold text-[#091a30]" data-i18n="p2_b2_t">客製化企業出貨 SOP 建置</p>
-              <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-i18n="p2_b2_d">直接以貴司產品特性編寫 SDS 並建立標準作業流程，降低長期合規成本。</p>
+              <p class="text-sm font-bold text-[#091a30]" data-i18n="p2_b2_t"><?php echo esc_html(er_get_opt('er_p2_b2_t', '客製化企業出貨 SOP 建置')); ?></p>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-i18n="p2_b2_d"><?php echo esc_html(er_get_opt('er_p2_b2_d', '直接以貴司產品特性編寫 SDS 並建立標準作業流程，降低長期合規成本。')); ?></p>
             </div>
           </div>
           <div class="pt-2">
@@ -165,9 +165,9 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
         </div>
         <div class="lg:col-span-6 order-1 lg:order-2">
           <div class="relative border border-slate-200 bg-slate-100 overflow-hidden">
-            <img src="<?php echo esc_url($theme_uri . '/assets/advisory-team.jpg'); ?>" alt="IATA Compliance Advisory Team" class="w-full h-[360px] sm:h-[420px] object-cover object-left" />
+            <img src="<?php echo esc_url(er_get_opt('er_p2_img', $theme_uri . '/assets/advisory-team.jpg')); ?>" alt="IATA Compliance Advisory Team" class="w-full h-[360px] sm:h-[420px] object-cover object-left" />
             <div class="absolute bottom-0 right-0 bg-[#091a30] text-white px-5 py-3 text-xs font-semibold tracking-wider uppercase">
-              IATA CBTA &bull; GHS / SDS ADVISORY
+              <?php echo esc_html(er_get_opt('er_p2_badge', 'IATA CBTA • GHS / SDS ADVISORY')); ?>
             </div>
           </div>
         </div>
@@ -217,26 +217,26 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
         </div>
         <div class="lg:col-span-6">
           <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="about_desc">
-            乘譽國際（Ever Repute, GoER）企業總部位於台灣桃園，鄰近桃園國際機場航空物流樞紐。我們結合實務包裝技術、航空公司規範判讀與國際法規教學能量，協助台灣與全球企業在嚴格的跨國法規下，實現運輸安全最佳化。
+            <?php echo esc_html(er_get_opt('er_about_desc', '乘譽國際（Ever Repute, GoER）企業總部位於台灣桃園，鄰近桃園國際機場航空物流樞紐。我們結合實務包裝技術、航空公司規範判讀與國際法規教學能量，協助台灣與全球企業在嚴格的跨國法規下，實現運輸安全最佳化。')); ?>
           </p>
         </div>
       </div>
 
       <div class="grid md:grid-cols-3 gap-10 pt-14">
         <div class="space-y-3 border-t-2 border-[#c88a1e] pt-6">
-          <p class="text-2xl font-extrabold font-mono text-white">2015</p>
-          <h3 class="text-lg font-bold text-white" data-i18n="ms1_t">成立乘譽國際有限公司</h3>
-          <p class="text-sm text-slate-300 leading-relaxed" data-i18n="ms1_d">深耕台灣桃園，專注為全球客戶提供化學品及危險物品於陸、海、空運運輸模式中的客製化專業顧問與安全包裝服務。</p>
+          <p class="text-2xl font-extrabold font-mono text-white"><?php echo esc_html(er_get_opt('er_ms1_year', '2015')); ?></p>
+          <h3 class="text-lg font-bold text-white" data-i18n="ms1_t"><?php echo esc_html(er_get_opt('er_ms1_t', '成立乘譽國際有限公司')); ?></h3>
+          <p class="text-sm text-slate-300 leading-relaxed" data-i18n="ms1_d"><?php echo esc_html(er_get_opt('er_ms1_d', '深耕台灣桃園，專注為全球客戶提供化學品及危險物品於陸、海、空運運輸模式中的客製化專業顧問與安全包裝服務。')); ?></p>
         </div>
         <div class="space-y-3 border-t-2 border-[#0077c8] pt-6">
-          <p class="text-2xl font-extrabold font-mono text-white">2018</p>
-          <h3 class="text-lg font-bold text-white" data-i18n="ms2_t">獲國際航空公司指定授權處理資格</h3>
-          <p class="text-sm text-slate-300 leading-relaxed" data-i18n="ms2_d">陸續受託成為全球知名國際級航空公司指定之危險物品授權處理公司，針對各航空公司之專業級客戶提供精確、即時的服務支援。</p>
+          <p class="text-2xl font-extrabold font-mono text-white"><?php echo esc_html(er_get_opt('er_ms2_year', '2018')); ?></p>
+          <h3 class="text-lg font-bold text-white" data-i18n="ms2_t"><?php echo esc_html(er_get_opt('er_ms2_t', '獲國際航空公司指定授權處理資格')); ?></h3>
+          <p class="text-sm text-slate-300 leading-relaxed" data-i18n="ms2_d"><?php echo esc_html(er_get_opt('er_ms2_d', '陸續受託成為全球知名國際級航空公司指定之危險物品授權處理公司，針對各航空公司之專業級客戶提供精確、即時的服務支援。')); ?></p>
         </div>
         <div class="space-y-3 border-t-2 border-sky-400 pt-6">
-          <p class="text-2xl font-extrabold font-mono text-white" data-i18n="ms3_year">2019–今</p>
-          <h3 class="text-lg font-bold text-white" data-i18n="ms3_t">開創 IATA DGR 法規訓練與全球合規顧問</h3>
-          <p class="text-sm text-slate-300 leading-relaxed" data-i18n="ms3_d">因應美國、歐盟及主要工業國家對危險品及化學品法規日趨嚴謹，設計一系列專業訓練課程與企業顧問服務，健全客戶全球銷售佈局。</p>
+          <p class="text-2xl font-extrabold font-mono text-white" data-i18n="ms3_year"><?php echo esc_html(er_get_opt('er_ms3_year', '2019–今')); ?></p>
+          <h3 class="text-lg font-bold text-white" data-i18n="ms3_t"><?php echo esc_html(er_get_opt('er_ms3_t', '開創 IATA DGR 法規訓練與全球合規顧問')); ?></h3>
+          <p class="text-sm text-slate-300 leading-relaxed" data-i18n="ms3_d"><?php echo esc_html(er_get_opt('er_ms3_d', '因應美國、歐盟及主要工業國家對危險品及化學品法規日趨嚴謹，設計一系列專業訓練課程與企業顧問服務，健全客戶全球銷售佈局。')); ?></p>
         </div>
       </div>
     </div>
@@ -512,7 +512,9 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
     phone: <?php echo wp_json_encode($er_phone); ?>,
     fax: <?php echo wp_json_encode($er_fax); ?>,
     email: <?php echo wp_json_encode($er_email); ?>,
-    services: <?php echo wp_json_encode(er_get_services_for_js()); ?>
+    services: <?php echo wp_json_encode(er_get_services_for_js()); ?>,
+    testimonials: <?php echo wp_json_encode(er_get_testimonials_for_js()); ?>,
+    zhOverrides: <?php echo wp_json_encode(er_get_zh_overrides_for_js()); ?>
   };
 </script>
 

@@ -360,7 +360,6 @@ function er_customize_register($wp_customize) {
         ));
     }
 
-    // 正式版開關：預設隱藏示意「合作迴響」，待填入真實客戶評價後再勾選顯示
     $wp_customize->add_setting('er_show_testimonials', array(
         'default'           => false,
         'sanitize_callback' => 'wp_validate_boolean',
@@ -371,11 +370,205 @@ function er_customize_register($wp_customize) {
         'section'     => 'er_company_info',
         'type'        => 'checkbox',
     ));
+
+    // A. 主視覺與 KPI 數據設定
+    $wp_customize->add_section('er_hero_section', array(
+        'title'    => '乘譽首頁主視覺與 KPI 設定',
+        'priority' => 31,
+    ));
+
+    $wp_customize->add_setting('er_hero_bg', array(
+        'default'           => get_template_directory_uri() . '/assets/hero-cargo.jpg',
+        'sanitize_callback' => 'esc_url_raw',
+    ));
+    $wp_customize->add_control(new WP_Customize_Image_Control($wp_customize, 'er_hero_bg', array(
+        'label'   => '主視覺背景圖片（建議 16:9 橫圖）',
+        'section' => 'er_hero_section',
+    )));
+
+    $hero_fields = array(
+        'er_hero_eyebrow' => array('頂部小標', 'EVER REPUTE CO., LTD. — EST. 2015', 'text'),
+        'er_hero_h1_1'    => array('主標題第一行', 'SAFE LOGISTICS.', 'text'),
+        'er_hero_h1_2'    => array('主標題第二行', 'GLOBAL COMPLIANCE.', 'text'),
+        'er_hero_sub'     => array('中文副標題', '跨國危險品與化學品運輸安全顧問', 'text'),
+        'er_hero_desc'    => array('主視覺說明文字', '國際航空公司指定之危險物品授權處理公司。整合 UN 認證包裝、DGD 申報、鋰電池空海運與 IATA CBTA 法規培訓，協助企業產品合規佈局全球市場。', 'textarea'),
+        'er_stat1_num'    => array('KPI 1 數字', '10+ 年', 'text'),
+        'er_stat1_t'      => array('KPI 1 說明', '危險品與化學品運輸顧問資歷', 'text'),
+        'er_stat2_num'    => array('KPI 2 數字', '2018 起', 'text'),
+        'er_stat2_t'      => array('KPI 2 說明', '國際航空公司指定授權處理資格', 'text'),
+        'er_stat3_num'    => array('KPI 3 數字', '9 大類', 'text'),
+        'er_stat3_t'      => array('KPI 3 說明', '全類別 UN 包裝、申報與溫控方案', 'text'),
+        'er_stat4_num'    => array('KPI 4 數字', 'IATA CBTA', 'text'),
+        'er_stat4_t'      => array('KPI 4 說明', '國際空運法規培訓與企業內訓', 'text'),
+    );
+    foreach ($hero_fields as $k => $cfg) {
+        $wp_customize->add_setting($k, array('default' => $cfg[1], 'sanitize_callback' => $cfg[2] === 'textarea' ? 'sanitize_textarea_field' : 'sanitize_text_field'));
+        $wp_customize->add_control($k, array('label' => $cfg[0], 'section' => 'er_hero_section', 'type' => $cfg[2]));
+    }
+
+    // B. 核心產業領域與兩大企業解決方案
+    $wp_customize->add_section('er_solutions_section', array(
+        'title'    => '乘譽解決方案與產業領域',
+        'priority' => 32,
+    ));
+
+    $wp_customize->add_setting('er_p1_img', array(
+        'default'           => get_template_directory_uri() . '/assets/un-packaging.jpg',
+        'sanitize_callback' => 'esc_url_raw',
+    ));
+    $wp_customize->add_control(new WP_Customize_Image_Control($wp_customize, 'er_p1_img', array(
+        'label'   => '解決方案一圖片（UN 包裝實景）',
+        'section' => 'er_solutions_section',
+    )));
+
+    $wp_customize->add_setting('er_p2_img', array(
+        'default'           => get_template_directory_uri() . '/assets/advisory-team.jpg',
+        'sanitize_callback' => 'esc_url_raw',
+    ));
+    $wp_customize->add_control(new WP_Customize_Image_Control($wp_customize, 'er_p2_img', array(
+        'label'   => '解決方案二圖片（顧問團隊／培訓）',
+        'section' => 'er_solutions_section',
+    )));
+
+    $sol_fields = array(
+        'er_sec_1'    => array('核心產業 1', '半導體與特用化學', 'text'),
+        'er_sec_2'    => array('核心產業 2', '新能源與鋰電池', 'text'),
+        'er_sec_3'    => array('核心產業 3', '無人機與電動載具', 'text'),
+        'er_sec_4'    => array('核心產業 4', '生技醫療與冷鏈', 'text'),
+        'er_sec_5'    => array('核心產業 5', '國際航空與貨運承攬', 'text'),
+        'er_p1_badge' => array('方案一圖片標籤', 'PG I / II / III • UN 4G / 4GV CERTIFIED', 'text'),
+        'er_p1_title' => array('方案一標題', '國際航空授權處理與 UN 認證包裝', 'text'),
+        'er_p1_desc'  => array('方案一說明', '針對各類化學品、鋰電池與溫控貨品，依據 Packing Group I、II、III 危險等級與內外包裝淨量規定，提供標準與客製化 UN 紙箱、乾冰／保冷袋溫控封裝，並精準對接各大國際航空公司特別條款完成 DGD 申報。', 'textarea'),
+        'er_p1_b1_t'  => array('方案一重點 1 標題', '精準航司規範判讀', 'text'),
+        'er_p1_b1_d'  => array('方案一重點 1 說明', '熟悉 CI 華航、BR 長榮、EK 阿聯酋、UPS 與 FedEx 之嚴格條款與淨量限制。', 'textarea'),
+        'er_p1_b2_t'  => array('方案一重點 2 標題', '桃園機場即時作業支援', 'text'),
+        'er_p1_b2_d'  => array('方案一重點 2 說明', '鄰近桃園國際機場貨運樞紐，快速支援現場封裝、標籤補正與緊急出貨。', 'textarea'),
+        'er_p2_badge' => array('方案二圖片標籤', 'IATA CBTA • GHS / SDS ADVISORY', 'text'),
+        'er_p2_title' => array('方案二標題', 'IATA CBTA 企業培訓與全球法規顧問', 'text'),
+        'er_p2_desc'  => array('方案二說明', '因應美國、歐盟及主要工業國家對危險品及化學品法規日趨嚴謹，自 2019 年起，乘譽國際持續開辦 IATA CBTA 職能導向訓練課程與企業內訓專班，並提供 GHS 規範之 SDS 物質安全資料表編寫，協助企業從研發端至物流端全面合規。', 'textarea'),
+        'er_p2_b1_t'  => array('方案二重點 1 標題', '年度 DGR 與鋰電池法規更新', 'text'),
+        'er_p2_b1_d'  => array('方案二重點 1 說明', '即時掌握最新年度 IATA DGR 修訂、UN38.3 規範與電池充電狀態（SoC）要求。', 'textarea'),
+        'er_p2_b2_t'  => array('方案二重點 2 標題', '客製化企業出貨 SOP 建置', 'text'),
+        'er_p2_b2_d'  => array('方案二重點 2 說明', '直接以貴司產品特性編寫 SDS 並建立標準作業流程，降低長期合規成本。', 'textarea'),
+    );
+    foreach ($sol_fields as $k => $cfg) {
+        $wp_customize->add_setting($k, array('default' => $cfg[1], 'sanitize_callback' => $cfg[2] === 'textarea' ? 'sanitize_textarea_field' : 'sanitize_text_field'));
+        $wp_customize->add_control($k, array('label' => $cfg[0], 'section' => 'er_solutions_section', 'type' => $cfg[2]));
+    }
+
+    // C. 品牌里程碑與合作迴響
+    $wp_customize->add_section('er_heritage_section', array(
+        'title'    => '乘譽里程碑與合作迴響',
+        'priority' => 33,
+    ));
+    $her_fields = array(
+        'er_about_desc' => array('關於乘譽簡介', '乘譽國際（Ever Repute, GoER）企業總部位於台灣桃園，鄰近桃園國際機場航空物流樞紐。我們結合實務包裝技術、航空公司規範判讀與國際法規教學能量，協助台灣與全球企業在嚴格的跨國法規下，實現運輸安全最佳化。', 'textarea'),
+        'er_ms1_year'   => array('里程碑 1 年份', '2015', 'text'),
+        'er_ms1_t'      => array('里程碑 1 標題', '成立乘譽國際有限公司', 'text'),
+        'er_ms1_d'      => array('里程碑 1 說明', '深耕台灣桃園，專注為全球客戶提供化學品及危險物品於陸、海、空運運輸模式中的客製化專業顧問與安全包裝服務。', 'textarea'),
+        'er_ms2_year'   => array('里程碑 2 年份', '2018', 'text'),
+        'er_ms2_t'      => array('里程碑 2 標題', '獲國際航空公司指定授權處理資格', 'text'),
+        'er_ms2_d'      => array('里程碑 2 說明', '陸續受託成為全球知名國際級航空公司指定之危險物品授權處理公司，針對各航空公司之專業級客戶提供精確、即時的服務支援。', 'textarea'),
+        'er_ms3_year'   => array('里程碑 3 年份', '2019–今', 'text'),
+        'er_ms3_t'      => array('里程碑 3 標題', '開創 IATA DGR 法規訓練與全球合規顧問', 'text'),
+        'er_ms3_d'      => array('里程碑 3 說明', '因應美國、歐盟及主要工業國家對危險品及化學品法規日趨嚴謹，設計一系列專業訓練課程與企業顧問服務，健全客戶全球銷售佈局。', 'textarea'),
+        'er_t1_quote'   => array('合作迴響 1 評語', '「我們出口歐美的半導體顯影液與特用化學品法規非常繁雜，乘譽團隊從 SDS 檢核、UN 紙箱配置到航空公司 DGD 申報全程把關，讓我們的急件出貨零退關、交期完全掌握。」', 'textarea'),
+        'er_t1_author'  => array('合作迴響 1 稱謂', '陳經理', 'text'),
+        'er_t1_role'    => array('合作迴響 1 職稱／公司', '供應鏈與出口物流主管｜台灣半導體化學材料製造商', 'text'),
+        'er_t2_quote'   => array('合作迴響 2 評語', '「每年 IATA 鋰電池運輸規範都在更新，乘譽不僅協助我們解決高瓦時無人機電池的空運難題，更直接到廠開設企業內訓，幫助研發與包裝團隊建立完整 SOP。」', 'textarea'),
+        'er_t2_author'  => array('合作迴響 2 稱謂', '林總監', 'text'),
+        'er_t2_role'    => array('合作迴響 2 職稱／公司', '海外業務總監｜工業無人機與電動載具品牌', 'text'),
+        'er_t3_quote'   => array('合作迴響 3 評語', '「身為貨運承攬業者，最看重授權處理夥伴的專業度與反應速度。乘譽鄰近桃園機場且熟悉華航、長榮與各大外籍航司條款，是我們處理高難度危險品的首選夥伴。」', 'textarea'),
+        'er_t3_author'  => array('合作迴響 3 稱謂', '張副理', 'text'),
+        'er_t3_role'    => array('合作迴響 3 職稱／公司', '空運出口部副理｜國際貨運承攬企業', 'text'),
+    );
+    foreach ($her_fields as $k => $cfg) {
+        $wp_customize->add_setting($k, array('default' => $cfg[1], 'sanitize_callback' => $cfg[2] === 'textarea' ? 'sanitize_textarea_field' : 'sanitize_text_field'));
+        $wp_customize->add_control($k, array('label' => $cfg[0], 'section' => 'er_heritage_section', 'type' => $cfg[2]));
+    }
 }
 add_action('customize_register', 'er_customize_register');
 
 function er_get_opt($key, $default = '') {
-    return get_theme_mod($key, $default);
+    $val = get_theme_mod($key, $default);
+    return ($val === '' || $val === null) ? $default : $val;
+}
+
+function er_get_zh_overrides_for_js() {
+    return array(
+        'hero_sub'   => er_get_opt('er_hero_sub', '跨國危險品與化學品運輸安全顧問'),
+        'hero_desc'  => er_get_opt('er_hero_desc', '國際航空公司指定之危險物品授權處理公司。整合 UN 認證包裝、DGD 申報、鋰電池空海運與 IATA CBTA 法規培訓，協助企業產品合規佈局全球市場。'),
+        'stat1_t'    => er_get_opt('er_stat1_t', '危險品與化學品運輸顧問資歷'),
+        'stat2_t'    => er_get_opt('er_stat2_t', '國際航空公司指定授權處理資格'),
+        'stat3_t'    => er_get_opt('er_stat3_t', '全類別 UN 包裝、申報與溫控方案'),
+        'stat4_t'    => er_get_opt('er_stat4_t', '國際空運法規培訓與企業內訓'),
+        'sec_1'      => er_get_opt('er_sec_1', '半導體與特用化學'),
+        'sec_2'      => er_get_opt('er_sec_2', '新能源與鋰電池'),
+        'sec_3'      => er_get_opt('er_sec_3', '無人機與電動載具'),
+        'sec_4'      => er_get_opt('er_sec_4', '生技醫療與冷鏈'),
+        'sec_5'      => er_get_opt('er_sec_5', '國際航空與貨運承攬'),
+        'p1_title'   => er_get_opt('er_p1_title', '國際航空授權處理與 UN 認證包裝'),
+        'p1_desc'    => er_get_opt('er_p1_desc', '針對各類化學品、鋰電池與溫控貨品，依據 Packing Group I、II、III 危險等級與內外包裝淨量規定，提供標準與客製化 UN 紙箱、乾冰／保冷袋溫控封裝，並精準對接各大國際航空公司特別條款完成 DGD 申報。'),
+        'p1_b1_t'    => er_get_opt('er_p1_b1_t', '精準航司規範判讀'),
+        'p1_b1_d'    => er_get_opt('er_p1_b1_d', '熟悉 CI 華航、BR 長榮、EK 阿聯酋、UPS 與 FedEx 之嚴格條款與淨量限制。'),
+        'p1_b2_t'    => er_get_opt('er_p1_b2_t', '桃園機場即時作業支援'),
+        'p1_b2_d'    => er_get_opt('er_p1_b2_d', '鄰近桃園國際機場貨運樞紐，快速支援現場封裝、標籤補正與緊急出貨。'),
+        'p2_title'   => er_get_opt('er_p2_title', 'IATA CBTA 企業培訓與全球法規顧問'),
+        'p2_desc'    => er_get_opt('er_p2_desc', '因應美國、歐盟及主要工業國家對危險品及化學品法規日趨嚴謹，自 2019 年起，乘譽國際持續開辦 IATA CBTA 職能導向訓練課程與企業內訓專班，並提供 GHS 規範之 SDS 物質安全資料表編寫，協助企業從研發端至物流端全面合規。'),
+        'p2_b1_t'    => er_get_opt('er_p2_b1_t', '年度 DGR 與鋰電池法規更新'),
+        'p2_b1_d'    => er_get_opt('er_p2_b1_d', '即時掌握最新年度 IATA DGR 修訂、UN38.3 規範與電池充電狀態（SoC）要求。'),
+        'p2_b2_t'    => er_get_opt('er_p2_b2_t', '客製化企業出貨 SOP 建置'),
+        'p2_b2_d'    => er_get_opt('er_p2_b2_d', '直接以貴司產品特性編寫 SDS 並建立標準作業流程，降低長期合規成本。'),
+        'about_desc' => er_get_opt('er_about_desc', '乘譽國際（Ever Repute, GoER）企業總部位於台灣桃園，鄰近桃園國際機場航空物流樞紐。我們結合實務包裝技術、航空公司規範判讀與國際法規教學能量，協助台灣與全球企業在嚴格的跨國法規下，實現運輸安全最佳化。'),
+        'ms1_t'      => er_get_opt('er_ms1_t', '成立乘譽國際有限公司'),
+        'ms1_d'      => er_get_opt('er_ms1_d', '深耕台灣桃園，專注為全球客戶提供化學品及危險物品於陸、海、空運運輸模式中的客製化專業顧問與安全包裝服務。'),
+        'ms2_t'      => er_get_opt('er_ms2_t', '獲國際航空公司指定授權處理資格'),
+        'ms2_d'      => er_get_opt('er_ms2_d', '陸續受託成為全球知名國際級航空公司指定之危險物品授權處理公司，針對各航空公司之專業級客戶提供精確、即時的服務支援。'),
+        'ms3_year'   => er_get_opt('er_ms3_year', '2019–今'),
+        'ms3_t'      => er_get_opt('er_ms3_t', '開創 IATA DGR 法規訓練與全球合規顧問'),
+        'ms3_d'      => er_get_opt('er_ms3_d', '因應美國、歐盟及主要工業國家對危險品及化學品法規日趨嚴謹，設計一系列專業訓練課程與企業顧問服務，健全客戶全球銷售佈局。'),
+    );
+}
+
+function er_get_testimonials_for_js() {
+    return array(
+        array(
+            'zh' => array(
+                'quote'  => er_get_opt('er_t1_quote', '「我們出口歐美的半導體顯影液與特用化學品法規非常繁雜，乘譽團隊從 SDS 檢核、UN 紙箱配置到航空公司 DGD 申報全程把關，讓我們的急件出貨零退關、交期完全掌握。」'),
+                'author' => er_get_opt('er_t1_author', '陳經理'),
+                'role'   => er_get_opt('er_t1_role', '供應鏈與出口物流主管｜台灣半導體化學材料製造商'),
+            ),
+            'en' => array(
+                'quote'  => '"Exporting semiconductor developers and specialty chemicals to the US and EU involves complex regulations. Ever Repute handles everything from SDS verification and UN packaging to airline DGD filing—giving us zero rejections and reliable lead times."',
+                'author' => 'Manager Chen',
+                'role'   => 'Supply Chain & Export Logistics Lead | Semiconductor Chemical Manufacturer',
+            ),
+        ),
+        array(
+            'zh' => array(
+                'quote'  => er_get_opt('er_t2_quote', '「每年 IATA 鋰電池運輸規範都在更新，乘譽不僅協助我們解決高瓦時無人機電池的空運難題，更直接到廠開設企業內訓，幫助研發與包裝團隊建立完整 SOP。」'),
+                'author' => er_get_opt('er_t2_author', '林總監'),
+                'role'   => er_get_opt('er_t2_role', '海外業務總監｜工業無人機與電動載具品牌'),
+            ),
+            'en' => array(
+                'quote'  => '"With IATA lithium battery rules changing every year, Ever Repute not only solved our high-Wh drone battery air freight challenges, but also delivered on-site training to establish solid internal SOPs."',
+                'author' => 'Director Lin',
+                'role'   => 'Global Sales Director | Industrial UAV & EV Brand',
+            ),
+        ),
+        array(
+            'zh' => array(
+                'quote'  => er_get_opt('er_t3_quote', '「身為貨運承攬業者，最看重授權處理夥伴的專業度與反應速度。乘譽鄰近桃園機場且熟悉華航、長榮與各大外籍航司條款，是我們處理高難度危險品的首選夥伴。」'),
+                'author' => er_get_opt('er_t3_author', '張副理'),
+                'role'   => er_get_opt('er_t3_role', '空運出口部副理｜國際貨運承攬企業'),
+            ),
+            'en' => array(
+                'quote'  => '"As an international freight forwarder, we rely on fast, accurate authorized DG handlers. Located right next to TPE Airport and deeply versed in CI, BR, and global carrier rules, Ever Repute is our go-to partner."',
+                'author' => 'Deputy Manager Chang',
+                'role'   => 'Air Export Department | International Freight Forwarder',
+            ),
+        ),
+    );
 }
 
 /**

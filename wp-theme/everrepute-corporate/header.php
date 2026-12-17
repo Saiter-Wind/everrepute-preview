@@ -13,10 +13,11 @@ $home_url = home_url('/');
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <?php wp_head(); ?>
   <style>
+    <?php $er_hero_bg = er_get_opt('er_hero_bg', get_template_directory_uri() . '/assets/hero-cargo.jpg'); ?>
     .hero-aviation {
       background-image:
         linear-gradient(95deg, rgba(6, 19, 36, 0.94) 0%, rgba(9, 26, 48, 0.84) 46%, rgba(9, 26, 48, 0.35) 100%),
-        url('<?php echo esc_url(get_template_directory_uri() . '/assets/hero-cargo.jpg'); ?>');
+        url('<?php echo esc_url($er_hero_bg); ?>');
       background-size: cover;
       background-position: center 55%;
       position: relative;
@@ -25,7 +26,7 @@ $home_url = home_url('/');
       .hero-aviation {
         background-image:
           linear-gradient(180deg, rgba(6, 19, 36, 0.90) 0%, rgba(9, 26, 48, 0.84) 65%, rgba(6, 19, 36, 0.94) 100%),
-          url('<?php echo esc_url(get_template_directory_uri() . '/assets/hero-cargo.jpg'); ?>');
+          url('<?php echo esc_url($er_hero_bg); ?>');
       }
     }
   </style>

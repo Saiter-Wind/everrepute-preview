@@ -144,7 +144,7 @@ $home_url   = home_url('/');
     ];
     const services = (cfg.services && cfg.services.length) ? cfg.services : defaultServices;
 
-    const testimonials = [
+    const defaultTestimonials = [
       {
         zh: { quote: '「我們出口歐美的半導體顯影液與特用化學品法規非常繁雜，乘譽團隊從 SDS 檢核、UN 紙箱配置到航空公司 DGD 申報全程把關，讓我們的急件出貨零退關、交期完全掌握。」', author: '陳經理', role: '供應鏈與出口物流主管｜台灣半導體化學材料製造商' },
         en: { quote: '"Exporting semiconductor developers and specialty chemicals to the US and EU involves complex regulations. Ever Repute handles everything from SDS verification and UN packaging to airline DGD filing—giving us zero rejections and reliable lead times."', author: 'Manager Chen', role: 'Supply Chain & Export Logistics Lead | Semiconductor Chemical Manufacturer' }
@@ -158,6 +158,7 @@ $home_url   = home_url('/');
         en: { quote: '"As an international freight forwarder, we rely on fast, accurate authorized DG handlers. Located right next to TPE Airport and deeply versed in CI, BR, and global carrier rules, Ever Repute is our go-to partner."', author: 'Deputy Manager Chang', role: 'Air Export Department | International Freight Forwarder' }
       }
     ];
+    const testimonials = (cfg.testimonials && cfg.testimonials.length) ? cfg.testimonials : defaultTestimonials;
 
     const i18n = {
       zh: {
@@ -419,6 +420,7 @@ $home_url   = home_url('/');
     function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
     function closeMobileMenu() { document.getElementById('mobile-menu').classList.add('hidden'); }
 
+    if (cfg.zhOverrides) { Object.assign(i18n.zh, cfg.zhOverrides); }
     function applyLanguage(lang) {
       currentLang = lang;
       const dict = i18n[lang];
