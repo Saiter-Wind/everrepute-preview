@@ -104,7 +104,7 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
             <img id="p1-slide-0" src="<?php echo esc_url(er_get_opt('er_p1_img', $theme_uri . '/assets/un-packaging.jpg')); ?>" alt="UN Certified Packaging and Inspection Facility" class="p1-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-100" />
             <img id="p1-slide-1" src="<?php echo esc_url($theme_uri . '/assets/boxes/all-boxes.jpg'); ?>" alt="Ever Repute UN Certified Boxes Collection" class="p1-slide absolute inset-0 w-full h-full object-contain bg-white p-4 transition-opacity duration-700 opacity-0" />
             <div class="absolute bottom-0 left-0 bg-[#091a30] text-white px-5 py-3 text-xs font-semibold tracking-wider uppercase z-10">
-              <?php echo esc_html(er_get_opt('er_p1_badge', 'PG I / II / III • UN 4G / 4GV CERTIFIED')); ?>
+              <?php echo esc_html(er_get_opt('er_p1_badge', 'PG I / II / III • UN 4G CERTIFIED')); ?>
             </div>
             <div class="absolute bottom-3.5 right-4 flex items-center gap-2 z-10">
               <button type="button" onclick="setP1Slide(0)" class="p1-dot w-6 h-1.5 bg-[#005ea8] transition-all" aria-label="Slide 1"></button>
