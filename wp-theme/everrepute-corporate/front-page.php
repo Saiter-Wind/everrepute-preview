@@ -199,6 +199,20 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
       </div>
 
       <div id="services-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 bg-white border-t border-l border-slate-200 shadow-sm"></div>
+
+      <!-- UN BOXES PACKAGING CATALOG (Inside Services Section) -->
+      <div id="un-boxes" class="mt-20 pt-16 border-t border-slate-200 scroll-mt-24">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="text-xs font-bold tracking-[0.2em] text-[#005ea8] uppercase">UN BOXES &amp; PACKAGING</p>
+          <h3 class="text-2xl sm:text-3xl font-bold text-[#091a30] mt-2" data-i18n="boxes_title">UN 紙箱包裝</h3>
+          <p class="text-sm text-slate-500 mt-1 font-medium">UN Boxes</p>
+          <p class="text-sm sm:text-base text-slate-600 mt-3" data-i18n="boxes_desc">
+            我們提供 UN 危險品紙箱以及危險品專業代包裝，包裝箱（4G/4GV）與 UN 容器尺寸可供選擇如下：
+          </p>
+        </div>
+
+        <div id="un-boxes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+      </div>
     </div>
   </section>
 
@@ -513,6 +527,7 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
     fax: <?php echo wp_json_encode($er_fax); ?>,
     email: <?php echo wp_json_encode($er_email); ?>,
     services: <?php echo wp_json_encode(er_get_services_for_js()); ?>,
+    boxes: <?php echo wp_json_encode(er_get_boxes_for_js()); ?>,
     testimonials: <?php echo wp_json_encode(er_get_testimonials_for_js()); ?>,
     zhOverrides: <?php echo wp_json_encode(er_get_zh_overrides_for_js()); ?>
   };

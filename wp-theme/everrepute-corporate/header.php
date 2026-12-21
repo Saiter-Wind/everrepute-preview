@@ -95,7 +95,7 @@ $home_url = home_url('/');
             <div class="absolute left-0 top-full pt-2 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200">
               <div class="bg-white shadow-xl border border-slate-200 py-1.5">
                 <a href="<?php echo esc_url($home_url . '#services'); ?>" onclick="if(typeof filterServices==='function')filterServices('transport')" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#005ea8]" data-i18n="dd_transport">危險品運送與 DGD 申報</a>
-                <a href="<?php echo esc_url($home_url . '#services'); ?>" onclick="if(typeof filterServices==='function')filterServices('packaging')" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#005ea8]" data-i18n="dd_packaging">UN 紙箱包裝與操作標籤</a>
+                <a href="<?php echo esc_url($home_url . '#un-boxes'); ?>" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#005ea8]" data-i18n="dd_packaging">UN 紙箱包裝與規格目錄</a>
                 <a href="<?php echo esc_url($home_url . '#services'); ?>" onclick="if(typeof filterServices==='function')filterServices('transport')" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#005ea8]" data-i18n="dd_lithium">鋰電池／電動載具運輸</a>
                 <a href="<?php echo esc_url($home_url . '#services'); ?>" onclick="if(typeof filterServices==='function')filterServices('training')" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#005ea8]" data-i18n="dd_training">IATA DGR 訓練與 SDS 編寫</a>
               </div>

@@ -329,6 +329,140 @@ function er_seed_default_news_posts() {
 add_action('init', 'er_seed_default_news_posts', 25);
 
 /**
+ * 2d. 註冊「UN 紙箱規格」後台管理（支援型號、內徑尺寸 cm、UN 認證規格與實品圖片）
+ */
+function er_register_box_cpt() {
+    register_post_type('er_box', array(
+        'labels' => array(
+            'name'                  => 'UN 紙箱規格',
+            'singular_name'         => 'UN 紙箱',
+            'menu_name'             => 'UN 紙箱規格',
+            'all_items'             => '所有 UN 紙箱',
+            'add_new'               => '新增紙箱型號',
+            'add_new_item'          => '新增 UN 紙箱型號',
+            'edit_item'             => '編輯 UN 紙箱型號',
+            'featured_image'        => '紙箱實品圖片（建議白底）',
+            'set_featured_image'    => '上傳／更換紙箱圖片',
+            'remove_featured_image' => '移除圖片',
+        ),
+        'public'        => false,
+        'show_ui'       => true,
+        'show_in_menu'  => true,
+        'menu_icon'     => 'dashicons-archive',
+        'menu_position' => 24,
+        'supports'      => array('title', 'thumbnail', 'page-attributes'),
+    ));
+}
+add_action('init', 'er_register_box_cpt');
+
+function er_add_box_metabox() {
+    add_meta_box('er_box_meta', 'UN 紙箱規格設定（內徑尺寸、認證規格與英文名稱）', 'er_render_box_metabox', 'er_box', 'normal', 'high');
+}
+add_action('add_meta_boxes', 'er_add_box_metabox');
+
+function er_render_box_metabox($post) {
+    wp_nonce_field('er_box_meta_nonce', 'er_box_nonce');
+    $dim     = get_post_meta($post->ID, '_er_box_dim', true);
+    $spec    = get_post_meta($post->ID, '_er_box_spec', true);
+    $name_en = get_post_meta($post->ID, '_er_box_name_en', true);
+    $def_img = get_post_meta($post->ID, '_er_box_default_img', true);
+    ?>
+    <p style="color:#64748b;margin-bottom:10px;">💡 上方標題請填寫<strong>型號代碼</strong>（例如 <code>APP047</code>、<code>ERC001</code>）；若要更換圖片請使用右側「紙箱實品圖片」。</p>
+    <table class="form-table">
+      <tr>
+        <th><label for="er_box_dim">內徑尺寸 (cm)</label></th>
+        <td><input type="text" id="er_box_dim" name="er_box_dim" value="<?php echo esc_attr($dim); ?>" class="regular-text" placeholder="例如：25.0*18.0*17.0" /></td>
+      </tr>
+      <tr>
+        <th><label for="er_box_spec">UN 認證／備註</label></th>
+        <td><input type="text" id="er_box_spec" name="er_box_spec" value="<?php echo esc_attr($spec); ?>" class="regular-text" placeholder="例如：4G/X12/S/26 或 20L UN 塑膠桶" /></td>
+      </tr>
+      <tr>
+        <th><label for="er_box_name_en">英文名稱（選填）</label></th>
+        <td><input type="text" id="er_box_name_en" name="er_box_name_en" value="<?php echo esc_attr($name_en); ?>" class="regular-text" placeholder="留空則同中文型號" /></td>
+      </tr>
+    </table>
+    <?php if ($def_img && !has_post_thumbnail($post->ID)) : ?>
+      <p class="description">目前使用佈景主題內建實品圖：<code><?php echo esc_html($def_img); ?></code>（若於右側上傳新圖片將自動取代）。</p>
+    <?php endif;
+}
+
+function er_save_box_metabox($post_id) {
+    if (!isset($_POST['er_box_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['er_box_nonce'])), 'er_box_meta_nonce')) return;
+    if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return;
+    if (!current_user_can('edit_post', $post_id)) return;
+
+    foreach (array('er_box_dim', 'er_box_spec', 'er_box_name_en') as $f) {
+        if (isset($_POST[$f])) update_post_meta($post_id, '_' . $f, sanitize_text_field(wp_unslash($_POST[$f])));
+    }
+}
+add_action('save_post_er_box', 'er_save_box_metabox');
+
+function er_seed_default_boxes() {
+    if (get_option('er_boxes_seeded_v2')) return;
+    $existing = get_posts(array('post_type' => 'er_box', 'post_status' => 'any', 'posts_per_page' => 1));
+    if (!empty($existing)) {
+        update_option('er_boxes_seeded_v2', 1);
+        return;
+    }
+
+    $defaults = array(
+        array('ERC001', '265 x 265 x 230 mm', '12 kg / PG X', 'ERC001', 'ERC001.jpg'),
+        array('APP048', '235 x 235 x 410 mm', '20 kg / PG X', 'APP048', 'APP048.jpg'),
+        array('APP060', '370 x 266 x 305 mm', '30 kg / PG X', 'APP060', 'APP060.jpg'),
+        array('APP047', '530 x 450 x 355 mm', '30 kg / PG X', 'APP047', 'APP047.jpg'),
+        array('APP056', '310 x 310 x 546 mm', '40 kg / PG X', 'APP056', 'APP056.jpg'),
+        array('APP051', '475 x 475 x 450 mm', '50 kg / PG X', 'APP051', 'APP051.jpg'),
+        array('APP055', '900 x 260 x 200 mm', '30 kg / PG X', 'APP055', 'APP055.jpg'),
+        array('UN 塑膠桶', '規格請洽詢', 'UN 認證液體容器 (3H1)', 'UN Jerrycan', 'UN-Jerrycan.jpg'),
+    );
+
+    foreach ($defaults as $idx => $b) {
+        $pid = wp_insert_post(array(
+            'post_type'   => 'er_box',
+            'post_status' => 'publish',
+            'post_title'  => $b[0],
+            'menu_order'  => $idx + 1,
+        ));
+        if ($pid && !is_wp_error($pid)) {
+            update_post_meta($pid, '_er_box_dim', $b[1]);
+            update_post_meta($pid, '_er_box_spec', $b[2]);
+            update_post_meta($pid, '_er_box_name_en', $b[3]);
+            update_post_meta($pid, '_er_box_default_img', $b[4]);
+        }
+    }
+    update_option('er_boxes_seeded_v2', 1);
+}
+add_action('init', 'er_seed_default_boxes', 22);
+
+function er_get_boxes_for_js() {
+    $posts = get_posts(array(
+        'post_type'      => 'er_box',
+        'post_status'    => 'publish',
+        'posts_per_page' => -1,
+        'orderby'        => array('menu_order' => 'ASC', 'date' => 'ASC'),
+    ));
+    $base_uri = get_template_directory_uri() . '/assets/boxes/';
+    $out = array();
+    foreach ($posts as $p) {
+        $img = get_the_post_thumbnail_url($p->ID, 'medium_large');
+        if (!$img) {
+            $def = get_post_meta($p->ID, '_er_box_default_img', true);
+            $img = $def ? $base_uri . $def : $base_uri . 'all-boxes.jpg';
+        }
+        $out[] = array(
+            'id'     => 'box-' . $p->ID,
+            'code'   => $p->post_title,
+            'codeEn' => get_post_meta($p->ID, '_er_box_name_en', true) ?: $p->post_title,
+            'dim'    => get_post_meta($p->ID, '_er_box_dim', true) ?: '請洽詢',
+            'spec'   => get_post_meta($p->ID, '_er_box_spec', true) ?: 'UN 4G / 4GV',
+            'image'  => $img,
+        );
+    }
+    return $out;
+}
+
+/**
  * 3. 在 WordPress「外觀 → 自訂」建立「乘譽企業資訊設定」面板（免寫程式就能改電話、信箱、地址、LINE@）
  */
 function er_customize_register($wp_customize) {

@@ -420,7 +420,37 @@ $home_url   = home_url('/');
     function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
     function closeMobileMenu() { document.getElementById('mobile-menu').classList.add('hidden'); }
 
+    const boxes = (cfg.boxes && cfg.boxes.length) ? cfg.boxes : [];
+    function renderBoxes() {
+      const grid = document.getElementById('un-boxes-grid');
+      if (!grid || !boxes.length) return;
+      const dimLabel = currentLang === 'en' ? 'Inner Size' : '內徑';
+      grid.innerHTML = boxes.map(b => {
+        const title = currentLang === 'en' ? (b.codeEn || b.code) : b.code;
+        return `
+          <div onclick="prefillInquiry('${title}')" class="cursor-pointer bg-white border border-slate-200 hover:border-[#005ea8] hover:shadow-md transition-all flex flex-col">
+            <div class="p-6 flex items-center justify-center bg-white h-60">
+              <img src="${b.image}" alt="${title}" class="max-h-full max-w-full object-contain" loading="lazy" />
+            </div>
+            <div class="px-5 pt-2 pb-4 border-t border-slate-100">
+              <p class="text-2xl font-bold text-[#091a30] tracking-tight">${title}</p>
+              <p class="text-xs sm:text-sm text-slate-600 mt-2 pt-2 border-t border-slate-200">${dimLabel}：${b.dim}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     if (cfg.zhOverrides) { Object.assign(i18n.zh, cfg.zhOverrides); }
+    Object.assign(i18n.zh, {
+      boxes_title: 'UN 紙箱包裝',
+      boxes_desc: '我們提供 UN 危險品紙箱以及危險品專業代包裝，包裝箱（4G/4GV）與 UN 容器尺寸可供選擇如下：'
+    });
+    Object.assign(i18n.en, {
+      boxes_title: 'UN Boxes & Packaging',
+      boxes_desc: 'We supply UN-certified dangerous goods cartons (4G/4GV) and UN containers in the following standard inner sizes:'
+    });
+
     function applyLanguage(lang) {
       currentLang = lang;
       const dict = i18n[lang];
@@ -436,6 +466,7 @@ $home_url   = home_url('/');
         btnEn.className = lang === 'en' ? 'px-1.5 py-0.5 text-white font-bold' : 'px-1.5 py-0.5 text-slate-400 hover:text-white transition-colors';
       }
       renderServices(currentFilter);
+      renderBoxes();
       renderTestimonial();
     }
     function toggleLanguage() { applyLanguage(currentLang === 'zh' ? 'en' : 'zh'); }
