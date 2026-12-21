@@ -100,12 +100,36 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
       <!-- Pillar 1 -->
       <div class="grid lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-6">
-          <div class="relative border border-slate-200 bg-slate-100 overflow-hidden">
-            <img src="<?php echo esc_url(er_get_opt('er_p1_img', $theme_uri . '/assets/un-packaging.jpg')); ?>" alt="UN Certified Packaging and Inspection Facility" class="w-full h-[360px] sm:h-[420px] object-cover" />
-            <div class="absolute bottom-0 left-0 bg-[#091a30] text-white px-5 py-3 text-xs font-semibold tracking-wider uppercase">
+          <div class="relative border border-slate-200 bg-white overflow-hidden h-[360px] sm:h-[420px]">
+            <img id="p1-slide-0" src="<?php echo esc_url(er_get_opt('er_p1_img', $theme_uri . '/assets/un-packaging.jpg')); ?>" alt="UN Certified Packaging and Inspection Facility" class="p1-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-700 opacity-100" />
+            <img id="p1-slide-1" src="<?php echo esc_url($theme_uri . '/assets/boxes/all-boxes.jpg'); ?>" alt="Ever Repute UN Certified Boxes Collection" class="p1-slide absolute inset-0 w-full h-full object-contain bg-white p-4 transition-opacity duration-700 opacity-0" />
+            <div class="absolute bottom-0 left-0 bg-[#091a30] text-white px-5 py-3 text-xs font-semibold tracking-wider uppercase z-10">
               <?php echo esc_html(er_get_opt('er_p1_badge', 'PG I / II / III • UN 4G / 4GV CERTIFIED')); ?>
             </div>
+            <div class="absolute bottom-3.5 right-4 flex items-center gap-2 z-10">
+              <button type="button" onclick="setP1Slide(0)" class="p1-dot w-6 h-1.5 bg-[#005ea8] transition-all" aria-label="Slide 1"></button>
+              <button type="button" onclick="setP1Slide(1)" class="p1-dot w-2.5 h-1.5 bg-slate-300 transition-all" aria-label="Slide 2"></button>
+            </div>
           </div>
+          <script>
+            (function(){
+              let idx = 0;
+              window.setP1Slide = function(n) {
+                idx = n;
+                document.querySelectorAll('.p1-slide').forEach((el, i) => {
+                  el.classList.toggle('opacity-100', i === n);
+                  el.classList.toggle('opacity-0', i !== n);
+                });
+                document.querySelectorAll('.p1-dot').forEach((d, i) => {
+                  d.classList.toggle('w-6', i === n);
+                  d.classList.toggle('bg-[#005ea8]', i === n);
+                  d.classList.toggle('w-2.5', i !== n);
+                  d.classList.toggle('bg-slate-300', i !== n);
+                });
+              };
+              setInterval(() => window.setP1Slide((idx + 1) % 2), 4000);
+            })();
+          </script>
         </div>
         <div class="lg:col-span-6 space-y-6">
           <div class="flex items-center gap-3">
