@@ -390,7 +390,7 @@
             <h3 class="text-2xl sm:text-3xl font-bold text-[#091a30] mt-2" data-i18n="boxes_title">UN 紙箱包裝</h3>
             <p class="text-sm text-slate-500 mt-1 font-medium">UN Boxes</p>
             <p class="text-sm sm:text-base text-slate-600 mt-3" data-i18n="boxes_desc">
-              我們提供 UN 危險品紙箱以及危險品專業代包裝，包裝箱（4G/4GV）與 UN 容器尺寸可供選擇如下：
+              我們提供 UN 危險品紙箱以及危險品專業代包裝，包裝箱（4G）與 UN 容器尺寸可供選擇如下：
             </p>
           </div>
           <div id="un-boxes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
@@ -1422,21 +1422,30 @@
     }
 
     const boxes = [
-      { code: 'ERC001', codeEn: 'ERC001', dim: '265 x 265 x 230 mm', image: 'assets/boxes/ERC001.jpg' },
-      { code: 'APP048', codeEn: 'APP048', dim: '235 x 235 x 410 mm', image: 'assets/boxes/APP048.jpg' },
-      { code: 'APP060', codeEn: 'APP060', dim: '370 x 266 x 305 mm', image: 'assets/boxes/APP060.jpg' },
-      { code: 'APP047', codeEn: 'APP047', dim: '530 x 450 x 355 mm', image: 'assets/boxes/APP047.jpg' },
-      { code: 'APP056', codeEn: 'APP056', dim: '310 x 310 x 546 mm', image: 'assets/boxes/APP056.jpg' },
-      { code: 'APP051', codeEn: 'APP051', dim: '475 x 475 x 450 mm', image: 'assets/boxes/APP051.jpg' },
-      { code: 'APP055', codeEn: 'APP055', dim: '900 x 260 x 200 mm', image: 'assets/boxes/APP055.jpg' },
-      { code: 'UN 塑膠桶', codeEn: 'UN Jerrycan', dim: '25L', image: 'assets/boxes/UN-Jerrycan.jpg' }
+      { code: 'ERC001', codeEn: 'ERC001', dim: '265 x 265 x 230 mm', outerDim: '280 x 280 x 245 mm', image: 'assets/boxes/ERC001.jpg' },
+      { code: 'APP048', codeEn: 'APP048', dim: '235 x 235 x 410 mm', outerDim: '250 x 250 x 425 mm', image: 'assets/boxes/APP048.jpg' },
+      { code: 'APP060', codeEn: 'APP060', dim: '370 x 266 x 305 mm', outerDim: '385 x 281 x 320 mm', image: 'assets/boxes/APP060.jpg' },
+      { code: 'APP047', codeEn: 'APP047', dim: '530 x 450 x 355 mm', outerDim: '545 x 465 x 370 mm', image: 'assets/boxes/APP047.jpg' },
+      { code: 'APP056', codeEn: 'APP056', dim: '310 x 310 x 546 mm', outerDim: '325 x 325 x 561 mm', image: 'assets/boxes/APP056.jpg' },
+      { code: 'APP051', codeEn: 'APP051', dim: '475 x 475 x 450 mm', outerDim: '490 x 490 x 465 mm', image: 'assets/boxes/APP051.jpg' },
+      { code: 'APP055', codeEn: 'APP055', dim: '900 x 260 x 200 mm', outerDim: '915 x 275 x 215 mm', image: 'assets/boxes/APP055.jpg' },
+      { code: 'UN 塑膠桶', codeEn: 'UN Jerrycan', dim: '25L', outerDim: '', image: 'assets/boxes/UN-Jerrycan.jpg' }
     ];
     function renderBoxes() {
       const grid = document.getElementById('un-boxes-grid');
       if (!grid) return;
-      const dimLabel = currentLang === 'en' ? 'Inner Size' : '內徑';
+      const inLabel = currentLang === 'en' ? 'Inner Size' : '內徑';
+      const outLabel = currentLang === 'en' ? 'Outer Size' : '外徑';
+      const capLabel = currentLang === 'en' ? 'Capacity' : '容量';
       grid.innerHTML = boxes.map(b => {
         const title = currentLang === 'en' ? b.codeEn : b.code;
+        const isCap = /L$/i.test((b.dim || '').trim()) || !b.outerDim;
+        const specHtml = isCap
+          ? `<p class="text-xs sm:text-sm text-slate-600 mt-2 pt-2 border-t border-slate-200">${capLabel}：${b.dim}</p>`
+          : `<div class="text-xs sm:text-sm text-slate-600 mt-2 pt-2 border-t border-slate-200 space-y-1">
+               <p>${inLabel}：${b.dim}</p>
+               <p class="text-slate-500">${outLabel}：${b.outerDim}</p>
+             </div>`;
         return `
           <div onclick="prefillInquiry('un-box')" class="cursor-pointer bg-white border border-slate-200 hover:border-[#005ea8] hover:shadow-md transition-all flex flex-col">
             <div class="p-6 flex items-center justify-center bg-white h-60">
@@ -1444,7 +1453,7 @@
             </div>
             <div class="px-5 pt-2 pb-4 border-t border-slate-100">
               <p class="text-2xl font-bold text-[#091a30] tracking-tight">${title}</p>
-              <p class="text-xs sm:text-sm text-slate-600 mt-2 pt-2 border-t border-slate-200">${dimLabel}：${b.dim}</p>
+              ${specHtml}
             </div>
           </div>
         `;
@@ -1452,11 +1461,11 @@
     }
     Object.assign(i18n.zh, {
       boxes_title: 'UN 紙箱包裝',
-      boxes_desc: '我們提供 UN 危險品紙箱以及危險品專業代包裝，包裝箱（4G/4GV）與 UN 容器尺寸可供選擇如下：'
+      boxes_desc: '我們提供 UN 危險品紙箱以及危險品專業代包裝，包裝箱（4G）與 UN 容器尺寸可供選擇如下：'
     });
     Object.assign(i18n.en, {
       boxes_title: 'UN Boxes & Packaging',
-      boxes_desc: 'We supply UN-certified dangerous goods cartons (4G/4GV) and UN containers in the following standard inner sizes:'
+      boxes_desc: 'We supply UN-certified dangerous goods cartons (4G) and UN containers in the following standard sizes:'
     });
 
     function applyLanguage(lang) {

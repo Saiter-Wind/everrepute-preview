@@ -231,7 +231,7 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
           <h3 class="text-2xl sm:text-3xl font-bold text-[#091a30] mt-2" data-i18n="boxes_title">UN 紙箱包裝</h3>
           <p class="text-sm text-slate-500 mt-1 font-medium">UN Boxes</p>
           <p class="text-sm sm:text-base text-slate-600 mt-3" data-i18n="boxes_desc">
-            我們提供 UN 危險品紙箱以及危險品專業代包裝，包裝箱（4G/4GV）與 UN 容器尺寸可供選擇如下：
+            我們提供 UN 危險品紙箱以及危險品專業代包裝，包裝箱（4G）與 UN 容器尺寸可供選擇如下：
           </p>
         </div>
 

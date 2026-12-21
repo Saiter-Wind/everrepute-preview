@@ -424,9 +424,18 @@ $home_url   = home_url('/');
     function renderBoxes() {
       const grid = document.getElementById('un-boxes-grid');
       if (!grid || !boxes.length) return;
-      const dimLabel = currentLang === 'en' ? 'Inner Size' : '內徑';
+      const inLabel = currentLang === 'en' ? 'Inner Size' : '內徑';
+      const outLabel = currentLang === 'en' ? 'Outer Size' : '外徑';
+      const capLabel = currentLang === 'en' ? 'Capacity' : '容量';
       grid.innerHTML = boxes.map(b => {
         const title = currentLang === 'en' ? (b.codeEn || b.code) : b.code;
+        const isCap = /L$/i.test((b.dim || '').trim()) || !b.outerDim;
+        const specHtml = isCap
+          ? `<p class="text-xs sm:text-sm text-slate-600 mt-2 pt-2 border-t border-slate-200">${capLabel}：${b.dim}</p>`
+          : `<div class="text-xs sm:text-sm text-slate-600 mt-2 pt-2 border-t border-slate-200 space-y-1">
+               <p>${inLabel}：${b.dim}</p>
+               <p class="text-slate-500">${outLabel}：${b.outerDim}</p>
+             </div>`;
         return `
           <div onclick="prefillInquiry('${title}')" class="cursor-pointer bg-white border border-slate-200 hover:border-[#005ea8] hover:shadow-md transition-all flex flex-col">
             <div class="p-6 flex items-center justify-center bg-white h-60">
@@ -434,7 +443,7 @@ $home_url   = home_url('/');
             </div>
             <div class="px-5 pt-2 pb-4 border-t border-slate-100">
               <p class="text-2xl font-bold text-[#091a30] tracking-tight">${title}</p>
-              <p class="text-xs sm:text-sm text-slate-600 mt-2 pt-2 border-t border-slate-200">${dimLabel}：${b.dim}</p>
+              ${specHtml}
             </div>
           </div>
         `;
@@ -444,11 +453,11 @@ $home_url   = home_url('/');
     if (cfg.zhOverrides) { Object.assign(i18n.zh, cfg.zhOverrides); }
     Object.assign(i18n.zh, {
       boxes_title: 'UN 紙箱包裝',
-      boxes_desc: '我們提供 UN 危險品紙箱以及危險品專業代包裝，包裝箱（4G/4GV）與 UN 容器尺寸可供選擇如下：'
+      boxes_desc: '我們提供 UN 危險品紙箱以及危險品專業代包裝，包裝箱（4G）與 UN 容器尺寸可供選擇如下：'
     });
     Object.assign(i18n.en, {
       boxes_title: 'UN Boxes & Packaging',
-      boxes_desc: 'We supply UN-certified dangerous goods cartons (4G/4GV) and UN containers in the following standard inner sizes:'
+      boxes_desc: 'We supply UN-certified dangerous goods cartons (4G) and UN containers in the following standard sizes:'
     });
 
     function applyLanguage(lang) {

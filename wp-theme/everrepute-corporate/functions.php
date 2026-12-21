@@ -362,20 +362,25 @@ add_action('add_meta_boxes', 'er_add_box_metabox');
 
 function er_render_box_metabox($post) {
     wp_nonce_field('er_box_meta_nonce', 'er_box_nonce');
-    $dim     = get_post_meta($post->ID, '_er_box_dim', true);
-    $spec    = get_post_meta($post->ID, '_er_box_spec', true);
-    $name_en = get_post_meta($post->ID, '_er_box_name_en', true);
-    $def_img = get_post_meta($post->ID, '_er_box_default_img', true);
+    $dim       = get_post_meta($post->ID, '_er_box_dim', true);
+    $outer_dim = get_post_meta($post->ID, '_er_box_outer_dim', true);
+    $spec      = get_post_meta($post->ID, '_er_box_spec', true);
+    $name_en   = get_post_meta($post->ID, '_er_box_name_en', true);
+    $def_img   = get_post_meta($post->ID, '_er_box_default_img', true);
     ?>
-    <p style="color:#64748b;margin-bottom:10px;">💡 上方標題請填寫<strong>型號代碼</strong>（例如 <code>APP047</code>、<code>ERC001</code>）；若要更換圖片請使用右側「紙箱實品圖片」。</p>
+    <p style="color:#64748b;margin-bottom:10px;">💡 上方標題請填寫<strong>型號代碼</strong>（例如 <code>APP047</code>、<code>ERC001</code>）；若為桶類請於「內徑／容量」填 <code>25L</code> 並將外徑留空。</p>
     <table class="form-table">
       <tr>
-        <th><label for="er_box_dim">內徑尺寸 (cm)</label></th>
-        <td><input type="text" id="er_box_dim" name="er_box_dim" value="<?php echo esc_attr($dim); ?>" class="regular-text" placeholder="例如：25.0*18.0*17.0" /></td>
+        <th><label for="er_box_dim">內徑尺寸 / 容量</label></th>
+        <td><input type="text" id="er_box_dim" name="er_box_dim" value="<?php echo esc_attr($dim); ?>" class="regular-text" placeholder="例如：265 x 265 x 230 mm 或 25L" /></td>
+      </tr>
+      <tr>
+        <th><label for="er_box_outer_dim">外徑尺寸（選填）</label></th>
+        <td><input type="text" id="er_box_outer_dim" name="er_box_outer_dim" value="<?php echo esc_attr($outer_dim); ?>" class="regular-text" placeholder="例如：280 x 280 x 245 mm" /></td>
       </tr>
       <tr>
         <th><label for="er_box_spec">UN 認證／備註</label></th>
-        <td><input type="text" id="er_box_spec" name="er_box_spec" value="<?php echo esc_attr($spec); ?>" class="regular-text" placeholder="例如：4G/X12/S/26 或 20L UN 塑膠桶" /></td>
+        <td><input type="text" id="er_box_spec" name="er_box_spec" value="<?php echo esc_attr($spec); ?>" class="regular-text" placeholder="例如：12 kg / PG X 或 25L UN 塑膠桶" /></td>
       </tr>
       <tr>
         <th><label for="er_box_name_en">英文名稱（選填）</label></th>
@@ -392,29 +397,46 @@ function er_save_box_metabox($post_id) {
     if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return;
     if (!current_user_can('edit_post', $post_id)) return;
 
-    foreach (array('er_box_dim', 'er_box_spec', 'er_box_name_en') as $f) {
+    foreach (array('er_box_dim', 'er_box_outer_dim', 'er_box_spec', 'er_box_name_en') as $f) {
         if (isset($_POST[$f])) update_post_meta($post_id, '_' . $f, sanitize_text_field(wp_unslash($_POST[$f])));
     }
 }
 add_action('save_post_er_box', 'er_save_box_metabox');
 
 function er_seed_default_boxes() {
-    if (get_option('er_boxes_seeded_v2')) return;
-    $existing = get_posts(array('post_type' => 'er_box', 'post_status' => 'any', 'posts_per_page' => 1));
+    if (get_option('er_boxes_seeded_v3')) return;
+    $existing = get_posts(array('post_type' => 'er_box', 'post_status' => 'any', 'posts_per_page' => -1));
+    $outer_map = array(
+        'ERC001' => '280 x 280 x 245 mm',
+        'APP048' => '250 x 250 x 425 mm',
+        'APP060' => '385 x 281 x 320 mm',
+        'APP047' => '545 x 465 x 370 mm',
+        'APP056' => '325 x 325 x 561 mm',
+        'APP051' => '490 x 490 x 465 mm',
+        'APP055' => '915 x 275 x 215 mm',
+    );
     if (!empty($existing)) {
-        update_option('er_boxes_seeded_v2', 1);
+        foreach ($existing as $ep) {
+            if (isset($outer_map[$ep->post_title]) && !get_post_meta($ep->ID, '_er_box_outer_dim', true)) {
+                update_post_meta($ep->ID, '_er_box_outer_dim', $outer_map[$ep->post_title]);
+            }
+            if ($ep->post_title === 'UN 塑膠桶') {
+                update_post_meta($ep->ID, '_er_box_dim', '25L');
+            }
+        }
+        update_option('er_boxes_seeded_v3', 1);
         return;
     }
 
     $defaults = array(
-        array('ERC001', '265 x 265 x 230 mm', '12 kg / PG X', 'ERC001', 'ERC001.jpg'),
-        array('APP048', '235 x 235 x 410 mm', '20 kg / PG X', 'APP048', 'APP048.jpg'),
-        array('APP060', '370 x 266 x 305 mm', '30 kg / PG X', 'APP060', 'APP060.jpg'),
-        array('APP047', '530 x 450 x 355 mm', '30 kg / PG X', 'APP047', 'APP047.jpg'),
-        array('APP056', '310 x 310 x 546 mm', '40 kg / PG X', 'APP056', 'APP056.jpg'),
-        array('APP051', '475 x 475 x 450 mm', '50 kg / PG X', 'APP051', 'APP051.jpg'),
-        array('APP055', '900 x 260 x 200 mm', '30 kg / PG X', 'APP055', 'APP055.jpg'),
-        array('UN 塑膠桶', '25L', 'UN 認證液體容器 (3H1)', 'UN Jerrycan', 'UN-Jerrycan.jpg'),
+        array('ERC001', '265 x 265 x 230 mm', '280 x 280 x 245 mm', '12 kg / PG X', 'ERC001', 'ERC001.jpg'),
+        array('APP048', '235 x 235 x 410 mm', '250 x 250 x 425 mm', '20 kg / PG X', 'APP048', 'APP048.jpg'),
+        array('APP060', '370 x 266 x 305 mm', '385 x 281 x 320 mm', '30 kg / PG X', 'APP060', 'APP060.jpg'),
+        array('APP047', '530 x 450 x 355 mm', '545 x 465 x 370 mm', '30 kg / PG X', 'APP047', 'APP047.jpg'),
+        array('APP056', '310 x 310 x 546 mm', '325 x 325 x 561 mm', '40 kg / PG X', 'APP056', 'APP056.jpg'),
+        array('APP051', '475 x 475 x 450 mm', '490 x 490 x 465 mm', '50 kg / PG X', 'APP051', 'APP051.jpg'),
+        array('APP055', '900 x 260 x 200 mm', '915 x 275 x 215 mm', '30 kg / PG X', 'APP055', 'APP055.jpg'),
+        array('UN 塑膠桶', '25L', '', 'UN 認證液體容器 (3H1)', 'UN Jerrycan', 'UN-Jerrycan.jpg'),
     );
 
     foreach ($defaults as $idx => $b) {
@@ -426,12 +448,13 @@ function er_seed_default_boxes() {
         ));
         if ($pid && !is_wp_error($pid)) {
             update_post_meta($pid, '_er_box_dim', $b[1]);
-            update_post_meta($pid, '_er_box_spec', $b[2]);
-            update_post_meta($pid, '_er_box_name_en', $b[3]);
-            update_post_meta($pid, '_er_box_default_img', $b[4]);
+            update_post_meta($pid, '_er_box_outer_dim', $b[2]);
+            update_post_meta($pid, '_er_box_spec', $b[3]);
+            update_post_meta($pid, '_er_box_name_en', $b[4]);
+            update_post_meta($pid, '_er_box_default_img', $b[5]);
         }
     }
-    update_option('er_boxes_seeded_v2', 1);
+    update_option('er_boxes_seeded_v3', 1);
 }
 add_action('init', 'er_seed_default_boxes', 22);
 
@@ -451,12 +474,13 @@ function er_get_boxes_for_js() {
             $img = $def ? $base_uri . $def : $base_uri . 'all-boxes.jpg';
         }
         $out[] = array(
-            'id'     => 'box-' . $p->ID,
-            'code'   => $p->post_title,
-            'codeEn' => get_post_meta($p->ID, '_er_box_name_en', true) ?: $p->post_title,
-            'dim'    => get_post_meta($p->ID, '_er_box_dim', true) ?: '請洽詢',
-            'spec'   => get_post_meta($p->ID, '_er_box_spec', true) ?: 'UN 4G / 4GV',
-            'image'  => $img,
+            'id'       => 'box-' . $p->ID,
+            'code'     => $p->post_title,
+            'codeEn'   => get_post_meta($p->ID, '_er_box_name_en', true) ?: $p->post_title,
+            'dim'      => get_post_meta($p->ID, '_er_box_dim', true) ?: '請洽詢',
+            'outerDim' => get_post_meta($p->ID, '_er_box_outer_dim', true) ?: '',
+            'spec'     => get_post_meta($p->ID, '_er_box_spec', true) ?: 'UN 4G',
+            'image'    => $img,
         );
     }
     return $out;
