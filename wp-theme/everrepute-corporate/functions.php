@@ -414,7 +414,7 @@ function er_seed_default_boxes() {
         array('APP056', '310 x 310 x 546 mm', '40 kg / PG X', 'APP056', 'APP056.jpg'),
         array('APP051', '475 x 475 x 450 mm', '50 kg / PG X', 'APP051', 'APP051.jpg'),
         array('APP055', '900 x 260 x 200 mm', '30 kg / PG X', 'APP055', 'APP055.jpg'),
-        array('UN 塑膠桶', '規格請洽詢', 'UN 認證液體容器 (3H1)', 'UN Jerrycan', 'UN-Jerrycan.jpg'),
+        array('UN 塑膠桶', '25L', 'UN 認證液體容器 (3H1)', 'UN Jerrycan', 'UN-Jerrycan.jpg'),
     );
 
     foreach ($defaults as $idx => $b) {
