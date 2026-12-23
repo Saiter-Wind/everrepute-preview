@@ -376,6 +376,8 @@ $home_url   = home_url('/');
       const fd = new FormData();
       fd.append('action', 'er_submit_inquiry');
       fd.append('nonce', document.getElementById('er-nonce').value);
+      fd.append('form_ts', (document.getElementById('er-form-ts') || {}).value || '');
+      fd.append('website_url', (document.getElementById('er-hp-url') || {}).value || '');
       fd.append('name', document.getElementById('name').value);
       fd.append('company', document.getElementById('company').value);
       fd.append('phone', document.getElementById('phone').value);

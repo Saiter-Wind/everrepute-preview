@@ -1024,6 +1024,27 @@ function er_get_testimonials_for_js() {
 function er_handle_contact_inquiry() {
     check_ajax_referer('er_contact_nonce', 'nonce');
 
+    // 1. 隱形蜜罐陷阱（Honeypot）：機器人填寫隱藏欄位時靜默攔截（不寫入後台、不寄信）
+    $hp = isset($_POST['website_url']) ? trim((string)wp_unslash($_POST['website_url'])) : '';
+    if ($hp !== '') {
+        wp_send_json_success(array('msg' => 'ok'));
+    }
+
+    // 2. 填寫時間鎖（Time-Trap）：載入後不到 3 秒即送出判定為機器人
+    $form_ts = isset($_POST['form_ts']) ? (int)$_POST['form_ts'] : 0;
+    if ($form_ts > 0 && (time() - $form_ts) < 3) {
+        wp_send_json_error(array('msg' => '表單送出速度過快，請確認填寫內容後再試一次。'));
+    }
+
+    // 3. 同 IP 頻率限制（Rate Limiting）：10 分鐘內最多送出 3 次
+    $ip = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : 'unknown';
+    $rl_key = 'er_rl_' . md5($ip);
+    $rl_cnt = (int)get_transient($rl_key);
+    if ($rl_cnt >= 3) {
+        wp_send_json_error(array('msg' => '短時間內送出次數過多，請於 10 分鐘後再試，或直接致電與我們聯繫。'));
+    }
+    set_transient($rl_key, $rl_cnt + 1, 10 * MINUTE_IN_SECONDS);
+
     $name    = isset($_POST['name']) ? sanitize_text_field(wp_unslash($_POST['name'])) : '';
     $company = isset($_POST['company']) ? sanitize_text_field(wp_unslash($_POST['company'])) : '';
     $phone   = isset($_POST['phone']) ? sanitize_text_field(wp_unslash($_POST['phone'])) : '';

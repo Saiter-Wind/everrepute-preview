@@ -485,6 +485,11 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
 
           <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-5">
             <input type="hidden" id="er-nonce" value="<?php echo esc_attr(wp_create_nonce('er_contact_nonce')); ?>" />
+            <input type="hidden" id="er-form-ts" value="<?php echo esc_attr(time()); ?>" />
+            <div style="position:absolute;left:-9999px;opacity:0;height:0;width:0;overflow:hidden;" aria-hidden="true">
+              <label for="er-hp-url">Website</label>
+              <input id="er-hp-url" name="website_url" type="text" tabindex="-1" autocomplete="off" />
+            </div>
             <div class="grid sm:grid-cols-2 gap-5">
               <div>
                 <label for="name" class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n-html="f_name">您的大名 <span class="text-red-600">*</span></label>
