@@ -1091,3 +1091,148 @@ function er_handle_newsletter_subscribe() {
 }
 add_action('wp_ajax_er_subscribe_newsletter', 'er_handle_newsletter_subscribe');
 add_action('wp_ajax_nopriv_er_subscribe_newsletter', 'er_handle_newsletter_subscribe');
+
+/**
+ * 6. 內建 Zoho Mail / SMTP 寄信設定（免裝外掛，相容 WP 5.4.1，含一鍵寄送測試信）
+ */
+function er_register_smtp_menu() {
+    add_submenu_page(
+        'edit.php?post_type=er_inquiry',
+        '郵件寄送 (SMTP) 設定',
+        '郵件寄送 (SMTP) 設定',
+        'manage_options',
+        'er-smtp-settings',
+        'er_render_smtp_settings_page'
+    );
+}
+add_action('admin_menu', 'er_register_smtp_menu');
+
+function er_configure_phpmailer($phpmailer) {
+    $opts = get_option('er_smtp_settings', array());
+    if (empty($opts['enabled']) || empty($opts['host']) || empty($opts['user']) || empty($opts['pass'])) {
+        return;
+    }
+    $phpmailer->isSMTP();
+    $phpmailer->Host       = trim($opts['host']);
+    $phpmailer->SMTPAuth   = true;
+    $phpmailer->Port       = !empty($opts['port']) ? (int)$opts['port'] : 465;
+    $phpmailer->SMTPSecure = !empty($opts['secure']) ? $opts['secure'] : 'ssl';
+    $phpmailer->Username   = trim($opts['user']);
+    $phpmailer->Password   = $opts['pass'];
+    // Zoho Mail 規定寄件者 From 必須與 SMTP 登入帳號一致，避免 553 Relaying disallowed
+    $phpmailer->From       = trim($opts['user']);
+    $phpmailer->FromName   = !empty($opts['from_name']) ? $opts['from_name'] : '乘譽國際官網 Ever Repute';
+}
+add_action('phpmailer_init', 'er_configure_phpmailer');
+
+function er_render_smtp_settings_page() {
+    if (!current_user_can('manage_options')) return;
+
+    $opts = wp_parse_args(get_option('er_smtp_settings', array()), array(
+        'enabled'   => 1,
+        'host'      => 'smtp.zoho.com',
+        'secure'    => 'ssl',
+        'port'      => 465,
+        'user'      => er_get_opt('er_email', 'sales@everrepute.com.tw'),
+        'pass'      => '',
+        'from_name' => '乘譽國際官網 Ever Repute',
+    ));
+
+    $notice = '';
+    if (isset($_POST['er_smtp_save']) && check_admin_referer('er_smtp_nonce_action', 'er_smtp_nonce_field')) {
+        $new_pass = isset($_POST['er_smtp_pass']) ? (string)wp_unslash($_POST['er_smtp_pass']) : '';
+        $opts['enabled']   = !empty($_POST['er_smtp_enabled']) ? 1 : 0;
+        $opts['host']      = sanitize_text_field(wp_unslash($_POST['er_smtp_host'] ?? 'smtp.zoho.com'));
+        $opts['secure']    = in_array($_POST['er_smtp_secure'] ?? 'ssl', array('ssl', 'tls'), true) ? $_POST['er_smtp_secure'] : 'ssl';
+        $opts['port']      = (int)($_POST['er_smtp_port'] ?? 465);
+        $opts['user']      = sanitize_email(wp_unslash($_POST['er_smtp_user'] ?? ''));
+        $opts['from_name'] = sanitize_text_field(wp_unslash($_POST['er_smtp_from_name'] ?? '乘譽國際官網 Ever Repute'));
+        if ($new_pass !== '') {
+            $opts['pass'] = $new_pass;
+        }
+        update_option('er_smtp_settings', $opts);
+        $notice = '<div class="notice notice-success is-dismissible"><p><strong>SMTP 設定已儲存！</strong> 請點下方「寄送測試信」確認收信是否正常。</p></div>';
+    }
+
+    if (isset($_POST['er_smtp_test']) && check_admin_referer('er_smtp_nonce_action', 'er_smtp_nonce_field')) {
+        $test_to = sanitize_email(wp_unslash($_POST['er_smtp_test_to'] ?? er_get_opt('er_email', 'sales@everrepute.com.tw')));
+        $mail_err = '';
+        $err_cb = function($wp_error) use (&$mail_err) {
+            if (is_wp_error($wp_error)) {
+                $mail_err = $wp_error->get_error_message();
+            }
+        };
+        add_action('wp_mail_failed', $err_cb);
+        $sent = wp_mail(
+            $test_to,
+            '【乘譽官網測試信】Zoho Mail SMTP 連線成功',
+            "恭喜！您的乘譽國際官網已成功透過 Zoho Mail SMTP 寄出信件。\n\n測試時間：" . current_time('Y-m-d H:i:s')
+        );
+        remove_action('wp_mail_failed', $err_cb);
+        if ($sent) {
+            $notice = '<div class="notice notice-success is-dismissible"><p><strong>測試信寄出成功！</strong> 請至 <code>' . esc_html($test_to) . '</code> 收信確認。</p></div>';
+        } else {
+            $notice = '<div class="notice notice-error"><p><strong>測試信寄送失敗：</strong> ' . esc_html($mail_err ?: '請檢查 SMTP 主機、Port、帳號或 Zoho 應用程式密碼是否正確。') . '</p></div>';
+        }
+    }
+    ?>
+    <div class="wrap">
+      <h1>郵件寄送 (SMTP) 設定 — Zoho Mail 專用</h1>
+      <p>設定完成後，官網表單諮詢與快訊訂閱將自動透過 <strong>Zoho Mail SMTP</strong> 寄送到 <code><?php echo esc_html(er_get_opt('er_email', 'sales@everrepute.com.tw')); ?></code>，不需安裝任何第三方外掛。</p>
+      <?php echo $notice; ?>
+      <form method="post" style="max-width:720px;background:#fff;padding:20px 24px;border:1px solid #ccd0d4;margin-top:16px;">
+        <?php wp_nonce_field('er_smtp_nonce_action', 'er_smtp_nonce_field'); ?>
+        <table class="form-table">
+          <tr>
+            <th>啟用 SMTP 寄信</th>
+            <td><label><input type="checkbox" name="er_smtp_enabled" value="1" <?php checked($opts['enabled'], 1); ?> /> 啟用自訂 SMTP 伺服器寄信</label></td>
+          </tr>
+          <tr>
+            <th><label for="er_smtp_host">SMTP 主機</label></th>
+            <td>
+              <input type="text" id="er_smtp_host" name="er_smtp_host" value="<?php echo esc_attr($opts['host']); ?>" class="regular-text" />
+              <p class="description">Zoho Mail 標準主機為 <code>smtp.zoho.com</code>（企業付費版若帳號為自訂網域亦可能為 <code>smtppro.zoho.com</code>）。</p>
+            </td>
+          </tr>
+          <tr>
+            <th><label for="er_smtp_secure">加密方式 &amp; 連接埠</label></th>
+            <td>
+              <select id="er_smtp_secure" name="er_smtp_secure">
+                <option value="ssl" <?php selected($opts['secure'], 'ssl'); ?>>SSL（建議，Port 465）</option>
+                <option value="tls" <?php selected($opts['secure'], 'tls'); ?>>TLS（Port 587）</option>
+              </select>
+              <input type="number" name="er_smtp_port" value="<?php echo esc_attr($opts['port']); ?>" style="width:90px;margin-left:8px;" />
+            </td>
+          </tr>
+          <tr>
+            <th><label for="er_smtp_user">Zoho 信箱帳號</label></th>
+            <td>
+              <input type="email" id="er_smtp_user" name="er_smtp_user" value="<?php echo esc_attr($opts['user']); ?>" class="regular-text" placeholder="sales@everrepute.com.tw" />
+              <p class="description">必須填寫完整的 Zoho 信箱帳號（例如 <code>sales@everrepute.com.tw</code>）。</p>
+            </td>
+          </tr>
+          <tr>
+            <th><label for="er_smtp_pass">Zoho 密碼 / 應用程式密碼</label></th>
+            <td>
+              <input type="password" id="er_smtp_pass" name="er_smtp_pass" value="" class="regular-text" autocomplete="new-password" placeholder="<?php echo !empty($opts['pass']) ? '（已儲存密碼，不修改請留空）' : '請輸入密碼或 Zoho App Password'; ?>" />
+              <p class="description">若 Zoho 帳號有開啟兩步驟驗證 (2FA)，請至 Zoho 帳號安全性建立一組「應用程式專屬密碼 (App Password)」貼上。</p>
+            </td>
+          </tr>
+          <tr>
+            <th><label for="er_smtp_from_name">寄件者顯示名稱</label></th>
+            <td><input type="text" id="er_smtp_from_name" name="er_smtp_from_name" value="<?php echo esc_attr($opts['from_name']); ?>" class="regular-text" /></td>
+          </tr>
+        </table>
+        <p class="submit"><button type="submit" name="er_smtp_save" class="button button-primary">儲存 SMTP 設定</button></p>
+
+        <hr style="margin:24px 0;" />
+        <h2>寄送測試信</h2>
+        <p>
+          <input type="email" name="er_smtp_test_to" value="<?php echo esc_attr(er_get_opt('er_email', 'sales@everrepute.com.tw')); ?>" class="regular-text" />
+          <button type="submit" name="er_smtp_test" class="button">立即寄送測試信</button>
+        </p>
+      </form>
+    </div>
+    <?php
+}
+
