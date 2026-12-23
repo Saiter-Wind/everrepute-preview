@@ -163,10 +163,36 @@ function er_save_service_metabox($post_id) {
 add_action('save_post_er_service', 'er_save_service_metabox');
 
 function er_seed_default_services() {
-    if (get_option('er_services_seeded')) return;
-    $existing = get_posts(array('post_type' => 'er_service', 'post_status' => 'any', 'posts_per_page' => 1));
+    if (get_option('er_services_seeded_v2')) return;
+    $existing = get_posts(array('post_type' => 'er_service', 'post_status' => 'any', 'posts_per_page' => -1));
     if (!empty($existing)) {
-        update_option('er_services_seeded', 1);
+        $has_imdg = false;
+        foreach ($existing as $ep) {
+            if (stripos($ep->post_title, 'IMDG') !== false) $has_imdg = true;
+            if (strpos($ep->post_title, 'IATA DGR') !== false) {
+                update_post_meta($ep->ID, '_er_svc_title_en', 'IATA CBTA DGR Training');
+            }
+        }
+        if (!$has_imdg) {
+            $pid = wp_insert_post(array(
+                'post_type'    => 'er_service',
+                'post_status'  => 'publish',
+                'post_title'   => 'IMDG Code 國際海運危險物品規則',
+                'post_excerpt' => '協助企業產品在規劃海運運輸時建立正確的危險物品運送規則及操作認知，確保貨物在全球運輸時均能符合法規要求。',
+                'post_content' => '協助企業產品在規劃海運運輸時建立正確的危險物品運送規則及操作認知，確保貨物在全球運輸時均能符合國際海事組織（IMO）IMDG Code 法規要求，順利通關並降低海運退櫃風險。',
+                'menu_order'   => 9,
+            ));
+            if ($pid && !is_wp_error($pid)) {
+                update_post_meta($pid, '_er_svc_code', '09');
+                update_post_meta($pid, '_er_svc_cat', 'training');
+                update_post_meta($pid, '_er_svc_bullets_zh', "國際海運危險物品規則（IMDG Code）法規培訓\n海運貨櫃分類、隔離、標記與申報實務\n協助企業建立全球海運危險品合規作業流程");
+                update_post_meta($pid, '_er_svc_title_en', 'International Maritime Dangerous Goods Code (IMDG Code)');
+                update_post_meta($pid, '_er_svc_summary_en', 'Assist enterprises in establishing proper regulations and operational awareness for the transport of dangerous goods during the planning of ocean freight, ensuring full regulatory compliance throughout the global shipping process.');
+                update_post_meta($pid, '_er_svc_detail_en', 'Assist enterprises in establishing proper regulations and operational awareness for the transport of dangerous goods during the planning of ocean freight, ensuring full regulatory compliance throughout the global shipping process.');
+                update_post_meta($pid, '_er_svc_bullets_en', "International Maritime Dangerous Goods Code (IMDG Code) training\nOcean freight classification, segregation, marking, and documentation\nFull global maritime regulatory compliance advisory");
+            }
+        }
+        update_option('er_services_seeded_v2', 1);
         return;
     }
 
@@ -175,10 +201,11 @@ function er_seed_default_services() {
         array('02', 'packaging', 'UN 紙箱及 UN 包裝服務', '提供多款 PG I / II / III 等級 UN 認證紙箱、客製化訂做、專業封裝及乾冰／保冷袋溫控包裝。', '危險物品（DG）依危險性區分為 Packing Group (PG) I、II、III 三種等級。我們提供多款形式與尺寸的 UN 紙箱／容器與溫控箱，並同步考量內包裝容器材質、裝載淨量與乾冰／保冷袋溫控需求，提供客製化訂做與現場封裝服務。', "現貨多尺寸 UN 認證紙箱（4G）與內包裝容器\n支援客製化 UN 紙箱訂做與專業代客封裝服務\n乾冰（Dry Ice）及保冷袋（Ice Bag）冷鏈溫控方案", 'UN Certified Boxes & Packing Service', 'PG I / II / III UN-certified boxes, custom sizing, professional packing, and dry ice temperature control.', 'We supply UN-certified outer boxes (4G), inner packagings, and thermal containers across PG I, II, and III, along with custom fabrication and dry ice / gel pack cold-chain packing.', "In-stock multi-size UN certified cartons (4G) and inner containers\nCustom UN packaging fabrication and professional on-site packing\nDry ice and ice-bag temperature-controlled shipping solutions"),
         array('03', 'transport', '危險物品申報 (DGD) 服務', '精準處理各國際航空公司嚴格條款與淨量限制，出具專業合規之危險物品申報單。', '特定航空公司（如 CI 華航、BR 長榮、EK 阿聯酋、UPS、FedEx）對於部分危險物品可能訂定比 ICAO、IATA 更嚴格之限定或禁止條款，我們協助精準判讀並完成 DGD 申報。', "國際航空公司指定授權處理資格，流程精準可靠\n熟悉 CI、BR、EK、UPS、FedEx 等各航司特別規定\n文件審核、包裝檢驗與申報簽署一次到位", 'DG Declaration (DGD) Service', 'Authoritative shipper’s declaration handling aligned with strict airline operator variations.', 'Leading carriers (CI, BR, EK, UPS, FedEx) enforce operator variations stricter than ICAO/IATA standards. We review, inspect, and issue compliant Shipper’s Declarations for Dangerous Goods.', "Authorized dangerous goods handler for major international airlines\nDeep familiarity with CI, BR, EK, UPS, and FedEx carrier variations\nEnd-to-end documentation review, inspection, and compliant signing"),
         array('04', 'transport', '鋰電池運輸服務', '協助鋰離子、鋰金屬電池及含電池電子設備安排最適切航空服務，符合國際民航規範。', '針對鋰金屬電池、鋰離子電池與相關電子設備，安排最適切之國際航空運輸服務，並確保完整符合最新 IATA DGR 與航空公司對電量（Wh）、測試摘要（UN38.3）與包裝指令要求。', "UN3480 / UN3481 鋰離子電池與 UN3090 / UN3091 鋰金屬電池\n協助檢核 UN38.3 測試摘要與包裝指令（PI965–PI970）\n因應最新年度 DGR 鋰電池充電狀態（SoC）與新規範", 'Lithium Battery Air Transport', 'Compliant global air freight for lithium-ion, lithium-metal batteries, and battery-powered devices.', 'We arrange optimal air freight for standalone or equipment-installed lithium batteries, ensuring full compliance with IATA DGR, Wh thresholds, UN38.3 Test Summaries, and SoC rules.', "UN3480 / UN3481 (Lithium-ion) and UN3090 / UN3091 (Lithium-metal)\nUN38.3 Test Summary verification & Packing Instructions PI965–PI970\nUp-to-date compliance with annual IATA DGR SoC and regulatory updates"),
-        array('05', 'training', 'IATA DGR 國際空運規則訓練', '針對企業產品特性提供國際航空危險品運輸教學，建立團隊正確認知與標準作業流程。', '針對客戶的產品提供國際航空危險物品運輸規範教學（含 IATA CBTA 課程），為企業培訓員工了解產品危險性，建立運送處理之正確認知與實務操作能力，並協助針對新產品建立標準作業流程（SOP）。', "2026~2027 IATA CBTA DGR 認證與年度法規更新班\n可量身規劃企業內訓專班，直接以貴司產品案例教學\n協助建立研發、倉儲與物流端跨部門合規 SOP", 'IATA DGR & CBTA Training', 'Practical air transport compliance courses and tailored corporate SOP workshops.', 'We deliver IATA CBTA competency-based dangerous goods training tailored to your specific products, empowering R&D, warehouse, and logistics teams to build compliant shipping SOPs.', "2026–2027 IATA CBTA DGR certification and annual update workshops\nCustomized corporate in-house training using your real product catalog\nCross-functional SOP design for R&D, warehousing, and export teams"),
+        array('05', 'training', 'IATA DGR 國際空運規則訓練', '針對企業產品特性提供國際航空危險品運輸教學，建立團隊正確認知與標準作業流程。', '針對客戶的產品提供國際航空危險物品運輸規範教學（含 IATA CBTA 課程），為企業培訓員工了解產品危險性，建立運送處理之正確認知與實務操作能力，並協助針對新產品建立標準作業流程（SOP）。', "2026~2027 IATA CBTA DGR 認證與年度法規更新班\n可量身規劃企業內訓專班，直接以貴司產品案例教學\n協助建立研發、倉儲與物流端跨部門合規 SOP", 'IATA CBTA DGR Training', 'Practical air transport compliance courses and tailored corporate SOP workshops.', 'We deliver IATA CBTA competency-based dangerous goods training tailored to your specific products, empowering R&D, warehouse, and logistics teams to build compliant shipping SOPs.', "2026–2027 IATA CBTA DGR certification and annual update workshops\nCustomized corporate in-house training using your real product catalog\nCross-functional SOP design for R&D, warehousing, and export teams"),
         array('06', 'transport', '電動自行車及無人機運送', '高容量鋰電池載具、電動自行車、空拍機與工業無人機之專案空海運合規解決方案。', '電動自行車、空拍機及工業級無人機常搭載高瓦時（>100Wh）大型鋰電池模組，我們提供電池拆裝評估、UN 專屬緩衝防震包裝與合規危險品申報，協助順利出口參展、維修或海外銷售。', "高瓦時大型電池載具專屬 UN 包裝與貨運安排\n支援海外參展、樣品寄送、售後返修與量產出口\n完整對應海空運最新電池載具 UN 編號規範", 'E-Bike & Drone / UAV Logistics', 'Specialized air & ocean shipping for high-capacity battery vehicles, e-bikes, and industrial drones.', 'We provide battery assessment, shock-absorbing UN packaging, and compliant declarations for high-Wh (>100Wh) e-bikes and industrial UAVs.', "Dedicated UN packaging and freight routing for high-Wh battery vehicles\nSupports international exhibitions, samples, RMA returns, and volume exports\nAligned with the latest UN numbers for battery-powered vehicles"),
         array('07', 'training', '物質安全資料表 (SDS) 編寫', '依化學成分（CAS Number）濃度與物化特性，編寫符合歐美及各國法規之專業 SDS。', '依化學成分（CAS Number）、濃度比例與物化危害特性，編寫符合 GHS 規範與目標出口國（美國、歐盟、台灣等）要求之 16 大項物質安全資料表（SDS）。', "依成分 CAS Number 與濃度進行精確危害分類\n對應第 14 項運輸資訊（UN Number / Class / PG）一致化\n支援繁體中文、英文等多語系合規版本製作", 'Safety Data Sheet (SDS) Authoring', 'GHS-compliant 16-section SDS authoring based on CAS numbers, concentrations, and target market rules.', 'We author compliant 16-section Safety Data Sheets aligned with GHS and US/EU/Taiwan regulations based on CAS numbers and physicochemical hazards.', "Accurate hazard classification by CAS number and ingredient concentration\nSection 14 transport data harmonized with UN Number, Class, and Packing Group\nAvailable in Traditional Chinese, English, and multilingual formats"),
-        array('08', 'packaging', '危險品標籤及操作標籤', '供應符合 IATA / IMDG 規格尺寸與耐候標準之九大類危害標誌、鋰電池與各類操作標籤。', '提供符合國際尺寸、色彩與黏著耐候規範之九大類危險品菱形標籤、僅限貨機（CAO）標籤、向上箭頭及鋰電池操作標籤。', "九大類危險品標準菱形危害標籤（Hazard Labels）\nCAO 僅限貨機、方向標籤、鋰電池專屬操作標籤\n搭配 UN 包裝採購，確保標貼位置與規範零失誤", 'Hazard & Handling Labels', 'IATA / IMDG compliant hazard diamonds, Cargo Aircraft Only (CAO), and lithium battery marks.', 'We supply durable, specification-grade hazard labels across all 9 classes, plus Cargo Aircraft Only (CAO), orientation arrows, and lithium battery handling marks.', "Standard diamond Hazard Labels for UN Classes 1–9\nCargo Aircraft Only (CAO), Orientation Arrows, and Lithium Battery Marks\nOne-stop supply alongside UN boxes for error-free application")
+        array('08', 'packaging', '危險品標籤及操作標籤', '供應符合 IATA / IMDG 規格尺寸與耐候標準之九大類危害標誌、鋰電池與各類操作標籤。', '提供符合國際尺寸、色彩與黏著耐候規範之九大類危險品菱形標籤、僅限貨機（CAO）標籤、向上箭頭及鋰電池操作標籤。', "九大類危險品標準菱形危害標籤（Hazard Labels）\nCAO 僅限貨機、方向標籤、鋰電池專屬操作標籤\n搭配 UN 包裝採購，確保標貼位置與規範零失誤", 'Hazard & Handling Labels', 'IATA / IMDG compliant hazard diamonds, Cargo Aircraft Only (CAO), and lithium battery marks.', 'We supply durable, specification-grade hazard labels across all 9 classes, plus Cargo Aircraft Only (CAO), orientation arrows, and lithium battery handling marks.', "Standard diamond Hazard Labels for UN Classes 1–9\nCargo Aircraft Only (CAO), Orientation Arrows, and Lithium Battery Marks\nOne-stop supply alongside UN boxes for error-free application"),
+        array('09', 'training', 'IMDG Code 國際海運危險物品規則', '協助企業產品在規劃海運運輸時建立正確的危險物品運送規則及操作認知，確保貨物在全球運輸時均能符合法規要求。', '協助企業產品在規劃海運運輸時建立正確的危險物品運送規則及操作認知，確保貨物在全球運輸時均能符合國際海事組織（IMO）IMDG Code 法規要求，順利通關並降低海運退櫃風險。', "國際海運危險物品規則（IMDG Code）法規培訓\n海運貨櫃分類、隔離、標記與申報實務\n協助企業建立全球海運危險品合規作業流程", 'International Maritime Dangerous Goods Code (IMDG Code)', 'Assist enterprises in establishing proper regulations and operational awareness for the transport of dangerous goods during the planning of ocean freight, ensuring full regulatory compliance throughout the global shipping process.', 'Assist enterprises in establishing proper regulations and operational awareness for the transport of dangerous goods during the planning of ocean freight, ensuring full regulatory compliance throughout the global shipping process.', "International Maritime Dangerous Goods Code (IMDG Code) training\nOcean freight classification, segregation, marking, and documentation\nFull global maritime regulatory compliance advisory")
     );
 
     foreach ($defaults as $idx => $d) {
@@ -200,7 +227,7 @@ function er_seed_default_services() {
             update_post_meta($pid, '_er_svc_bullets_en', $d[9]);
         }
     }
-    update_option('er_services_seeded', 1);
+    update_option('er_services_seeded_v2', 1);
 }
 add_action('init', 'er_seed_default_services', 20);
 
@@ -263,42 +290,147 @@ function er_get_services_for_js() {
 /**
  * 2c. 自動建立預設 3 則「即時資訊與開課公告」文章與分類（僅執行一次，方便後台直接修改或刪除）
  */
-function er_seed_default_news_posts() {
-    if (get_option('er_news_seeded')) return;
+function er_add_post_en_metabox() {
+    add_meta_box('er_post_en_meta', '英文版公告內容（切換英文模式時顯示，選填）', 'er_render_post_en_metabox', 'post', 'normal', 'default');
+}
+add_action('add_meta_boxes', 'er_add_post_en_metabox');
 
-    $existing = get_posts(array(
-        'post_type'      => 'post',
-        'post_status'    => 'publish',
-        'posts_per_page' => 5,
-    ));
+function er_render_post_en_metabox($post) {
+    wp_nonce_field('er_post_en_nonce', 'er_post_en_nonce_field');
+    $t_en = get_post_meta($post->ID, '_er_post_title_en', true);
+    $e_en = get_post_meta($post->ID, '_er_post_excerpt_en', true);
+    $c_en = get_post_meta($post->ID, '_er_post_cat_en', true);
+    ?>
+    <table class="form-table">
+      <tr><th><label for="er_post_cat_en">英文分類標籤</label></th><td><input type="text" id="er_post_cat_en" name="er_post_cat_en" value="<?php echo esc_attr($c_en); ?>" class="regular-text" placeholder="e.g. Regulation / Certification / In-House" /></td></tr>
+      <tr><th><label for="er_post_title_en">英文標題</label></th><td><input type="text" id="er_post_title_en" name="er_post_title_en" value="<?php echo esc_attr($t_en); ?>" class="large-text" /></td></tr>
+      <tr><th><label for="er_post_excerpt_en">英文摘要</label></th><td><textarea id="er_post_excerpt_en" name="er_post_excerpt_en" rows="2" class="large-text"><?php echo esc_textarea($e_en); ?></textarea></td></tr>
+    </table>
+    <?php
+}
+
+function er_save_post_en_metabox($post_id) {
+    if (!isset($_POST['er_post_en_nonce_field']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['er_post_en_nonce_field'])), 'er_post_en_nonce')) return;
+    if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE) return;
+    if (!current_user_can('edit_post', $post_id)) return;
+    if (isset($_POST['er_post_cat_en'])) update_post_meta($post_id, '_er_post_cat_en', sanitize_text_field(wp_unslash($_POST['er_post_cat_en'])));
+    if (isset($_POST['er_post_title_en'])) update_post_meta($post_id, '_er_post_title_en', sanitize_text_field(wp_unslash($_POST['er_post_title_en'])));
+    if (isset($_POST['er_post_excerpt_en'])) update_post_meta($post_id, '_er_post_excerpt_en', sanitize_textarea_field(wp_unslash($_POST['er_post_excerpt_en'])));
+}
+add_action('save_post_post', 'er_save_post_en_metabox');
+
+function er_seed_default_news_posts() {
+    if (get_option('er_news_seeded_v2')) return;
+
+    $cbta_html = '<h3><strong>2027 IATA CBTA DGR 課程</strong></h3>
+<p><strong>1. (7.1 &amp; 7.3) 課程梯次：</strong></p>
+<table style="width:100%;border-collapse:collapse;border:1px solid #cbd5e1;margin:12px 0;text-align:center;">
+  <thead>
+    <tr style="background:#f1f5f9;">
+      <th style="border:1px solid #cbd5e1;padding:8px;">年度 / 月份</th>
+      <th style="border:1px solid #cbd5e1;padding:8px;">2027/1 月</th>
+      <th style="border:1px solid #cbd5e1;padding:8px;background:#e0f2fe;">2027/2 月</th>
+      <th style="border:1px solid #cbd5e1;padding:8px;">2027/3 月</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border:1px solid #cbd5e1;padding:8px;font-weight:700;">初訓梯次</td>
+      <td style="border:1px solid #cbd5e1;padding:8px;">1/4~1/8 <span style="color:#dc2626;font-weight:700;">(額滿)</span><br />（線上教學）</td>
+      <td style="border:1px solid #cbd5e1;padding:8px;background:#f0f9ff;">2/22~2/26<br />（線上教學）</td>
+      <td style="border:1px solid #cbd5e1;padding:8px;">3/8~3/12<br />（線上教學）</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #cbd5e1;padding:8px;font-weight:700;">複訓梯次</td>
+      <td style="border:1px solid #cbd5e1;padding:8px;">1/18~1/20<br />（線上教學）<br /><span style="color:#dc2626;font-size:12px;">*證書於 3 月底前到期者，均可報名</span></td>
+      <td style="border:1px solid #cbd5e1;padding:8px;background:#f0f9ff;">2/17~2/19<br />（線上教學）<br /><span style="color:#dc2626;font-size:12px;">*證書於 4 月底前到期者，均可報名</span></td>
+      <td style="border:1px solid #cbd5e1;padding:8px;">3/3~3/5<br />（線上教學）<br /><span style="color:#dc2626;font-size:12px;">*證書於 5 月底前到期者，均可報名</span></td>
+    </tr>
+  </tbody>
+</table>
+<p style="font-size:13px;color:#64748b;">*班別若有調整會另行通知</p>
+<p><strong>2. 課程費用：（均為含稅價格）</strong></p>
+<table style="width:100%;max-width:560px;border-collapse:collapse;border:1px solid #cbd5e1;margin:12px 0;text-align:center;">
+  <thead>
+    <tr style="background:#f1f5f9;">
+      <th colspan="2" style="border:1px solid #cbd5e1;padding:8px;">優惠方案（每人）</th>
+      <th style="border:1px solid #cbd5e1;padding:8px;color:#1d4ed8;">2 人(含)以上報名<br /><span style="font-size:12px;color:#334155;">完成報名 &amp; 繳費</span></th>
+    </tr>
+    <tr style="background:#f8fafc;">
+      <th style="border:1px solid #cbd5e1;padding:8px;">課程項目</th>
+      <th style="border:1px solid #cbd5e1;padding:8px;">訂價</th>
+      <th style="border:1px solid #cbd5e1;padding:8px;">特惠價</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border:1px solid #cbd5e1;padding:8px;font-weight:700;">初訓課程</td>
+      <td style="border:1px solid #cbd5e1;padding:8px;">$14,000</td>
+      <td style="border:1px solid #cbd5e1;padding:8px;color:#1d4ed8;font-weight:700;">$13,500</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #cbd5e1;padding:8px;font-weight:700;">複訓課程</td>
+      <td style="border:1px solid #cbd5e1;padding:8px;">$9,000</td>
+      <td style="border:1px solid #cbd5e1;padding:8px;color:#1d4ed8;font-weight:700;">$8,500</td>
+    </tr>
+  </tbody>
+</table>
+<p style="font-size:13px;font-weight:600;">*書本 DGR $11,500 / 人；電子版 e-DGR 請與我們聯繫。</p>';
+
+    $en_map = array(
+        '鋰電池' => array('Regulation', 'Registration: 2027 Lithium Battery Rules & DGR Update', 'In-depth briefing on the 2027 IATA DGR amendments and updated lithium-ion / lithium-metal air transport requirements.'),
+        'CBTA'  => array('Certification', '2026–2027 IATA CBTA DGR Courses Now Open!', 'Structured under IATA’s Competency-Based Training and Assessment (CBTA) framework for shippers, packers, forwarders, and compliance teams.'),
+        '賴老師' => array('In-House', 'Corporate DG Workshops & Tailored In-House Training', 'Hands-on case studies and new-product SOP workshops customized around your company’s exact chemicals, batteries, or devices.'),
+    );
+
+    $existing = get_posts(array('post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => 10));
+    $has_real = false;
     foreach ($existing as $ep) {
         if ($ep->post_title !== 'Hello world!' && $ep->post_title !== '網站第一篇文章') {
-            update_option('er_news_seeded', 1);
-            return;
+            $has_real = true;
+            foreach ($en_map as $kw => $en) {
+                if (strpos($ep->post_title, $kw) !== false) {
+                    if (!get_post_meta($ep->ID, '_er_post_title_en', true)) {
+                        update_post_meta($ep->ID, '_er_post_cat_en', $en[0]);
+                        update_post_meta($ep->ID, '_er_post_title_en', $en[1]);
+                        update_post_meta($ep->ID, '_er_post_excerpt_en', $en[2]);
+                    }
+                    if ($kw === 'CBTA' && strpos($ep->post_content, '<table') === false) {
+                        wp_update_post(array('ID' => $ep->ID, 'post_content' => $cbta_html));
+                    }
+                }
+            }
         }
+    }
+    if ($has_real) {
+        update_option('er_news_seeded_v2', 1);
+        return;
     }
 
     $posts_data = array(
         array(
-            'title'   => '報名表：2027 最新鋰電池規定 & DGR 更新',
-            'date'    => '2026-11-13 09:00:00',
-            'cat'     => '最新法規',
-            'excerpt' => '針對 2027 年度 IATA DGR 危險物品規則修訂與最新鋰離子／鋰金屬電池航空運輸要求進行深度解析，協助出口企業提前因應。',
-            'content' => "針對 2027 年度 IATA DGR 危險物品規則修訂與最新鋰離子／鋰金屬電池航空運輸要求進行深度解析，協助出口企業提前因應。\n\n歡迎點擊下方聯絡按鈕索取最新報名表與課程簡章，或來電 +886-3-321-2151 洽詢。",
+            'title'      => '報名表：2027 最新鋰電池規定 & DGR 更新',
+            'date'       => '2026-11-13 09:00:00',
+            'cat'        => '最新法規',
+            'excerpt'    => '針對 2027 年度 IATA DGR 危險物品規則修訂與最新鋰離子／鋰金屬電池航空運輸要求進行深度解析，協助出口企業提前因應。',
+            'content'    => "針對 2027 年度 IATA DGR 危險物品規則修訂與最新鋰離子／鋰金屬電池航空運輸要求進行深度解析，協助出口企業提前因應。\n\n歡迎點擊下方聯絡按鈕索取最新報名表與課程簡章，或來電 +886-3-321-2151 洽詢。",
+            'en'         => $en_map['鋰電池'],
         ),
         array(
-            'title'   => '2026~2027 IATA CBTA DGR 課程開始報名！',
-            'date'    => '2026-09-14 10:00:00',
-            'cat'     => '證照課程',
-            'excerpt' => '依據國際航空運輸協會 CBTA（職能導向訓練評估）架構開辦，適合託運人、包裝人員、貨運承攬與供應鏈法規專員參與。',
-            'content' => "依據國際航空運輸協會 CBTA（職能導向訓練評估）架構開辦，適合託運人、包裝人員、貨運承攬與供應鏈法規專員參與。\n\n歡迎預約報名，或洽詢企業專班包班。",
+            'title'      => '2026~2027 IATA CBTA DGR 課程開始報名！',
+            'date'       => '2026-09-14 10:00:00',
+            'cat'        => '證照課程',
+            'excerpt'    => '依據國際航空運輸協會 CBTA（職能導向訓練評估）架構開辦，適合託運人、包裝人員、貨運承攬與供應鏈法規專員參與。',
+            'content'    => $cbta_html,
+            'en'         => $en_map['CBTA'],
         ),
         array(
-            'title'   => '賴老師開課啦！危險品運輸實務與企業內訓',
-            'date'    => '2026-09-14 09:00:00',
-            'cat'     => '企業專班',
-            'excerpt' => '結合實務案例與新產品出貨 SOP 建立，可針對貴公司專屬化學品、電池或電子載具量身規劃企業包班教學。',
-            'content' => "結合實務案例與新產品出貨 SOP 建立，可針對貴公司專屬化學品、電池或電子載具量身規劃企業包班教學。\n\n請透過官網諮詢表單或官方 LINE@ 預約課程時間。",
+            'title'      => '賴老師開課啦！危險品運輸實務與企業內訓',
+            'date'       => '2026-09-14 09:00:00',
+            'cat'        => '企業專班',
+            'excerpt'    => '結合實務案例與新產品出貨 SOP 建立，可針對貴公司專屬化學品、電池或電子載具量身規劃企業包班教學。',
+            'content'    => "結合實務案例與新產品出貨 SOP 建立，可針對貴公司專屬化學品、電池或電子載具量身規劃企業包班教學。\n\n請透過官網諮詢表單或官方 LINE@ 預約課程時間。",
+            'en'         => $en_map['賴老師'],
         ),
     );
 
@@ -313,7 +445,7 @@ function er_seed_default_news_posts() {
         }
         $cat_id = is_array($term) ? (int)$term['term_id'] : (int)$term;
 
-        wp_insert_post(array(
+        $pid = wp_insert_post(array(
             'post_type'     => 'post',
             'post_status'   => 'publish',
             'post_title'    => $item['title'],
@@ -322,9 +454,14 @@ function er_seed_default_news_posts() {
             'post_date'     => $item['date'],
             'post_category' => $cat_id ? array($cat_id) : array(),
         ));
+        if ($pid && !is_wp_error($pid)) {
+            update_post_meta($pid, '_er_post_cat_en', $item['en'][0]);
+            update_post_meta($pid, '_er_post_title_en', $item['en'][1]);
+            update_post_meta($pid, '_er_post_excerpt_en', $item['en'][2]);
+        }
     }
 
-    update_option('er_news_seeded', 1);
+    update_option('er_news_seeded_v2', 1);
 }
 add_action('init', 'er_seed_default_news_posts', 25);
 
@@ -545,19 +682,19 @@ function er_customize_register($wp_customize) {
     )));
 
     $hero_fields = array(
-        'er_hero_eyebrow' => array('頂部小標', 'EVER REPUTE CO., LTD. — EST. 2015', 'text'),
+        'er_hero_eyebrow' => array('頂部小標', 'EVER REPUTE CORPORATION — EST. 2015', 'text'),
         'er_hero_h1_1'    => array('主標題第一行', 'SAFE LOGISTICS.', 'text'),
         'er_hero_h1_2'    => array('主標題第二行', 'GLOBAL COMPLIANCE.', 'text'),
-        'er_hero_sub'     => array('中文副標題', '跨國危險品與化學品運輸安全顧問', 'text'),
-        'er_hero_desc'    => array('主視覺說明文字', '國際航空公司指定之危險物品授權處理公司。整合 UN 認證包裝、DGD 申報、鋰電池空海運與 IATA CBTA 法規培訓，協助企業產品合規佈局全球市場。', 'textarea'),
+        'er_hero_sub'     => array('中文副標題', 'IATA CBTA DGR & IMDG CODE Training Center', 'text'),
+        'er_hero_desc'    => array('主視覺說明文字', '國際航空運輸協會(IATA)指定之授證訓練中心，提供貨主或運輸相關業者符合全球危險物品操作之教育訓練，訓練考核通過後可獲頒 IATA 國際性訓練證書。並且提供 IMDG Code 海運規則訓練課程，協助企業及運輸業者合規布局全球市場。', 'textarea'),
         'er_stat1_num'    => array('KPI 1 數字', '10+ 年', 'text'),
         'er_stat1_t'      => array('KPI 1 說明', '危險品與化學品運輸顧問資歷', 'text'),
         'er_stat2_num'    => array('KPI 2 數字', '2018 起', 'text'),
         'er_stat2_t'      => array('KPI 2 說明', '國際航空公司指定授權處理資格', 'text'),
         'er_stat3_num'    => array('KPI 3 數字', '9 大類', 'text'),
         'er_stat3_t'      => array('KPI 3 說明', '全類別 UN 包裝、申報與溫控方案', 'text'),
-        'er_stat4_num'    => array('KPI 4 數字', 'IATA CBTA', 'text'),
-        'er_stat4_t'      => array('KPI 4 說明', '國際空運法規培訓與企業內訓', 'text'),
+        'er_stat4_num'    => array('KPI 4 數字', 'IATA DGR & IMDG', 'text'),
+        'er_stat4_t'      => array('KPI 4 說明', '國際空運與海運法規培訓與企業內訓', 'text'),
     );
     foreach ($hero_fields as $k => $cfg) {
         $wp_customize->add_setting($k, array('default' => $cfg[1], 'sanitize_callback' => $cfg[2] === 'textarea' ? 'sanitize_textarea_field' : 'sanitize_text_field'));
@@ -602,8 +739,8 @@ function er_customize_register($wp_customize) {
         'er_p1_b2_t'  => array('方案一重點 2 標題', '桃園機場即時作業支援', 'text'),
         'er_p1_b2_d'  => array('方案一重點 2 說明', '鄰近桃園國際機場貨運樞紐，快速支援現場封裝、標籤補正與緊急出貨。', 'textarea'),
         'er_p2_badge' => array('方案二圖片標籤', 'IATA CBTA • GHS / SDS ADVISORY', 'text'),
-        'er_p2_title' => array('方案二標題', 'IATA CBTA 企業培訓與全球法規顧問', 'text'),
-        'er_p2_desc'  => array('方案二說明', '因應美國、歐盟及主要工業國家對危險品及化學品法規日趨嚴謹，自 2019 年起，乘譽國際持續開辦 IATA CBTA 職能導向訓練課程與企業內訓專班，並提供 GHS 規範之 SDS 物質安全資料表編寫，協助企業從研發端至物流端全面合規。', 'textarea'),
+        'er_p2_title' => array('方案二標題', 'IATA CBTA DGR Training Provider', 'text'),
+        'er_p2_desc'  => array('方案二說明', '2026年9月乘譽國際獲得IATA核可為CBTA Center Provider。同年10月起，我們陸續提供「以能力為基礎之訓練與評估」課程予貨主或運輸相關業者，協助受訓學員取得國際級DGR證照。', 'textarea'),
         'er_p2_b1_t'  => array('方案二重點 1 標題', '年度 DGR 與鋰電池法規更新', 'text'),
         'er_p2_b1_d'  => array('方案二重點 1 說明', '即時掌握最新年度 IATA DGR 修訂、UN38.3 規範與電池充電狀態（SoC）要求。', 'textarea'),
         'er_p2_b2_t'  => array('方案二重點 2 標題', '客製化企業出貨 SOP 建置', 'text'),
@@ -628,8 +765,8 @@ function er_customize_register($wp_customize) {
         'er_ms2_t'      => array('里程碑 2 標題', '獲國際航空公司指定授權處理資格', 'text'),
         'er_ms2_d'      => array('里程碑 2 說明', '陸續受託成為全球知名國際級航空公司指定之危險物品授權處理公司，針對各航空公司之專業級客戶提供精確、即時的服務支援。', 'textarea'),
         'er_ms3_year'   => array('里程碑 3 年份', '2019–今', 'text'),
-        'er_ms3_t'      => array('里程碑 3 標題', '開創 IATA DGR 法規訓練與全球合規顧問', 'text'),
-        'er_ms3_d'      => array('里程碑 3 說明', '因應美國、歐盟及主要工業國家對危險品及化學品法規日趨嚴謹，設計一系列專業訓練課程與企業顧問服務，健全客戶全球銷售佈局。', 'textarea'),
+        'er_ms3_t'      => array('里程碑 3 標題', 'IATA DGR & IMDG 法規訓練及危險物品運輸顧問', 'text'),
+        'er_ms3_d'      => array('里程碑 3 說明', '因應美國、歐盟及主要工業國家對危險品及化學品法規日趨嚴謹，提供空運及海運危險物品運送法規訓練，及企業全方位危險物品運輸顧問服務。', 'textarea'),
         'er_t1_quote'   => array('合作迴響 1 評語', '「我們出口歐美的半導體顯影液與特用化學品法規非常繁雜，乘譽團隊從 SDS 檢核、UN 紙箱配置到航空公司 DGD 申報全程把關，讓我們的急件出貨零退關、交期完全掌握。」', 'textarea'),
         'er_t1_author'  => array('合作迴響 1 稱謂', '陳經理', 'text'),
         'er_t1_role'    => array('合作迴響 1 職稱／公司', '供應鏈與出口物流主管｜台灣半導體化學材料製造商', 'text'),
@@ -654,12 +791,16 @@ function er_get_opt($key, $default = '') {
 
 function er_get_zh_overrides_for_js() {
     return array(
-        'hero_sub'   => er_get_opt('er_hero_sub', '跨國危險品與化學品運輸安全顧問'),
-        'hero_desc'  => er_get_opt('er_hero_desc', '國際航空公司指定之危險物品授權處理公司。整合 UN 認證包裝、DGD 申報、鋰電池空海運與 IATA CBTA 法規培訓，協助企業產品合規佈局全球市場。'),
+        'hero_sub'   => er_get_opt('er_hero_sub', 'IATA CBTA DGR & IMDG CODE Training Center'),
+        'hero_desc'  => er_get_opt('er_hero_desc', '國際航空運輸協會(IATA)指定之授證訓練中心，提供貨主或運輸相關業者符合全球危險物品操作之教育訓練，訓練考核通過後可獲頒 IATA 國際性訓練證書。並且提供 IMDG Code 海運規則訓練課程，協助企業及運輸業者合規布局全球市場。'),
+        'stat1_num'  => er_get_opt('er_stat1_num', '10+ 年'),
         'stat1_t'    => er_get_opt('er_stat1_t', '危險品與化學品運輸顧問資歷'),
+        'stat2_num'  => er_get_opt('er_stat2_num', '2018 起'),
         'stat2_t'    => er_get_opt('er_stat2_t', '國際航空公司指定授權處理資格'),
+        'stat3_num'  => er_get_opt('er_stat3_num', '9 大類'),
         'stat3_t'    => er_get_opt('er_stat3_t', '全類別 UN 包裝、申報與溫控方案'),
-        'stat4_t'    => er_get_opt('er_stat4_t', '國際空運法規培訓與企業內訓'),
+        'stat4_num'  => er_get_opt('er_stat4_num', 'IATA DGR & IMDG'),
+        'stat4_t'    => er_get_opt('er_stat4_t', '國際空運與海運法規培訓與企業內訓'),
         'sec_1'      => er_get_opt('er_sec_1', '半導體與特用化學'),
         'sec_2'      => er_get_opt('er_sec_2', '新能源與鋰電池'),
         'sec_3'      => er_get_opt('er_sec_3', '無人機與電動載具'),
@@ -671,8 +812,8 @@ function er_get_zh_overrides_for_js() {
         'p1_b1_d'    => er_get_opt('er_p1_b1_d', '熟悉 CI 華航、BR 長榮、EK 阿聯酋、UPS 與 FedEx 之嚴格條款與淨量限制。'),
         'p1_b2_t'    => er_get_opt('er_p1_b2_t', '桃園機場即時作業支援'),
         'p1_b2_d'    => er_get_opt('er_p1_b2_d', '鄰近桃園國際機場貨運樞紐，快速支援現場封裝、標籤補正與緊急出貨。'),
-        'p2_title'   => er_get_opt('er_p2_title', 'IATA CBTA 企業培訓與全球法規顧問'),
-        'p2_desc'    => er_get_opt('er_p2_desc', '因應美國、歐盟及主要工業國家對危險品及化學品法規日趨嚴謹，自 2019 年起，乘譽國際持續開辦 IATA CBTA 職能導向訓練課程與企業內訓專班，並提供 GHS 規範之 SDS 物質安全資料表編寫，協助企業從研發端至物流端全面合規。'),
+        'p2_title'   => er_get_opt('er_p2_title', 'IATA CBTA DGR Training Provider'),
+        'p2_desc'    => er_get_opt('er_p2_desc', '2026年9月乘譽國際獲得IATA核可為CBTA Center Provider。同年10月起，我們陸續提供「以能力為基礎之訓練與評估」課程予貨主或運輸相關業者，協助受訓學員取得國際級DGR證照。'),
         'p2_b1_t'    => er_get_opt('er_p2_b1_t', '年度 DGR 與鋰電池法規更新'),
         'p2_b1_d'    => er_get_opt('er_p2_b1_d', '即時掌握最新年度 IATA DGR 修訂、UN38.3 規範與電池充電狀態（SoC）要求。'),
         'p2_b2_t'    => er_get_opt('er_p2_b2_t', '客製化企業出貨 SOP 建置'),
@@ -683,8 +824,8 @@ function er_get_zh_overrides_for_js() {
         'ms2_t'      => er_get_opt('er_ms2_t', '獲國際航空公司指定授權處理資格'),
         'ms2_d'      => er_get_opt('er_ms2_d', '陸續受託成為全球知名國際級航空公司指定之危險物品授權處理公司，針對各航空公司之專業級客戶提供精確、即時的服務支援。'),
         'ms3_year'   => er_get_opt('er_ms3_year', '2019–今'),
-        'ms3_t'      => er_get_opt('er_ms3_t', '開創 IATA DGR 法規訓練與全球合規顧問'),
-        'ms3_d'      => er_get_opt('er_ms3_d', '因應美國、歐盟及主要工業國家對危險品及化學品法規日趨嚴謹，設計一系列專業訓練課程與企業顧問服務，健全客戶全球銷售佈局。'),
+        'ms3_t'      => er_get_opt('er_ms3_t', 'IATA DGR & IMDG 法規訓練及危險物品運輸顧問'),
+        'ms3_d'      => er_get_opt('er_ms3_d', '因應美國、歐盟及主要工業國家對危險品及化學品法規日趨嚴謹，提供空運及海運危險物品運送法規訓練，及企業全方位危險物品運輸顧問服務。'),
     );
 }
 
@@ -742,8 +883,8 @@ function er_handle_contact_inquiry() {
     $service = isset($_POST['service']) ? sanitize_text_field(wp_unslash($_POST['service'])) : '';
     $message = isset($_POST['message']) ? sanitize_textarea_field(wp_unslash($_POST['message'])) : '';
 
-    if (empty($name) || !is_email($email) || empty($message)) {
-        wp_send_json_error(array('msg' => '請完整填寫必填欄位（姓名、有效信箱與諮詢內容）。'));
+    if (empty($name) || empty($phone) || !is_email($email) || empty($message)) {
+        wp_send_json_error(array('msg' => '請完整填寫必填欄位（姓名、聯絡電話、有效信箱與諮詢內容）。'));
     }
 
     $body = sprintf(

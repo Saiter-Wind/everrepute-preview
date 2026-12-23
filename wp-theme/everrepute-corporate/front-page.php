@@ -23,7 +23,7 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
         <div class="flex items-center gap-3">
           <span class="w-8 h-[2px] bg-[#c88a1e]"></span>
           <p class="text-xs font-semibold tracking-[0.22em] text-slate-200 uppercase">
-            <?php echo esc_html(er_get_opt('er_hero_eyebrow', 'EVER REPUTE CO., LTD. — EST. 2015')); ?>
+            <?php echo esc_html(er_get_opt('er_hero_eyebrow', 'EVER REPUTE CORPORATION — EST. 2015')); ?>
           </p>
         </div>
         <h1 class="text-4xl sm:text-5xl lg:text-[56px] font-extrabold tracking-tight leading-[1.08] text-white">
@@ -31,10 +31,10 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
           <?php echo esc_html(er_get_opt('er_hero_h1_2', 'GLOBAL COMPLIANCE.')); ?>
         </h1>
         <p class="text-xl sm:text-2xl font-medium text-sky-200 leading-snug" data-i18n="hero_sub">
-          <?php echo esc_html(er_get_opt('er_hero_sub', '跨國危險品與化學品運輸安全顧問')); ?>
+          <?php echo esc_html(er_get_opt('er_hero_sub', 'IATA CBTA DGR & IMDG CODE Training Center')); ?>
         </p>
         <p class="text-sm sm:text-base text-slate-200/90 leading-relaxed max-w-xl" data-i18n="hero_desc">
-          <?php echo esc_html(er_get_opt('er_hero_desc', '國際航空公司指定之危險物品授權處理公司。整合 UN 認證包裝、DGD 申報、鋰電池空海運與 IATA CBTA 法規培訓，協助企業產品合規佈局全球市場。')); ?>
+          <?php echo esc_html(er_get_opt('er_hero_desc', '國際航空運輸協會(IATA)指定之授證訓練中心，提供貨主或運輸相關業者符合全球危險物品操作之教育訓練，訓練考核通過後可獲頒 IATA 國際性訓練證書。並且提供 IMDG Code 海運規則訓練課程，協助企業及運輸業者合規布局全球市場。')); ?>
         </p>
 
         <div class="flex flex-wrap items-center gap-4 pt-3">
@@ -54,20 +54,20 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 lg:divide-x divide-white/10">
           <div class="py-6 pr-6">
-            <p class="text-2xl sm:text-3xl font-bold text-white tracking-tight"><?php echo esc_html(er_get_opt('er_stat1_num', '10+ 年')); ?></p>
+            <p class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n="stat1_num"><?php echo esc_html(er_get_opt('er_stat1_num', '10+ 年')); ?></p>
             <p class="text-xs text-slate-300 mt-1 font-medium" data-i18n="stat1_t"><?php echo esc_html(er_get_opt('er_stat1_t', '危險品與化學品運輸顧問資歷')); ?></p>
           </div>
           <div class="py-6 lg:px-8">
-            <p class="text-2xl sm:text-3xl font-bold text-white tracking-tight"><?php echo esc_html(er_get_opt('er_stat2_num', '2018 起')); ?></p>
+            <p class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n="stat2_num"><?php echo esc_html(er_get_opt('er_stat2_num', '2018 起')); ?></p>
             <p class="text-xs text-slate-300 mt-1 font-medium" data-i18n="stat2_t"><?php echo esc_html(er_get_opt('er_stat2_t', '國際航空公司指定授權處理資格')); ?></p>
           </div>
           <div class="py-6 pr-6 lg:px-8">
-            <p class="text-2xl sm:text-3xl font-bold text-white tracking-tight"><?php echo esc_html(er_get_opt('er_stat3_num', '9 大類')); ?></p>
+            <p class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n="stat3_num"><?php echo esc_html(er_get_opt('er_stat3_num', '9 大類')); ?></p>
             <p class="text-xs text-slate-300 mt-1 font-medium" data-i18n="stat3_t"><?php echo esc_html(er_get_opt('er_stat3_t', '全類別 UN 包裝、申報與溫控方案')); ?></p>
           </div>
           <div class="py-6 lg:pl-8">
-            <p class="text-2xl sm:text-3xl font-bold text-white tracking-tight"><?php echo esc_html(er_get_opt('er_stat4_num', 'IATA CBTA')); ?></p>
-            <p class="text-xs text-slate-300 mt-1 font-medium" data-i18n="stat4_t"><?php echo esc_html(er_get_opt('er_stat4_t', '國際空運法規培訓與企業內訓')); ?></p>
+            <p class="text-2xl sm:text-3xl font-bold text-white tracking-tight" data-i18n="stat4_num"><?php echo esc_html(er_get_opt('er_stat4_num', 'IATA DGR & IMDG')); ?></p>
+            <p class="text-xs text-slate-300 mt-1 font-medium" data-i18n="stat4_t"><?php echo esc_html(er_get_opt('er_stat4_t', '國際空海運法規培訓與企業內訓')); ?></p>
           </div>
         </div>
       </div>
@@ -97,7 +97,48 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
   <!-- EDITORIAL ENTERPRISE SOLUTIONS -->
   <section id="solutions" class="py-24 bg-white border-b border-slate-200">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24">
-      <!-- Pillar 1 -->
+      <!-- Pillar 2 (Top): IATA CBTA DGR Training Provider -->
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 order-2 lg:order-1 space-y-6">
+          <div class="flex items-center gap-3">
+            <span class="w-6 h-[2px] bg-[#005ea8]"></span>
+            <p class="text-xs font-bold tracking-[0.2em] text-[#005ea8] uppercase">REGULATORY &amp; ADVISORY</p>
+          </div>
+          <div class="flex items-center gap-4">
+            <img src="<?php echo esc_url($theme_uri . '/assets/iata-cbta-badge.png'); ?>" alt="IATA CBTA Center Provider" class="w-20 h-20 sm:w-24 sm:h-24 object-contain shrink-0" />
+            <h2 class="text-3xl sm:text-4xl font-bold text-[#091a30] leading-tight" data-i18n="p2_title"><?php echo esc_html(er_get_opt('er_p2_title', 'IATA CBTA DGR Training Provider')); ?></h2>
+          </div>
+          <p class="text-slate-600 text-sm sm:text-base leading-relaxed" data-i18n="p2_desc">
+            <?php echo esc_html(er_get_opt('er_p2_desc', '2026年9月乘譽獲得 IATA 核可授證為 CBTA Center Provider。自 2026年10月起開辦 CBTA（職能導向訓練評估）訓練課程，提供貨主及運輸相關業者取得 IATA DGR 國際認證證書。')); ?>
+          </p>
+          <div class="grid sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
+            <div class="pt-3">
+              <p class="text-sm font-bold text-[#091a30]" data-i18n="p2_b1_t"><?php echo esc_html(er_get_opt('er_p2_b1_t', '年度 DGR 與鋰電池法規更新')); ?></p>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-i18n="p2_b1_d"><?php echo esc_html(er_get_opt('er_p2_b1_d', '即時掌握最新年度 IATA DGR 修訂、UN38.3 規範與電池充電狀態（SoC）要求。')); ?></p>
+            </div>
+            <div class="pt-3">
+              <p class="text-sm font-bold text-[#091a30]" data-i18n="p2_b2_t"><?php echo esc_html(er_get_opt('er_p2_b2_t', '客製化企業出貨 SOP 建置')); ?></p>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-i18n="p2_b2_d"><?php echo esc_html(er_get_opt('er_p2_b2_d', '直接以貴司產品特性編寫 SDS 並建立標準作業流程，降低長期合規成本。')); ?></p>
+            </div>
+          </div>
+          <div class="pt-2">
+            <a href="#news" class="inline-flex items-center gap-2 text-sm font-bold text-[#005ea8] hover:text-[#091a30] transition-colors">
+              <span data-i18n="p2_cta">檢視 2026–2027 最新開課資訊</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+        <div class="lg:col-span-6 order-1 lg:order-2">
+          <div class="relative border border-slate-200 bg-slate-100 overflow-hidden">
+            <img src="<?php echo esc_url(er_get_opt('er_p2_img', $theme_uri . '/assets/advisory-team.jpg')); ?>" alt="IATA Compliance Advisory Team" class="w-full h-[360px] sm:h-[420px] object-cover object-left" />
+            <div class="absolute bottom-0 right-0 bg-[#091a30] text-white px-5 py-3 text-xs font-semibold tracking-wider uppercase">
+              <?php echo esc_html(er_get_opt('er_p2_badge', 'IATA CBTA • GHS / SDS ADVISORY')); ?>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pillar 1 (Bottom): Airline-Authorized Handling & UN Packaging -->
       <div class="grid lg:grid-cols-12 gap-12 items-center">
         <div class="lg:col-span-6">
           <div class="relative border border-slate-200 bg-white overflow-hidden h-[360px] sm:h-[420px]">
@@ -158,44 +199,6 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
           </div>
         </div>
       </div>
-
-      <!-- Pillar 2 -->
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-6 order-2 lg:order-1 space-y-6">
-          <div class="flex items-center gap-3">
-            <span class="w-6 h-[2px] bg-[#005ea8]"></span>
-            <p class="text-xs font-bold tracking-[0.2em] text-[#005ea8] uppercase">REGULATORY &amp; ADVISORY</p>
-          </div>
-          <h2 class="text-3xl sm:text-4xl font-bold text-[#091a30] leading-tight" data-i18n="p2_title"><?php echo esc_html(er_get_opt('er_p2_title', 'IATA CBTA 企業培訓與全球法規顧問')); ?></h2>
-          <p class="text-slate-600 text-sm sm:text-base leading-relaxed" data-i18n="p2_desc">
-            <?php echo esc_html(er_get_opt('er_p2_desc', '因應美國、歐盟及主要工業國家對危險品及化學品法規日趨嚴謹，自 2019 年起，乘譽國際持續開辦 IATA CBTA 職能導向訓練課程與企業內訓專班，並提供 GHS 規範之 SDS 物質安全資料表編寫，協助企業從研發端至物流端全面合規。')); ?>
-          </p>
-          <div class="grid sm:grid-cols-2 gap-4 pt-2 border-t border-slate-200">
-            <div class="pt-3">
-              <p class="text-sm font-bold text-[#091a30]" data-i18n="p2_b1_t"><?php echo esc_html(er_get_opt('er_p2_b1_t', '年度 DGR 與鋰電池法規更新')); ?></p>
-              <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-i18n="p2_b1_d"><?php echo esc_html(er_get_opt('er_p2_b1_d', '即時掌握最新年度 IATA DGR 修訂、UN38.3 規範與電池充電狀態（SoC）要求。')); ?></p>
-            </div>
-            <div class="pt-3">
-              <p class="text-sm font-bold text-[#091a30]" data-i18n="p2_b2_t"><?php echo esc_html(er_get_opt('er_p2_b2_t', '客製化企業出貨 SOP 建置')); ?></p>
-              <p class="text-xs text-slate-600 mt-1 leading-relaxed" data-i18n="p2_b2_d"><?php echo esc_html(er_get_opt('er_p2_b2_d', '直接以貴司產品特性編寫 SDS 並建立標準作業流程，降低長期合規成本。')); ?></p>
-            </div>
-          </div>
-          <div class="pt-2">
-            <a href="#news" class="inline-flex items-center gap-2 text-sm font-bold text-[#005ea8] hover:text-[#091a30] transition-colors">
-              <span data-i18n="p2_cta">檢視 2026–2027 最新開課資訊</span>
-              <span>→</span>
-            </a>
-          </div>
-        </div>
-        <div class="lg:col-span-6 order-1 lg:order-2">
-          <div class="relative border border-slate-200 bg-slate-100 overflow-hidden">
-            <img src="<?php echo esc_url(er_get_opt('er_p2_img', $theme_uri . '/assets/advisory-team.jpg')); ?>" alt="IATA Compliance Advisory Team" class="w-full h-[360px] sm:h-[420px] object-cover object-left" />
-            <div class="absolute bottom-0 right-0 bg-[#091a30] text-white px-5 py-3 text-xs font-semibold tracking-wider uppercase">
-              <?php echo esc_html(er_get_opt('er_p2_badge', 'IATA CBTA • GHS / SDS ADVISORY')); ?>
-            </div>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -215,7 +218,7 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
         </div>
 
         <div class="flex flex-wrap gap-6 border-b border-slate-300" role="tablist">
-          <button onclick="filterServices('all')" data-filter="all" class="filter-tab active pb-3 text-xs sm:text-sm font-medium text-slate-500 border-b-2 border-transparent hover:text-[#091a30] transition-colors" data-i18n="filter_all">全部服務 (8)</button>
+          <button onclick="filterServices('all')" data-filter="all" class="filter-tab active pb-3 text-xs sm:text-sm font-medium text-slate-500 border-b-2 border-transparent hover:text-[#091a30] transition-colors" data-i18n="filter_all">全部服務 (9)</button>
           <button onclick="filterServices('transport')" data-filter="transport" class="filter-tab pb-3 text-xs sm:text-sm font-medium text-slate-500 border-b-2 border-transparent hover:text-[#091a30] transition-colors" data-i18n="filter_transport">運輸與申報</button>
           <button onclick="filterServices('packaging')" data-filter="packaging" class="filter-tab pb-3 text-xs sm:text-sm font-medium text-slate-500 border-b-2 border-transparent hover:text-[#091a30] transition-colors" data-i18n="filter_packaging">UN 包裝與標籤</button>
           <button onclick="filterServices('training')" data-filter="training" class="filter-tab pb-3 text-xs sm:text-sm font-medium text-slate-500 border-b-2 border-transparent hover:text-[#091a30] transition-colors" data-i18n="filter_training">訓練與法規</button>
@@ -227,9 +230,7 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
       <!-- UN BOXES PACKAGING CATALOG (Inside Services Section) -->
       <div id="un-boxes" class="mt-20 pt-16 border-t border-slate-200 scroll-mt-24">
         <div class="text-center max-w-2xl mx-auto mb-12">
-          <p class="text-xs font-bold tracking-[0.2em] text-[#005ea8] uppercase">UN BOXES &amp; PACKAGING</p>
-          <h3 class="text-2xl sm:text-3xl font-bold text-[#091a30] mt-2" data-i18n="boxes_title">UN 紙箱包裝</h3>
-          <p class="text-sm text-slate-500 mt-1 font-medium">UN Boxes</p>
+          <h3 class="text-2xl sm:text-3xl font-bold text-[#091a30]" data-i18n="boxes_title">UN 紙箱包裝</h3>
           <p class="text-sm sm:text-base text-slate-600 mt-3" data-i18n="boxes_desc">
             我們提供 UN 危險品紙箱以及危險品專業代包裝，包裝箱（4G）與 UN 容器尺寸可供選擇如下：
           </p>
@@ -273,8 +274,8 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
         </div>
         <div class="space-y-3 border-t-2 border-sky-400 pt-6">
           <p class="text-2xl font-extrabold font-mono text-white" data-i18n="ms3_year"><?php echo esc_html(er_get_opt('er_ms3_year', '2019–今')); ?></p>
-          <h3 class="text-lg font-bold text-white" data-i18n="ms3_t"><?php echo esc_html(er_get_opt('er_ms3_t', '開創 IATA DGR 法規訓練與全球合規顧問')); ?></h3>
-          <p class="text-sm text-slate-300 leading-relaxed" data-i18n="ms3_d"><?php echo esc_html(er_get_opt('er_ms3_d', '因應美國、歐盟及主要工業國家對危險品及化學品法規日趨嚴謹，設計一系列專業訓練課程與企業顧問服務，健全客戶全球銷售佈局。')); ?></p>
+          <h3 class="text-lg font-bold text-white" data-i18n="ms3_t"><?php echo esc_html(er_get_opt('er_ms3_t', 'IATA DGR & IMDG 法規訓練及危險物品運輸顧問')); ?></h3>
+          <p class="text-sm text-slate-300 leading-relaxed" data-i18n="ms3_d"><?php echo esc_html(er_get_opt('er_ms3_d', '因應美國、歐盟及主要工業國家對危險品及化學品法規日趨嚴謹，提供空運及海運危險物品運送法規訓練，及企業全方位危險物品運輸顧問服務。')); ?></p>
         </div>
       </div>
     </div>
@@ -323,20 +324,25 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
           <?php foreach ($valid_posts as $post_item) :
               setup_postdata($post_item);
               $cats = get_the_category($post_item->ID);
-              $cat_name = !empty($cats) ? $cats[0]->name : '最新公告';
+              $cat_name    = !empty($cats) ? $cats[0]->name : '最新公告';
+              $title_zh    = get_the_title($post_item);
+              $excerpt_zh  = wp_trim_words(get_the_excerpt($post_item), 45, '...');
+              $cat_en      = get_post_meta($post_item->ID, '_er_post_cat_en', true) ?: $cat_name;
+              $title_en    = get_post_meta($post_item->ID, '_er_post_title_en', true) ?: $title_zh;
+              $excerpt_en  = get_post_meta($post_item->ID, '_er_post_excerpt_en', true) ?: $excerpt_zh;
           ?>
             <article class="py-7 grid md:grid-cols-12 gap-4 items-center hover:bg-slate-50/80 transition-colors px-2">
               <div class="md:col-span-2">
                 <time class="font-mono text-sm font-semibold text-slate-500"><?php echo esc_html(get_the_date('Y-m-d', $post_item)); ?></time>
               </div>
               <div class="md:col-span-2">
-                <span class="inline-block px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider bg-[#091a30] text-white"><?php echo esc_html($cat_name); ?></span>
+                <span class="inline-block px-2.5 py-1 text-[11px] font-bold uppercase tracking-wider bg-[#091a30] text-white" data-zh="<?php echo esc_attr($cat_name); ?>" data-en="<?php echo esc_attr($cat_en); ?>"><?php echo esc_html($cat_name); ?></span>
               </div>
               <div class="md:col-span-6">
                 <h3 class="text-base sm:text-lg font-bold text-[#091a30]">
-                  <a href="<?php echo esc_url(get_permalink($post_item)); ?>" class="hover:text-[#005ea8] transition-colors"><?php echo esc_html(get_the_title($post_item)); ?></a>
+                  <a href="<?php echo esc_url(get_permalink($post_item)); ?>" class="hover:text-[#005ea8] transition-colors" data-zh="<?php echo esc_attr($title_zh); ?>" data-en="<?php echo esc_attr($title_en); ?>"><?php echo esc_html($title_zh); ?></a>
                 </h3>
-                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed"><?php echo esc_html(wp_trim_words(get_the_excerpt($post_item), 45, '...')); ?></p>
+                <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed" data-zh="<?php echo esc_attr($excerpt_zh); ?>" data-en="<?php echo esc_attr($excerpt_en); ?>"><?php echo esc_html($excerpt_zh); ?></p>
               </div>
               <div class="md:col-span-2 md:text-right">
                 <a href="<?php echo esc_url(get_permalink($post_item)); ?>" class="text-xs font-bold uppercase tracking-wider text-[#005ea8] hover:text-[#091a30]" data-i18n="read_more_post">閱讀詳情 →</a>
@@ -434,7 +440,7 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
             <div class="pb-5 border-b border-white/15">
               <p class="text-[11px] font-bold tracking-[0.2em] text-sky-300 uppercase">TAIWAN HEADQUARTERS</p>
               <h3 class="text-xl font-bold mt-1.5" data-i18n="hq_name">乘譽國際有限公司</h3>
-              <p class="text-xs text-slate-300 tracking-wider uppercase mt-0.5">EVER REPUTE Co., LTD.</p>
+              <p class="text-xs text-slate-300 tracking-wider uppercase mt-0.5">Ever Repute Corporation</p>
             </div>
 
             <dl class="space-y-5 text-sm">
@@ -492,8 +498,8 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
 
             <div class="grid sm:grid-cols-2 gap-5">
               <div>
-                <label for="phone" class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n="f_phone">聯絡電話／手機</label>
-                <input id="phone" name="phone" type="tel" data-i18n-placeholder="p_phone" placeholder="例如：03-321-2151 或 0912-345-678" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 focus:border-[#005ea8] focus:ring-1 focus:ring-[#005ea8] outline-none transition" />
+                <label for="phone" class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n-html="f_phone">聯絡電話／手機 <span class="text-red-600 font-bold">*</span></label>
+                <input id="phone" name="phone" type="tel" required data-i18n-placeholder="p_phone" placeholder="例如：03-321-2151 或 0912-345-678" class="w-full px-3.5 py-2.5 text-sm border border-slate-300 focus:border-[#005ea8] focus:ring-1 focus:ring-[#005ea8] outline-none transition" />
               </div>
               <div>
                 <label for="email" class="block text-xs font-bold text-slate-700 mb-1.5" data-i18n-html="f_email">電子信箱 <span class="text-red-600">*</span></label>
@@ -508,7 +514,7 @@ $er_fb_url    = er_get_opt('er_fb_url', 'https://www.everrepute.com.tw/contact.h
                 <option value="dgd" data-i18n="opt_dgd">危險物品申報 (DGD) 服務</option>
                 <option value="dg-shipping" data-i18n="opt_shipping">危險品及化學品陸海空運送</option>
                 <option value="lithium" data-i18n="opt_lithium">鋰電池／電動自行車／無人機運送</option>
-                <option value="iata-training" data-i18n="opt_training">IATA DGR / CBTA 訓練課程報名</option>
+                <option value="iata-training" data-i18n="opt_training">IATA CBTA DGR 訓練課程</option>
                 <option value="sds" data-i18n="opt_sds">SDS 物質安全資料表編寫</option>
                 <option value="labels" data-i18n="opt_labels">危險品標籤及操作標籤訂購</option>
                 <option value="other" data-i18n="opt_other">其他諮詢事項</option>

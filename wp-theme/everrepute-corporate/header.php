@@ -77,14 +77,13 @@ $home_url = home_url('/');
             <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/goer-logo.png'); ?>" alt="乘譽國際 GoER Logo" class="h-11 sm:h-12 w-auto object-contain transition-transform duration-200 group-hover:scale-[1.02]" />
             <div class="border-l border-slate-200 pl-3.5">
               <span class="block text-base sm:text-lg font-bold tracking-tight text-[#091a30]" data-i18n="brand_name">乘譽國際</span>
-              <p class="text-[10px] text-slate-500 tracking-[0.12em] uppercase -mt-0.5">EVER REPUTE Co., LTD.</p>
+              <p class="text-[10px] text-slate-500 tracking-[0.12em] uppercase -mt-0.5">Ever Repute Corporation</p>
             </div>
           <?php endif; ?>
         </a>
 
-        <!-- Desktop Navigation -->
+        <!-- Desktop Navigation (Order per Slide 3: Services -> Updates -> Solutions -> About -> Contact) -->
         <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-700" aria-label="Main Navigation">
-          <a href="<?php echo esc_url($home_url . '#solutions'); ?>" class="hover:text-[#005ea8] transition-colors" data-i18n="nav_solutions">企業解決方案</a>
           <div class="relative group">
             <a href="<?php echo esc_url($home_url . '#services'); ?>" class="flex items-center gap-1 py-2 hover:text-[#005ea8] transition-colors">
               <span data-i18n="nav_services">服務項目</span>
@@ -97,12 +96,13 @@ $home_url = home_url('/');
                 <a href="<?php echo esc_url($home_url . '#services'); ?>" onclick="if(typeof filterServices==='function')filterServices('transport')" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#005ea8]" data-i18n="dd_transport">危險品運送與 DGD 申報</a>
                 <a href="<?php echo esc_url($home_url . '#un-boxes'); ?>" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#005ea8]" data-i18n="dd_packaging">UN 紙箱包裝與規格目錄</a>
                 <a href="<?php echo esc_url($home_url . '#services'); ?>" onclick="if(typeof filterServices==='function')filterServices('transport')" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#005ea8]" data-i18n="dd_lithium">鋰電池／電動載具運輸</a>
-                <a href="<?php echo esc_url($home_url . '#services'); ?>" onclick="if(typeof filterServices==='function')filterServices('training')" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#005ea8]" data-i18n="dd_training">IATA DGR 訓練與 SDS 編寫</a>
+                <a href="<?php echo esc_url($home_url . '#services'); ?>" onclick="if(typeof filterServices==='function')filterServices('training')" class="block px-4 py-2.5 text-sm text-slate-700 hover:bg-slate-50 hover:text-[#005ea8]" data-i18n="dd_training">IATA DGR &amp; IMDG 訓練與 SDS</a>
               </div>
             </div>
           </div>
-          <a href="<?php echo esc_url($home_url . '#about'); ?>" class="hover:text-[#005ea8] transition-colors" data-i18n="nav_about">關於乘譽</a>
           <a href="<?php echo esc_url($home_url . '#news'); ?>" class="hover:text-[#005ea8] transition-colors" data-i18n="nav_news">法規與開課</a>
+          <a href="<?php echo esc_url($home_url . '#solutions'); ?>" class="hover:text-[#005ea8] transition-colors" data-i18n="nav_solutions">企業解決方案</a>
+          <a href="<?php echo esc_url($home_url . '#about'); ?>" class="hover:text-[#005ea8] transition-colors" data-i18n="nav_about">關於乘譽</a>
           <a href="<?php echo esc_url($home_url . '#contact'); ?>" class="px-5 py-2.5 bg-[#091a30] hover:bg-[#005ea8] text-white text-xs font-semibold tracking-wider uppercase transition-colors" data-i18n="nav_contact">聯絡乘譽</a>
         </nav>
 
@@ -117,10 +117,10 @@ $home_url = home_url('/');
 
     <!-- Mobile Drawer -->
     <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white px-4 py-4 space-y-1.5 shadow-lg">
-      <a href="<?php echo esc_url($home_url . '#solutions'); ?>" onclick="closeMobileMenu()" class="block px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50" data-i18n="nav_solutions">企業解決方案</a>
       <a href="<?php echo esc_url($home_url . '#services'); ?>" onclick="closeMobileMenu()" class="block px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50" data-i18n="nav_services">服務項目</a>
-      <a href="<?php echo esc_url($home_url . '#about'); ?>" onclick="closeMobileMenu()" class="block px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50" data-i18n="nav_about">關於乘譽</a>
       <a href="<?php echo esc_url($home_url . '#news'); ?>" onclick="closeMobileMenu()" class="block px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50" data-i18n="nav_news">法規與開課</a>
+      <a href="<?php echo esc_url($home_url . '#solutions'); ?>" onclick="closeMobileMenu()" class="block px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50" data-i18n="nav_solutions">企業解決方案</a>
+      <a href="<?php echo esc_url($home_url . '#about'); ?>" onclick="closeMobileMenu()" class="block px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50" data-i18n="nav_about">關於乘譽</a>
       <a href="<?php echo esc_url($home_url . '#contact'); ?>" onclick="closeMobileMenu()" class="block px-3 py-2.5 text-sm font-semibold text-center bg-[#091a30] text-white mt-2" data-i18n="nav_contact">聯絡乘譽</a>
     </div>
   </header>

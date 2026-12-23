@@ -18,7 +18,7 @@ $home_url   = home_url('/');
             <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/goer-logo-white.png'); ?>" alt="GoER Ever Repute Logo" class="h-10 w-auto object-contain" />
             <div class="border-l border-white/15 pl-3.5">
               <p class="text-base font-bold text-white" data-i18n="hq_name">乘譽國際有限公司</p>
-              <p class="text-[10px] text-slate-400 tracking-[0.14em] uppercase">EVER REPUTE Co., LTD.</p>
+              <p class="text-[10px] text-slate-400 tracking-[0.14em] uppercase">Ever Repute Corporation</p>
             </div>
           </div>
           <p class="text-xs text-slate-400 leading-relaxed" data-i18n-html="footer_info">
@@ -52,7 +52,7 @@ $home_url   = home_url('/');
       </div>
 
       <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-        <p>© COPYRIGHT EVER REPUTE Co., LTD. ALL RIGHTS RESERVED.</p>
+        <p>© COPYRIGHT EVER REPUTE CORPORATION. ALL RIGHTS RESERVED.</p>
         <div class="flex items-center gap-4">
           <a href="<?php echo esc_url($home_url . '#about'); ?>" class="hover:text-slate-300" data-i18n="nav_about">關於乘譽</a>
           <span>|</span>
@@ -127,7 +127,7 @@ $home_url   = home_url('/');
       },
       { id: 'iata-training', category: 'training', code: '05', selectKey: 'iata-training',
         zh: { tag: '訓練與法規', title: 'IATA DGR 國際空運規則訓練', summary: '針對企業產品特性提供國際航空危險品運輸教學，建立團隊正確認知與標準作業流程。', detail: '針對客戶的產品提供國際航空危險物品運輸規範教學（含 IATA CBTA 課程），為企業培訓員工了解產品危險性，建立運送處理之正確認知與實務操作能力，並協助針對新產品建立標準作業流程（SOP）。', bullets: ['2026~2027 IATA CBTA DGR 認證與年度法規更新班', '可量身規劃企業內訓專班，直接以貴司產品案例教學', '協助建立研發、倉儲與物流端跨部門合規 SOP'] },
-        en: { tag: 'Training & Compliance', title: 'IATA DGR & CBTA Training', summary: 'Practical air transport compliance courses and tailored corporate SOP workshops.', detail: 'We deliver IATA CBTA competency-based dangerous goods training tailored to your specific products, empowering R&D, warehouse, and logistics teams to build compliant shipping SOPs.', bullets: ['2026–2027 IATA CBTA DGR certification and annual update workshops', 'Customized corporate in-house training using your real product catalog', 'Cross-functional SOP design for R&D, warehousing, and export teams'] }
+        en: { tag: 'Training & Compliance', title: 'IATA CBTA DGR Training', summary: 'Practical air transport compliance courses and tailored corporate SOP workshops.', detail: 'We deliver IATA CBTA competency-based dangerous goods training tailored to your specific products, empowering R&D, warehouse, and logistics teams to build compliant shipping SOPs.', bullets: ['2026–2027 IATA CBTA DGR certification and annual update workshops', 'Customized corporate in-house training using your real product catalog', 'Cross-functional SOP design for R&D, warehousing, and export teams'] }
       },
       { id: 'ev-drone', category: 'transport', code: '06', selectKey: 'lithium',
         zh: { tag: '運輸與申報', title: '電動自行車及無人機運送', summary: '高容量鋰電池載具、電動自行車、空拍機與工業無人機之專案空海運合規解決方案。', detail: '電動自行車、空拍機及工業級無人機常搭載高瓦時（>100Wh）大型鋰電池模組，我們提供電池拆裝評估、UN 專屬緩衝防震包裝與合規危險品申報，協助順利出口參展、維修或海外銷售。', bullets: ['高瓦時大型電池載具專屬 UN 包裝與貨運安排', '支援海外參展、樣品寄送、售後返修與量產出口', '完整對應海空運最新電池載具 UN 編號規範'] },
@@ -140,6 +140,10 @@ $home_url   = home_url('/');
       { id: 'labels', category: 'packaging', code: '08', selectKey: 'labels',
         zh: { tag: 'UN 包裝與標籤', title: '危險品標籤及操作標籤', summary: '供應符合 IATA / IMDG 規格尺寸與耐候標準之九大類危害標誌、鋰電池與各類操作標籤。', detail: '提供符合國際尺寸、色彩與黏著耐候規範之九大類危險品菱形標籤、僅限貨機（CAO）標籤、向上箭頭及鋰電池操作標籤。', bullets: ['九大類危險品標準菱形危害標籤（Hazard Labels）', 'CAO 僅限貨機、方向標籤、鋰電池專屬操作標籤', '搭配 UN 包裝採購，確保標貼位置與規範零失誤'] },
         en: { tag: 'UN Packaging & Labels', title: 'Hazard & Handling Labels', summary: 'IATA / IMDG compliant hazard diamonds, Cargo Aircraft Only (CAO), and lithium battery marks.', detail: 'We supply durable, specification-grade hazard labels across all 9 classes, plus Cargo Aircraft Only (CAO), orientation arrows, and lithium battery handling marks.', bullets: ['Standard diamond Hazard Labels for UN Classes 1–9', 'Cargo Aircraft Only (CAO), Orientation Arrows, and Lithium Battery Marks', 'One-stop supply alongside UN boxes for error-free application'] }
+      },
+      { id: 'imdg-code', category: 'training', code: '09', selectKey: 'iata-training',
+        zh: { tag: '訓練與法規', title: 'IMDG Code 國際海運危險物品規則', summary: '協助企業於海運規劃階段建立危險物品運輸之正確法規與操作認知，確保全球海運流程全面合規。', detail: '針對出口企業與貨運承攬業者提供 IMDG Code 國際海運危險物品規則訓練與顧問服務，涵蓋危險品分類、包裝指令、標記標籤、貨櫃隔離規定及海運危險品申報文件，協助團隊合規布局全球海運市場。', bullets: ['IMDG Code 最新修正案解析與實務操作訓練', '海運危險品分類、包裝、標貼與貨櫃積載隔離規範', '協助企業與承攬業者建立合規海運危險品作業流程'] },
+        en: { tag: 'Training & Compliance', title: 'International Maritime Dangerous Goods Code (IMDG Code)', summary: 'Assist enterprises in establishing proper regulations and operational awareness for the transport of dangerous goods during the planning of ocean freight, ensuring full regulatory compliance throughout the global shipping process.', detail: 'Comprehensive IMDG Code training and advisory covering ocean freight dangerous goods classification, packaging instructions, marking & labeling, container segregation, and multimodal dangerous goods declarations.', bullets: ['Latest IMDG Code amendment briefings and practical compliance workshops', 'Ocean freight classification, packaging, placarding, and container segregation rules', 'End-to-end regulatory compliance guidance for shippers and freight forwarders'] }
       }
     ];
     const services = (cfg.services && cfg.services.length) ? cfg.services : defaultServices;
@@ -165,22 +169,22 @@ $home_url   = home_url('/');
         top_hq: '台灣桃園總部・鄰近桃園國際機場 (TPE)', top_cert: '國際航空公司指定危險品授權處理', brand_name: '乘譽國際',
         nav_solutions: '企業解決方案', nav_services: '服務項目', nav_about: '關於乘譽', nav_news: '法規與開課', nav_contact: '聯絡乘譽',
         dd_transport: '危險品運送與 DGD 申報', dd_packaging: 'UN 紙箱包裝與操作標籤', dd_lithium: '鋰電池／電動載具運輸', dd_training: 'IATA DGR 訓練與 SDS 編寫',
-        hero_sub: '跨國危險品與化學品運輸安全顧問', hero_desc: '國際航空公司指定之危險物品授權處理公司。整合 UN 認證包裝、DGD 申報、鋰電池空海運與 IATA CBTA 法規培訓，協助企業產品合規佈局全球市場。',
+        hero_sub: 'IATA CBTA DGR & IMDG CODE Training Center', hero_desc: '國際航空運輸協會(IATA)指定之授證訓練中心，提供貨主或運輸相關業者符合全球危險物品操作之教育訓練，訓練考核通過後可獲頒 IATA 國際性訓練證書。並且提供 IMDG Code 海運規則訓練課程，協助企業及運輸業者合規布局全球市場。',
         hero_cta1: '瀏覽服務項目', hero_cta2: '預約專業顧問諮詢',
-        stat1_num: '10<span class="text-sky-400">+</span> 年', stat1_t: '危險品與化學品運輸顧問資歷',
-        stat2_num: '2018<span class="text-sky-400"> 起</span>', stat2_t: '國際航空公司指定授權處理資格',
-        stat3_num: '9 大類', stat3_t: '全類別 UN 包裝、申報與溫控方案', stat4_t: '國際空運法規培訓與企業內訓',
+        stat1_num: '10+ 年', stat1_t: '危險品與化學品運輸顧問資歷',
+        stat2_num: '2018 起', stat2_t: '國際航空公司指定授權處理資格',
+        stat3_num: '9 大類', stat3_t: '全類別 UN 包裝、申報與溫控方案', stat4_num: 'IATA DGR & IMDG', stat4_t: '國際空海運法規培訓與企業內訓',
         sectors_label: '核心服務產業領域', sec_1: '半導體與特用化學', sec_2: '新能源與鋰電池', sec_3: '無人機與電動載具', sec_4: '生技醫療與冷鏈', sec_5: '國際航空與貨運承攬',
         p1_title: '國際航空授權處理與 UN 認證包裝', p1_desc: '針對各類化學品、鋰電池與溫控貨品，依據 Packing Group I、II、III 危險等級與內外包裝淨量規定，提供標準與客製化 UN 紙箱、乾冰／保冷袋溫控封裝，並精準對接各大國際航空公司特別條款完成 DGD 申報。',
         p1_b1_t: '精準航司規範判讀', p1_b1_d: '熟悉 CI 華航、BR 長榮、EK 阿聯酋、UPS 與 FedEx 之嚴格條款與淨量限制。', p1_b2_t: '桃園機場即時作業支援', p1_b2_d: '鄰近桃園國際機場貨運樞紐，快速支援現場封裝、標籤補正與緊急出貨。', p1_cta: '洽詢 UN 包裝與 DGD 申報服務',
-        p2_title: 'IATA CBTA 企業培訓與全球法規顧問', p2_desc: '因應美國、歐盟及主要工業國家對危險品及化學品法規日趨嚴謹，自 2019 年起，乘譽國際持續開辦 IATA CBTA 職能導向訓練課程與企業內訓專班，並提供 GHS 規範之 SDS 物質安全資料表編寫，協助企業從研發端至物流端全面合規。',
+        p2_title: 'IATA CBTA DGR Training Provider', p2_desc: '2026年9月乘譽獲得 IATA 核可授證為 CBTA Center Provider。自 2026年10月起開辦 CBTA（職能導向訓練評估）訓練課程，提供貨主及運輸相關業者取得 IATA DGR 國際認證證書。',
         p2_b1_t: '年度 DGR 與鋰電池法規更新', p2_b1_d: '即時掌握最新年度 IATA DGR 修訂、UN38.3 規範與電池充電狀態（SoC）要求。', p2_b2_t: '客製化企業出貨 SOP 建置', p2_b2_d: '直接以貴司產品特性編寫 SDS 並建立標準作業流程，降低長期合規成本。', p2_cta: '檢視 2026–2027 最新開課資訊',
         services_title: '專業服務項目', services_desc: '涵蓋危險品運輸前、中、後完整週期——點擊任一項目即可檢視詳細作業規範與服務範圍。',
-        filter_all: '全部服務 (8)', filter_transport: '運輸與申報', filter_packaging: 'UN 包裝與標籤', filter_training: '訓練與法規', card_more: '檢視詳細規範',
+        filter_all: '全部服務 (9)', filter_transport: '運輸與申報', filter_packaging: 'UN 包裝與標籤', filter_training: '訓練與法規', card_more: '檢視詳細規範',
         about_desc: '乘譽國際（Ever Repute, GoER）企業總部位於台灣桃園，鄰近桃園國際機場航空物流樞紐。我們結合實務包裝技術、航空公司規範判讀與國際法規教學能量，協助台灣與全球企業在嚴格的跨國法規下，實現運輸安全最佳化。',
         ms1_t: '成立乘譽國際有限公司', ms1_d: '深耕台灣桃園，專注為全球客戶提供化學品及危險物品於陸、海、空運運輸模式中的客製化專業顧問與安全包裝服務。',
         ms2_t: '獲國際航空公司指定授權處理資格', ms2_d: '陸續受託成為全球知名國際級航空公司指定之危險物品授權處理公司，針對各航空公司之專業級客戶提供精確、即時的服務支援。',
-        ms3_year: '2019–今', ms3_t: '開創 IATA DGR 法規訓練與全球合規顧問', ms3_d: '因應美國、歐盟及主要工業國家對危險品及化學品法規日趨嚴謹，設計一系列專業訓練課程與企業顧問服務，健全客戶全球銷售佈局。',
+        ms3_year: '2019–今', ms3_t: 'IATA DGR & IMDG 法規訓練及危險物品運輸顧問', ms3_d: '因應美國、歐盟及主要工業國家對危險品及化學品法規日趨嚴謹，提供空運及海運危險物品運送法規訓練，及企業全方位危險物品運輸顧問服務。',
         news_title: '即時資訊與開課公告', news_cta_all: '索取最新課程簡章與報名表', read_more_post: '閱讀詳情 →',
         news1_tag: '最新法規', news1_t: '報名表：2027 最新鋰電池規定 & DGR 更新', news1_d: '針對 2027 年度 IATA DGR 危險物品規則修訂與最新鋰離子／鋰金屬電池航空運輸要求進行深度解析，協助出口企業提前因應。',
         news2_tag: '證照課程', news2_t: '2026~2027 IATA CBTA DGR 課程開始報名！', news2_d: '依據國際航空運輸協會 CBTA（職能導向訓練評估）架構開辦，適合託運人、包裝人員、貨運承攬與供應鏈法規專員參與。',
@@ -190,13 +194,13 @@ $home_url   = home_url('/');
         hq_name: '乘譽國際有限公司', lbl_address: '公司地址', val_address: cfg.addrZh, open_map: '在 Google 地圖中檢視 ↗',
         lbl_phone_fax: '聯絡電話 / 傳真', lbl_email: '電子信箱', lbl_social: '即時線上聯繫管道', btn_line: '加入乘譽 LINE@', btn_fb: 'Facebook 粉絲團',
         form_title: '線上諮詢與報價表單', form_sub: '標示 <span class="text-red-600 font-bold">*</span> 為必填欄位，提交後將由專屬顧問與您聯繫。',
-        f_name: '您的大名 <span class="text-red-600">*</span>', f_company: '公司／單位名稱', f_phone: '聯絡電話／手機', f_email: '電子信箱 <span class="text-red-600">*</span>',
+        f_name: '您的大名 <span class="text-red-600">*</span>', f_company: '公司／單位名稱', f_phone: '聯絡電話／手機 <span class="text-red-600 font-bold">*</span>', f_email: '電子信箱 <span class="text-red-600">*</span>',
         f_service: '諮詢服務類別', f_msg: '您想諮詢的貨品資訊、運輸需求或建議 <span class="text-red-600">*</span>',
         f_privacy: '送出即代表同意本網站使用您的聯繫資訊以回覆本次諮詢。', f_submit: '送出諮詢表單',
         p_name: '請輸入您的姓名', p_company: '請輸入公司名稱', p_phone: '例如：03-321-2151 或 0912-345-678',
         p_msg: '建議提供：貨品名稱／UN 編號（若已知）、起運地與目的地、預計出貨方式（空運／海運／快遞）或預計參訓人數...', p_nl: '輸入您的 Email',
         opt_unbox: 'UN 紙箱及 UN 包裝服務（含客製化／溫控）', opt_dgd: '危險物品申報 (DGD) 服務', opt_shipping: '危險品及化學品陸海空運送',
-        opt_lithium: '鋰電池／電動自行車／無人機運送', opt_training: 'IATA DGR / CBTA 訓練課程報名', opt_sds: 'SDS 物質安全資料表編寫',
+        opt_lithium: '鋰電池／電動自行車／無人機運送', opt_training: 'IATA CBTA DGR 訓練課程', opt_sds: 'SDS 物質安全資料表編寫',
         opt_labels: '危險品標籤及操作標籤訂購', opt_other: '其他諮詢事項',
         success_t: '已收到您的諮詢訊息，感謝您的聯繫！', success_d: `我們的專屬顧問將於工作日盡速與您聯繫；若為急件，歡迎直接致電 <span class="font-mono">${cfg.phone}</span>。`,
         footer_info: `${cfg.addrZh}<br />電話：${cfg.phone}　傳真：${cfg.fax}<br />信箱：${cfg.email}`,
@@ -208,38 +212,38 @@ $home_url   = home_url('/');
         top_hq: 'Taoyuan HQ, Taiwan · Adjacent to TPE Airport', top_cert: 'Airline-Authorized DG Handler', brand_name: 'Ever Repute',
         nav_solutions: 'Solutions', nav_services: 'Services', nav_about: 'About Us', nav_news: 'Updates & Courses', nav_contact: 'Contact Us',
         dd_transport: 'DG Shipping & DGD Filing', dd_packaging: 'UN Boxes & Handling Labels', dd_lithium: 'Lithium Battery & EV Logistics', dd_training: 'IATA DGR Training & SDS Authoring',
-        hero_sub: 'Global Dangerous Goods & Chemical Logistics Advisory', hero_desc: 'Authorized dangerous goods handling partner for leading international airlines. Delivering UN-certified packaging, DGD filing, lithium battery air freight, and IATA CBTA regulatory training worldwide.',
+        hero_sub: 'IATA CBTA DGR & IMDG CODE Training Center', hero_desc: 'As an IATA CBTA training center, we provide various training courses for shippers and operators on the global handling of dangerous goods. Participants will be awarded an IATA training certificate. We also offer the International Maritime Dangerous Goods Code (IMDG Code) training courses to assist enterprises and freight forwarders in compliance as they expand into global markets.',
         hero_cta1: 'Explore Services', hero_cta2: 'Request Consultation',
-        stat1_num: '10<span class="text-sky-400">+</span> Yrs', stat1_t: 'DG & Chemical Advisory Experience',
-        stat2_num: 'Since <span class="text-sky-400">2018</span>', stat2_t: 'Airline-Authorized DG Handler',
-        stat3_num: 'All 9 Classes', stat3_t: 'Full UN Packaging, DGD & Cold Chain', stat4_t: 'Air Freight Compliance & In-House Training',
+        stat1_num: '10+ years', stat1_t: 'DG & Chemical Advisory Experience',
+        stat2_num: 'Since 2018', stat2_t: 'Airline-Authorized DG Handler',
+        stat3_num: '9 UN HAZARD CLASSES', stat3_t: 'Full UN Packaging, DGD & Cold Chain', stat4_num: 'IATA DGR & IMDG', stat4_t: 'operate dangerous goods to worldwide by air & sea',
         sectors_label: 'KEY INDUSTRIES SERVED', sec_1: 'Semiconductor & Specialty Chemicals', sec_2: 'New Energy & Lithium Batteries', sec_3: 'UAV / Drones & E-Mobility', sec_4: 'Biotech & Cold Chain', sec_5: 'Airlines & Global Freight Forwarders',
         p1_title: 'Airline-Authorized Handling & UN Certified Packaging', p1_desc: 'From Packing Group I, II, and III hazard classification to custom UN cartons, dry ice / gel pack cold-chain packing, and strict airline DGD compliance—we engineer every shipment for zero rejection.',
         p1_b1_t: 'Precision Carrier Variation Mastery', p1_b1_d: 'Deep operational alignment with China Airlines (CI), EVA Air (BR), Emirates (EK), UPS, and FedEx.', p1_b2_t: 'Rapid TPE Airport Cargo Support', p1_b2_d: 'Strategically positioned near Taoyuan International Airport for urgent on-site packing and compliance.', p1_cta: 'Inquire UN Packaging & DGD Services',
-        p2_title: 'IATA CBTA Corporate Training & Global Compliance', p2_desc: 'As US, EU, and global chemical regulations tighten, Ever Repute has delivered IATA CBTA competency-based training and GHS-compliant SDS authoring since 2019—aligning your R&D, warehouse, and export operations.',
+        p2_title: 'IATA CBTA DGR Training Provider', p2_desc: 'In September 2026, Ever Repute was accredited by IATA as a CBTA Center Provider. Since October 2026, we have delivered Competency-Based Training and Assessment (CBTA) courses for shippers and operators to earn internationally recognized IATA DGR certificates.',
         p2_b1_t: 'Annual DGR & Lithium Battery Updates', p2_b1_d: 'Stay ahead of yearly IATA DGR amendments, UN38.3 mandates, and State of Charge (SoC) rules.', p2_b2_t: 'Tailored Enterprise Shipping SOPs', p2_b2_d: 'Custom SDS authoring and internal compliance SOPs built around your exact product portfolio.', p2_cta: 'View 2026–2027 Training Schedule',
         services_title: 'Professional Services', services_desc: 'Covering every stage of dangerous goods logistics—click any service for detailed specifications and compliance scope.',
-        filter_all: 'All Services (8)', filter_transport: 'Transport & DGD', filter_packaging: 'UN Packaging & Labels', filter_training: 'Training & Compliance', card_more: 'View Specifications',
+        filter_all: 'All Services (9)', filter_transport: 'Transport & DGD', filter_packaging: 'UN Packaging & Labels', filter_training: 'Training & Compliance', card_more: 'View Specifications',
         about_desc: 'Headquartered in Taoyuan, Taiwan—minutes from Taoyuan International Airport (TPE)—Ever Repute (GoER) combines hands-on packaging expertise, airline variation mastery, and international regulatory training to optimize shipping safety worldwide.',
-        ms1_t: 'Ever Repute Co., LTD. Founded', ms1_d: 'Established in Taoyuan, Taiwan to provide customized chemical and dangerous goods advisory and safe packaging across road, ocean, and air transport.',
+        ms1_t: 'Ever Repute Corporation Founded', ms1_d: 'Established in Taoyuan, Taiwan to provide customized chemical and dangerous goods advisory and safe packaging across road, ocean, and air transport.',
         ms2_t: 'Appointed Airline-Authorized DG Handler', ms2_d: 'Entrusted by globally renowned international airlines as an authorized dangerous goods handling company supporting specialized corporate shippers.',
-        ms3_year: '2019–Now', ms3_t: 'IATA DGR Training & Global Regulatory Advisory', ms3_d: 'Launched comprehensive IATA DGR training and consulting programs to help clients meet tightening US, EU, and global compliance standards.',
+        ms3_year: '2019–Now', ms3_t: 'IATA DGR & IMDG Training & Transport dangerous goods consultant', ms3_d: 'Launched comprehensive IATA DGR & IMDG training and consulting programs to help clients meet tightening US, EU, and global compliance standards.',
         news_title: 'Latest Updates & Courses', news_cta_all: 'Request Course Brochure & Registration', read_more_post: 'Read More →',
         news1_tag: 'Regulation', news1_t: 'Registration: 2027 Lithium Battery Rules & DGR Update', news1_d: 'In-depth briefing on the 2027 IATA DGR amendments and updated lithium-ion / lithium-metal air transport requirements.',
         news2_tag: 'Certification', news2_t: '2026–2027 IATA CBTA DGR Courses Now Open!', news2_d: 'Structured under IATA’s Competency-Based Training and Assessment (CBTA) framework for shippers, packers, forwarders, and compliance teams.',
         news3_tag: 'In-House', news3_t: 'Corporate DG Workshops & Tailored In-House Training', news3_d: 'Hands-on case studies and new-product SOP workshops customized around your company’s exact chemicals, batteries, or devices.',
         news_register: 'Inquire & Register →', news_inhouse_cta: 'Inquire In-House Training →', testi_title: 'Client Testimonials',
         contact_title: 'Contact Ever Repute', contact_desc: 'Whether you need UN boxes, DGD filing, lithium battery air freight assessment, or corporate training, our specialists will respond promptly on business days.',
-        hq_name: 'Ever Repute Co., LTD.', lbl_address: 'Headquarters Address', val_address: cfg.addrEn, open_map: 'View on Google Maps ↗',
+        hq_name: 'Ever Repute Corporation', lbl_address: 'Headquarters Address', val_address: cfg.addrEn, open_map: 'View on Google Maps ↗',
         lbl_phone_fax: 'Phone / Fax', lbl_email: 'Email', lbl_social: 'Direct Messaging Channels', btn_line: 'Add Official LINE@', btn_fb: 'Facebook Page',
         form_title: 'Online Inquiry & Quote Form', form_sub: 'Fields marked with <span class="text-red-600 font-bold">*</span> are required. Our dedicated specialist will follow up shortly.',
-        f_name: 'Your Name <span class="text-red-600">*</span>', f_company: 'Company / Organization', f_phone: 'Phone / Mobile', f_email: 'Email Address <span class="text-red-600">*</span>',
+        f_name: 'Your Name <span class="text-red-600">*</span>', f_company: 'Company / Organization', f_phone: 'Phone / Mobile <span class="text-red-600 font-bold">*</span>', f_email: 'Email Address <span class="text-red-600">*</span>',
         f_service: 'Service Category', f_msg: 'Cargo Details, Shipping Requirements or Inquiry <span class="text-red-600">*</span>',
         f_privacy: 'By submitting, you agree to let us use your contact details to respond to this inquiry.', f_submit: 'Submit Inquiry',
         p_name: 'Enter your full name', p_company: 'Enter your company name', p_phone: 'e.g. +886-3-321-2151',
         p_msg: 'Helpful info: Product name / UN number (if known), origin & destination, transport mode (Air / Ocean / Express), or number of trainees...', p_nl: 'Enter your email',
         opt_unbox: 'UN Boxes & UN Packaging Service (incl. Custom / Cold Chain)', opt_dgd: 'Dangerous Goods Declaration (DGD) Service', opt_shipping: 'Dangerous Goods & Chemical Multimodal Shipping',
-        opt_lithium: 'Lithium Battery / E-Bike / Drone Transport', opt_training: 'IATA DGR / CBTA Training Course Registration', opt_sds: 'Safety Data Sheet (SDS) Authoring',
+        opt_lithium: 'Lithium Battery / E-Bike / Drone Transport', opt_training: 'IATA CBTA DGR Training Course', opt_sds: 'Safety Data Sheet (SDS) Authoring',
         opt_labels: 'Hazard Labels & Handling Labels', opt_other: 'Other Inquiries',
         success_t: 'Thank you! Your inquiry has been received.', success_d: `Our specialist will contact you on the next business day. For urgent shipments, please call <span class="font-mono">${cfg.phone}</span>.`,
         footer_info: `${cfg.addrEn}<br />TEL: ${cfg.phone} &nbsp;|&nbsp; FAX: ${cfg.fax}<br />Email: ${cfg.email}`,
@@ -456,8 +460,8 @@ $home_url   = home_url('/');
       boxes_desc: '我們提供 UN 危險品紙箱以及危險品專業代包裝，包裝箱（4G）與 UN 容器尺寸可供選擇如下：'
     });
     Object.assign(i18n.en, {
-      boxes_title: 'UN Boxes & Packaging',
-      boxes_desc: 'We supply UN-certified dangerous goods cartons (4G) and UN containers in the following standard sizes:'
+      boxes_title: 'Various UN Box & Packaging',
+      boxes_desc: 'We supply UN-certified cartons (4G) and UN packaging in the following standard sizes:'
     });
 
     function applyLanguage(lang) {
@@ -467,6 +471,7 @@ $home_url   = home_url('/');
       document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (dict[k] !== undefined) el.textContent = dict[k]; });
       document.querySelectorAll('[data-i18n-html]').forEach(el => { const k = el.getAttribute('data-i18n-html'); if (dict[k] !== undefined) el.innerHTML = dict[k]; });
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { const k = el.getAttribute('data-i18n-placeholder'); if (dict[k] !== undefined) el.setAttribute('placeholder', dict[k]); });
+      document.querySelectorAll('[data-zh][data-en]').forEach(el => { el.textContent = el.getAttribute(lang === 'en' ? 'data-en' : 'data-zh'); });
 
       const btnZh = document.getElementById('btn-zh');
       const btnEn = document.getElementById('btn-en');
