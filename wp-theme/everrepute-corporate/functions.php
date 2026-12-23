@@ -1055,6 +1055,9 @@ function er_handle_contact_inquiry() {
     if (empty($name) || empty($phone) || !is_email($email) || empty($message)) {
         wp_send_json_error(array('msg' => '請完整填寫必填欄位（姓名、聯絡電話、有效信箱與諮詢內容）。'));
     }
+    if (er_is_spam_email($email)) {
+        wp_send_json_success(array('msg' => 'ok'));
+    }
 
     $body = sprintf(
         "【乘譽國際官網線上諮詢】\n\n姓名：%s\n公司／單位：%s\n聯絡電話：%s\n電子信箱：%s\n諮詢服務類別：%s\n\n諮詢內容：\n%s\n\n送出時間：%s",
@@ -1088,13 +1091,53 @@ add_action('wp_ajax_er_submit_inquiry', 'er_handle_contact_inquiry');
 add_action('wp_ajax_nopriv_er_submit_inquiry', 'er_handle_contact_inquiry');
 
 /**
- * 5. 處理頁尾電子報訂閱（寫入後台紀錄並通知業務信箱）
+ * 過濾常見 Gmail 多點號機器人（例如 ird.3q.da.n.ie.l.l.o.pez@gmail.com）
+ */
+function er_is_spam_email($email) {
+    $parts = explode('@', strtolower(trim($email)));
+    if (count($parts) !== 2) return true;
+    list($local, $domain) = $parts;
+    if (in_array($domain, array('gmail.com', 'googlemail.com'), true) && substr_count($local, '.') >= 3) {
+        return true;
+    }
+    return false;
+}
+
+/**
+ * 5. 處理頁尾電子報訂閱（含 4 重防機器人：蜜罐、時間鎖、IP 頻率限制、Gmail 點號過濾）
  */
 function er_handle_newsletter_subscribe() {
     check_ajax_referer('er_contact_nonce', 'nonce');
+
+    // 1. 隱形蜜罐陷阱
+    $hp = isset($_POST['nl_website']) ? trim((string)wp_unslash($_POST['nl_website'])) : '';
+    if ($hp !== '') {
+        wp_send_json_success(array('msg' => 'ok'));
+    }
+
+    // 2. 填寫時間鎖（載入後不到 3 秒即送出靜默攔截）
+    $nl_ts = isset($_POST['nl_ts']) ? (int)$_POST['nl_ts'] : 0;
+    if ($nl_ts > 0 && (time() - $nl_ts) < 3) {
+        wp_send_json_success(array('msg' => 'ok'));
+    }
+
+    // 3. 同 IP 頻率限制（10 分鐘內最多訂閱 2 次）
+    $ip = isset($_SERVER['REMOTE_ADDR']) ? sanitize_text_field(wp_unslash($_SERVER['REMOTE_ADDR'])) : 'unknown';
+    $rl_key = 'er_nl_rl_' . md5($ip);
+    $rl_cnt = (int)get_transient($rl_key);
+    if ($rl_cnt >= 2) {
+        wp_send_json_success(array('msg' => 'ok'));
+    }
+    set_transient($rl_key, $rl_cnt + 1, 10 * MINUTE_IN_SECONDS);
+
     $email = isset($_POST['email']) ? sanitize_email(wp_unslash($_POST['email'])) : '';
     if (!is_email($email)) {
         wp_send_json_error(array('msg' => '請輸入有效的電子信箱。'));
+    }
+
+    // 4. Gmail 多點號垃圾機器人過濾
+    if (er_is_spam_email($email)) {
+        wp_send_json_success(array('msg' => 'ok'));
     }
 
     $body = sprintf("訂閱者 Email：%s\n訂閱時間：%s", $email, current_time('Y-m-d H:i:s'));

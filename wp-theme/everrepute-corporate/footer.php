@@ -43,7 +43,9 @@ $home_url   = home_url('/');
         <div class="md:col-span-4">
           <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-white mb-4" data-i18n="nl_title">訂閱法規與開課快訊</h4>
           <p class="text-xs text-slate-400 mb-3" data-i18n="nl_desc">第一時間掌握最新 IATA DGR 修訂與開課日期。</p>
-          <form onsubmit="handleNewsletter(event)" class="flex">
+          <form onsubmit="handleNewsletter(event)" class="flex relative">
+            <input type="hidden" id="er-nl-ts" value="<?php echo esc_attr(time()); ?>" />
+            <input id="newsletter-hp" name="nl_website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" />
             <input id="newsletter-email" type="email" required data-i18n-placeholder="p_nl" placeholder="輸入您的 Email" class="flex-1 min-w-0 px-3 py-2.5 text-xs bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:border-sky-400 outline-none" />
             <button type="submit" class="px-4 py-2.5 bg-[#005ea8] hover:bg-[#0070c9] text-white text-xs font-semibold shrink-0 transition-colors" data-i18n="nl_btn">訂閱</button>
           </form>
@@ -415,6 +417,8 @@ $home_url   = home_url('/');
         const fd = new FormData();
         fd.append('action', 'er_subscribe_newsletter');
         fd.append('nonce', nonceEl.value);
+        fd.append('nl_ts', (document.getElementById('er-nl-ts') || {}).value || '');
+        fd.append('nl_website', (document.getElementById('newsletter-hp') || {}).value || '');
         fd.append('email', emailInput.value);
         try {
           await fetch(cfg.ajaxUrl, { method: 'POST', body: fd });
