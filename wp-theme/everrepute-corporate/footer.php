@@ -13,7 +13,7 @@ $home_url   = home_url('/');
   <footer class="bg-[#061324] text-slate-300 pt-16 pb-10 border-t border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
-        <div class="md:col-span-4 space-y-4">
+        <div class="md:col-span-6 space-y-4">
           <div class="flex items-center gap-3.5">
             <img src="<?php echo esc_url(get_template_directory_uri() . '/assets/goer-logo-white.png'); ?>" alt="GoER Ever Repute Logo" class="h-10 w-auto object-contain" />
             <div class="border-l border-white/15 pl-3.5">
@@ -28,7 +28,7 @@ $home_url   = home_url('/');
           </p>
         </div>
 
-        <div class="md:col-span-4">
+        <div class="md:col-span-6">
           <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-white mb-4" data-i18n="footer_links">快速連結</h4>
           <ul class="grid grid-cols-2 gap-y-2.5 gap-x-4 text-xs text-slate-400">
             <li><a href="<?php echo esc_url($home_url . '#services'); ?>" onclick="if(typeof filterServices==='function')filterServices('packaging')" class="hover:text-white transition-colors" data-i18n="ql_1">UN 紙箱及包裝服務</a></li>
@@ -38,18 +38,6 @@ $home_url   = home_url('/');
             <li><a href="<?php echo esc_url($home_url . '#services'); ?>" onclick="if(typeof filterServices==='function')filterServices('training')" class="hover:text-white transition-colors" data-i18n="ql_5">SDS 物質安全資料表</a></li>
             <li><a href="<?php echo esc_url($home_url . '#news'); ?>" class="hover:text-white transition-colors" data-i18n="ql_6">最新課程與公告</a></li>
           </ul>
-        </div>
-
-        <div class="md:col-span-4">
-          <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-white mb-4" data-i18n="nl_title">訂閱法規與開課快訊</h4>
-          <p class="text-xs text-slate-400 mb-3" data-i18n="nl_desc">第一時間掌握最新 IATA DGR 修訂與開課日期。</p>
-          <form onsubmit="handleNewsletter(event)" class="flex relative">
-            <input type="hidden" id="er-nl-ts" value="<?php echo esc_attr(time()); ?>" />
-            <input id="newsletter-hp" name="nl_website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;opacity:0;height:0;width:0;" />
-            <input id="newsletter-email" type="email" required data-i18n-placeholder="p_nl" placeholder="輸入您的 Email" class="flex-1 min-w-0 px-3 py-2.5 text-xs bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:border-sky-400 outline-none" />
-            <button type="submit" class="px-4 py-2.5 bg-[#005ea8] hover:bg-[#0070c9] text-white text-xs font-semibold shrink-0 transition-colors" data-i18n="nl_btn">訂閱</button>
-          </form>
-          <p id="newsletter-msg" class="hidden text-xs text-emerald-400 mt-2" data-i18n="nl_success">感謝訂閱！您將收到最新的危險品法規與課程通知。</p>
         </div>
       </div>
 

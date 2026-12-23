@@ -1153,8 +1153,9 @@ function er_handle_newsletter_subscribe() {
 
     wp_send_json_success(array('msg' => 'ok'));
 }
-add_action('wp_ajax_er_subscribe_newsletter', 'er_handle_newsletter_subscribe');
-add_action('wp_ajax_nopriv_er_subscribe_newsletter', 'er_handle_newsletter_subscribe');
+// 電子報訂閱端點已停用，避免機器人直接透過 admin-ajax.php 發送垃圾訂閱信
+// add_action('wp_ajax_er_subscribe_newsletter', 'er_handle_newsletter_subscribe');
+// add_action('wp_ajax_nopriv_er_subscribe_newsletter', 'er_handle_newsletter_subscribe');
 
 /**
  * 6. 內建 Zoho Mail / SMTP 寄信設定（免裝外掛，相容 WP 5.4.1，含一鍵寄送測試信）

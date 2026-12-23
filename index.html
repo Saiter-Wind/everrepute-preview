@@ -678,7 +678,7 @@
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
         <!-- Brand Column -->
-        <div class="md:col-span-4 space-y-4">
+        <div class="md:col-span-6 space-y-4">
           <div class="flex items-center gap-3.5">
             <img src="assets/goer-logo-white.png" alt="GoER Ever Repute Logo" class="h-10 w-auto object-contain" />
             <div class="border-l border-white/15 pl-3.5">
@@ -694,7 +694,7 @@
         </div>
 
         <!-- Quick Links -->
-        <div class="md:col-span-4">
+        <div class="md:col-span-6">
           <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-white mb-4" data-i18n="footer_links">快速連結</h4>
           <ul class="grid grid-cols-2 gap-y-2.5 gap-x-4 text-xs text-slate-400">
             <li><a href="#services" onclick="filterServices('packaging')" class="hover:text-white transition-colors" data-i18n="ql_1">UN 紙箱及包裝服務</a></li>
@@ -707,15 +707,6 @@
         </div>
 
         <!-- Newsletter -->
-        <div class="md:col-span-4">
-          <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-white mb-4" data-i18n="nl_title">訂閱法規與開課快訊</h4>
-          <p class="text-xs text-slate-400 mb-3" data-i18n="nl_desc">第一時間掌握最新 IATA DGR 修訂與開課日期。</p>
-          <form onsubmit="handleNewsletter(event)" class="flex">
-            <input id="newsletter-email" type="email" required data-i18n-placeholder="p_nl" placeholder="輸入您的 Email" class="flex-1 min-w-0 px-3 py-2.5 text-xs bg-slate-900 border border-slate-700 text-white placeholder-slate-500 focus:border-sky-400 outline-none" />
-            <button type="submit" class="px-4 py-2.5 bg-[#005ea8] hover:bg-[#0070c9] text-white text-xs font-semibold shrink-0 transition-colors" data-i18n="nl_btn">訂閱</button>
-          </form>
-          <p id="newsletter-msg" class="hidden text-xs text-emerald-400 mt-2" data-i18n="nl_success">感謝訂閱！您將收到最新的危險品法規與課程通知。</p>
-        </div>
       </div>
 
       <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
