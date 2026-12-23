@@ -466,12 +466,15 @@ $home_url   = home_url('/');
 
     function applyLanguage(lang) {
       currentLang = lang;
+      try { localStorage.setItem('er_lang', lang); } catch (e) {}
       const dict = i18n[lang];
       document.documentElement.lang = lang === 'en' ? 'en' : 'zh-Hant';
       document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (dict[k] !== undefined) el.textContent = dict[k]; });
       document.querySelectorAll('[data-i18n-html]').forEach(el => { const k = el.getAttribute('data-i18n-html'); if (dict[k] !== undefined) el.innerHTML = dict[k]; });
       document.querySelectorAll('[data-i18n-placeholder]').forEach(el => { const k = el.getAttribute('data-i18n-placeholder'); if (dict[k] !== undefined) el.setAttribute('placeholder', dict[k]); });
       document.querySelectorAll('[data-zh][data-en]').forEach(el => { el.textContent = el.getAttribute(lang === 'en' ? 'data-en' : 'data-zh'); });
+      document.querySelectorAll('.er-lang-zh').forEach(el => el.classList.toggle('hidden', lang === 'en'));
+      document.querySelectorAll('.er-lang-en').forEach(el => el.classList.toggle('hidden', lang !== 'en'));
 
       const btnZh = document.getElementById('btn-zh');
       const btnEn = document.getElementById('btn-en');
@@ -495,7 +498,11 @@ $home_url   = home_url('/');
       }
     });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
-    applyLanguage('zh');
+    (function(){
+      let saved = 'zh';
+      try { saved = localStorage.getItem('er_lang') || 'zh'; } catch (e) {}
+      applyLanguage(saved === 'en' ? 'en' : 'zh');
+    })();
   </script>
   <?php wp_footer(); ?>
 </body>

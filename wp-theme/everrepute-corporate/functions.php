@@ -297,14 +297,27 @@ add_action('add_meta_boxes', 'er_add_post_en_metabox');
 
 function er_render_post_en_metabox($post) {
     wp_nonce_field('er_post_en_nonce', 'er_post_en_nonce_field');
-    $t_en = get_post_meta($post->ID, '_er_post_title_en', true);
-    $e_en = get_post_meta($post->ID, '_er_post_excerpt_en', true);
-    $c_en = get_post_meta($post->ID, '_er_post_cat_en', true);
+    $t_en    = get_post_meta($post->ID, '_er_post_title_en', true);
+    $e_en    = get_post_meta($post->ID, '_er_post_excerpt_en', true);
+    $c_en    = get_post_meta($post->ID, '_er_post_cat_en', true);
+    $body_en = get_post_meta($post->ID, '_er_post_content_en', true);
     ?>
     <table class="form-table">
       <tr><th><label for="er_post_cat_en">英文分類標籤</label></th><td><input type="text" id="er_post_cat_en" name="er_post_cat_en" value="<?php echo esc_attr($c_en); ?>" class="regular-text" placeholder="e.g. Regulation / Certification / In-House" /></td></tr>
       <tr><th><label for="er_post_title_en">英文標題</label></th><td><input type="text" id="er_post_title_en" name="er_post_title_en" value="<?php echo esc_attr($t_en); ?>" class="large-text" /></td></tr>
       <tr><th><label for="er_post_excerpt_en">英文摘要</label></th><td><textarea id="er_post_excerpt_en" name="er_post_excerpt_en" rows="2" class="large-text"><?php echo esc_textarea($e_en); ?></textarea></td></tr>
+      <tr>
+        <th><label for="er_post_content_en">英文版內文<br /><span style="font-weight:normal;font-size:12px;color:#64748b;">（點進文章內頁切換 EN 時顯示）</span></label></th>
+        <td>
+          <?php
+          wp_editor($body_en, 'er_post_content_en', array(
+              'textarea_name' => 'er_post_content_en',
+              'textarea_rows' => 12,
+              'media_buttons' => true,
+          ));
+          ?>
+        </td>
+      </tr>
     </table>
     <?php
 }
@@ -316,11 +329,12 @@ function er_save_post_en_metabox($post_id) {
     if (isset($_POST['er_post_cat_en'])) update_post_meta($post_id, '_er_post_cat_en', sanitize_text_field(wp_unslash($_POST['er_post_cat_en'])));
     if (isset($_POST['er_post_title_en'])) update_post_meta($post_id, '_er_post_title_en', sanitize_text_field(wp_unslash($_POST['er_post_title_en'])));
     if (isset($_POST['er_post_excerpt_en'])) update_post_meta($post_id, '_er_post_excerpt_en', sanitize_textarea_field(wp_unslash($_POST['er_post_excerpt_en'])));
+    if (isset($_POST['er_post_content_en'])) update_post_meta($post_id, '_er_post_content_en', wp_kses_post(wp_unslash($_POST['er_post_content_en'])));
 }
 add_action('save_post_post', 'er_save_post_en_metabox');
 
 function er_seed_default_news_posts() {
-    if (get_option('er_news_seeded_v3')) return;
+    if (get_option('er_news_seeded_v4')) return;
 
     $cbta_html = '<h3><strong>2027 IATA CBTA DGR 課程</strong></h3>
 <p><strong>1. (7.1 &amp; 7.3) 課程梯次：</strong></p>
@@ -407,10 +421,110 @@ function er_seed_default_news_posts() {
   <strong>公司地址：</strong>乘譽國際有限公司｜桃園市蘆竹區南崁路一段83號12F-4
 </p>';
 
+    $cbta_html_en = '<h3><strong>2027 IATA CBTA DGR Training Courses</strong></h3>
+<p><strong>1. (7.1 &amp; 7.3) Course Schedule:</strong></p>
+<table style="width:100%;border-collapse:collapse;border:1px solid #cbd5e1;margin:12px 0;text-align:center;">
+  <thead>
+    <tr style="background:#f1f5f9;">
+      <th style="border:1px solid #cbd5e1;padding:8px;">Year / Month</th>
+      <th style="border:1px solid #cbd5e1;padding:8px;">Jan 2027</th>
+      <th style="border:1px solid #cbd5e1;padding:8px;background:#e0f2fe;">Feb 2027</th>
+      <th style="border:1px solid #cbd5e1;padding:8px;">Mar 2027</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border:1px solid #cbd5e1;padding:8px;font-weight:700;">Initial Course</td>
+      <td style="border:1px solid #cbd5e1;padding:8px;">Jan 4–8 <span style="color:#dc2626;font-weight:700;">(Full)</span></td>
+      <td style="border:1px solid #cbd5e1;padding:8px;background:#f0f9ff;">Feb 22–26</td>
+      <td style="border:1px solid #cbd5e1;padding:8px;">Mar 8–12</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #cbd5e1;padding:8px;font-weight:700;">Recurrent Course</td>
+      <td style="border:1px solid #cbd5e1;padding:8px;">Jan 18–20<br /><span style="color:#dc2626;font-size:12px;">*Eligible for certificates expiring by end of Mar</span></td>
+      <td style="border:1px solid #cbd5e1;padding:8px;background:#f0f9ff;">Feb 17–19<br /><span style="color:#dc2626;font-size:12px;">*Eligible for certificates expiring by end of Apr</span></td>
+      <td style="border:1px solid #cbd5e1;padding:8px;">Mar 3–5<br /><span style="color:#dc2626;font-size:12px;">*Eligible for certificates expiring by end of May</span></td>
+    </tr>
+  </tbody>
+</table>
+<p style="font-size:13px;color:#64748b;">*Schedule is subject to change with prior notice.</p>
+
+<p style="margin-top:20px;"><strong>2. Tuition Fees (Tax Included, NTD):</strong></p>
+<table style="width:100%;max-width:560px;border-collapse:collapse;border:1px solid #cbd5e1;margin:12px 0;text-align:center;">
+  <thead>
+    <tr style="background:#f1f5f9;">
+      <th colspan="2" style="border:1px solid #cbd5e1;padding:8px;">Group Discount (Per Person)</th>
+      <th style="border:1px solid #cbd5e1;padding:8px;color:#1d4ed8;">2+ Participants<br /><span style="font-size:12px;color:#334155;">Registration &amp; Payment Completed</span></th>
+    </tr>
+    <tr style="background:#f8fafc;">
+      <th style="border:1px solid #cbd5e1;padding:8px;">Course</th>
+      <th style="border:1px solid #cbd5e1;padding:8px;">Standard</th>
+      <th style="border:1px solid #cbd5e1;padding:8px;">Special Rate</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border:1px solid #cbd5e1;padding:8px;font-weight:700;">Initial Course</td>
+      <td style="border:1px solid #cbd5e1;padding:8px;">NT$14,000</td>
+      <td style="border:1px solid #cbd5e1;padding:8px;color:#1d4ed8;font-weight:700;">NT$13,500</td>
+    </tr>
+    <tr>
+      <td style="border:1px solid #cbd5e1;padding:8px;font-weight:700;">Recurrent Course</td>
+      <td style="border:1px solid #cbd5e1;padding:8px;">NT$9,000</td>
+      <td style="border:1px solid #cbd5e1;padding:8px;color:#1d4ed8;font-weight:700;">NT$8,500</td>
+    </tr>
+  </tbody>
+</table>
+<p style="font-size:13px;font-weight:600;">*Printed IATA DGR Manual: NT$11,500 / person; please contact us for e-DGR digital edition.</p>
+
+<p style="margin-top:20px;"><strong>3. Delivery Method:</strong></p>
+<ol style="padding-left:20px;margin:8px 0;line-height:1.8;">
+  <li>Online live instruction. Participants must prepare a laptop with stable internet, webcam, speakers, and microphone, and be comfortable using Microsoft Office.</li>
+  <li>Platform: <strong>Zoom</strong>.</li>
+  <li>Basic English reading proficiency is required to understand IATA regulations and course materials.</li>
+</ol>
+
+<p style="margin-top:20px;"><strong>4. Registration:</strong> Please register via Google Form (limited seats per session)</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;">
+  <a href="https://forms.gle/rnHw4rfrNdmUAQgJ8" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 20px;background:#005ea8;color:#ffffff;font-weight:700;text-decoration:none;border-radius:4px;">Initial Course Registration ↗</a>
+  <a href="https://forms.gle/oApy7AmZpXJ5ugry7" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 20px;background:#091a30;color:#ffffff;font-weight:700;text-decoration:none;border-radius:4px;">Recurrent Course Registration ↗</a>
+</div>
+<p style="color:#dc2626;font-size:13px;font-weight:600;">(For Recurrent Course applicants, please ensure your current DGR certificate is still valid at the time of the session!)</p>
+<p style="font-size:13px;color:#475569;">*Please complete remittance within one week of registration. Seats are reserved in order of payment confirmation.</p>
+
+<p style="margin-top:20px;"><strong>5. Bank Remittance Information:</strong></p>
+<div style="background:#f8fafc;border:1px solid #cbd5e1;padding:16px;margin:10px 0;line-height:1.8;">
+  <p style="margin:0;"><strong>Account Name:</strong> Ever Repute Corporation (乘譽國際有限公司)</p>
+  <p style="margin:0;"><strong>Bank:</strong> Bank of Taiwan (004), Nankan Branch (1230)</p>
+  <p style="margin:0;"><strong>Account No.:</strong> <span style="font-family:monospace;font-weight:700;font-size:15px;">123001028929</span></p>
+</div>
+<p style="font-size:13px;color:#475569;margin-bottom:4px;">*For online transfers, please include the participant’s full name in the remittance memo.</p>
+<p style="font-size:13px;color:#475569;">*After counter or ATM transfer, please email your full name &amp; last 5 digits of your account number to us.</p>
+<p style="margin-top:12px;line-height:1.8;">
+  <strong>Email:</strong> <a href="mailto:stacy@everrepute.com.tw">stacy@everrepute.com.tw</a> / <a href="mailto:training_er@everrepute.com.tw">training_er@everrepute.com.tw</a><br />
+  <strong>TEL:</strong> +886-3-321-2151 (Stacy)<br />
+  <strong>Address:</strong> Ever Repute Corporation | 12F-4, No. 83, Sec. 1, Nankan Rd., Luzhu Dist., Taoyuan City, Taiwan
+</p>';
+
     $en_map = array(
-        '鋰電池' => array('Regulation', 'Registration: 2027 Lithium Battery Rules & DGR Update', 'In-depth briefing on the 2027 IATA DGR amendments and updated lithium-ion / lithium-metal air transport requirements.'),
-        'CBTA'  => array('Certification', '2026–2027 IATA CBTA DGR Courses Now Open!', 'Structured under IATA’s Competency-Based Training and Assessment (CBTA) framework for shippers, packers, forwarders, and compliance teams.'),
-        '賴老師' => array('In-House', 'Corporate DG Workshops & Tailored In-House Training', 'Hands-on case studies and new-product SOP workshops customized around your company’s exact chemicals, batteries, or devices.'),
+        '鋰電池' => array(
+            'Regulation',
+            'Registration: 2027 Lithium Battery Rules & DGR Update',
+            'In-depth briefing on the 2027 IATA DGR amendments and updated lithium-ion / lithium-metal air transport requirements.',
+            '<p>In-depth briefing on the 2027 IATA Dangerous Goods Regulations (DGR) amendments and updated lithium-ion / lithium-metal battery air transport requirements, helping export enterprises prepare in advance.</p><p>Please click the inquiry button below to request the latest registration form and course brochure, or call us at <strong>+886-3-321-2151</strong>.</p>',
+        ),
+        'CBTA'  => array(
+            'Certification',
+            '2026–2027 IATA CBTA DGR Courses Now Open!',
+            'Structured under IATA’s Competency-Based Training and Assessment (CBTA) framework for shippers, packers, forwarders, and compliance teams.',
+            $cbta_html_en,
+        ),
+        '賴老師' => array(
+            'In-House',
+            'Corporate DG Workshops & Tailored In-House Training',
+            'Hands-on case studies and new-product SOP workshops customized around your company’s exact chemicals, batteries, or devices.',
+            '<p>Combining practical case studies with new-product shipping SOP development, we offer customized corporate in-house training tailored to your company’s specific chemicals, lithium batteries, or electronic vehicles.</p><p>Please contact us via the online inquiry form or our official LINE@ to schedule a session.</p>',
+        ),
     );
 
     $existing = get_posts(array('post_type' => 'post', 'post_status' => 'publish', 'posts_per_page' => 10));
@@ -425,6 +539,9 @@ function er_seed_default_news_posts() {
                         update_post_meta($ep->ID, '_er_post_title_en', $en[1]);
                         update_post_meta($ep->ID, '_er_post_excerpt_en', $en[2]);
                     }
+                    if (!get_post_meta($ep->ID, '_er_post_content_en', true)) {
+                        update_post_meta($ep->ID, '_er_post_content_en', $en[3]);
+                    }
                     if ($kw === 'CBTA' && strpos($ep->post_content, 'rnHw4rfrNdmUAQgJ8') === false) {
                         wp_update_post(array('ID' => $ep->ID, 'post_content' => $cbta_html));
                     }
@@ -433,7 +550,7 @@ function er_seed_default_news_posts() {
         }
     }
     if ($has_real) {
-        update_option('er_news_seeded_v3', 1);
+        update_option('er_news_seeded_v4', 1);
         return;
     }
 
@@ -488,10 +605,11 @@ function er_seed_default_news_posts() {
             update_post_meta($pid, '_er_post_cat_en', $item['en'][0]);
             update_post_meta($pid, '_er_post_title_en', $item['en'][1]);
             update_post_meta($pid, '_er_post_excerpt_en', $item['en'][2]);
+            update_post_meta($pid, '_er_post_content_en', $item['en'][3]);
         }
     }
 
-    update_option('er_news_seeded_v3', 1);
+    update_option('er_news_seeded_v4', 1);
 }
 add_action('init', 'er_seed_default_news_posts', 25);
 
