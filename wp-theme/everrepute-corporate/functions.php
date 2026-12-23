@@ -320,7 +320,7 @@ function er_save_post_en_metabox($post_id) {
 add_action('save_post_post', 'er_save_post_en_metabox');
 
 function er_seed_default_news_posts() {
-    if (get_option('er_news_seeded_v2')) return;
+    if (get_option('er_news_seeded_v3')) return;
 
     $cbta_html = '<h3><strong>2027 IATA CBTA DGR 課程</strong></h3>
 <p><strong>1. (7.1 &amp; 7.3) 課程梯次：</strong></p>
@@ -336,20 +336,21 @@ function er_seed_default_news_posts() {
   <tbody>
     <tr>
       <td style="border:1px solid #cbd5e1;padding:8px;font-weight:700;">初訓梯次</td>
-      <td style="border:1px solid #cbd5e1;padding:8px;">1/4~1/8 <span style="color:#dc2626;font-weight:700;">(額滿)</span><br />（線上教學）</td>
-      <td style="border:1px solid #cbd5e1;padding:8px;background:#f0f9ff;">2/22~2/26<br />（線上教學）</td>
-      <td style="border:1px solid #cbd5e1;padding:8px;">3/8~3/12<br />（線上教學）</td>
+      <td style="border:1px solid #cbd5e1;padding:8px;">1/4~1/8 <span style="color:#dc2626;font-weight:700;">(額滿)</span></td>
+      <td style="border:1px solid #cbd5e1;padding:8px;background:#f0f9ff;">2/22~2/26</td>
+      <td style="border:1px solid #cbd5e1;padding:8px;">3/8~3/12</td>
     </tr>
     <tr>
       <td style="border:1px solid #cbd5e1;padding:8px;font-weight:700;">複訓梯次</td>
-      <td style="border:1px solid #cbd5e1;padding:8px;">1/18~1/20<br />（線上教學）<br /><span style="color:#dc2626;font-size:12px;">*證書於 3 月底前到期者，均可報名</span></td>
-      <td style="border:1px solid #cbd5e1;padding:8px;background:#f0f9ff;">2/17~2/19<br />（線上教學）<br /><span style="color:#dc2626;font-size:12px;">*證書於 4 月底前到期者，均可報名</span></td>
-      <td style="border:1px solid #cbd5e1;padding:8px;">3/3~3/5<br />（線上教學）<br /><span style="color:#dc2626;font-size:12px;">*證書於 5 月底前到期者，均可報名</span></td>
+      <td style="border:1px solid #cbd5e1;padding:8px;">1/18~1/20<br /><span style="color:#dc2626;font-size:12px;">*證書於 3 月底前到期者，均可報名</span></td>
+      <td style="border:1px solid #cbd5e1;padding:8px;background:#f0f9ff;">2/17~2/19<br /><span style="color:#dc2626;font-size:12px;">*證書於 4 月底前到期者，均可報名</span></td>
+      <td style="border:1px solid #cbd5e1;padding:8px;">3/3~3/5<br /><span style="color:#dc2626;font-size:12px;">*證書於 5 月底前到期者，均可報名</span></td>
     </tr>
   </tbody>
 </table>
 <p style="font-size:13px;color:#64748b;">*班別若有調整會另行通知</p>
-<p><strong>2. 課程費用：（均為含稅價格）</strong></p>
+
+<p style="margin-top:20px;"><strong>2. 課程費用：（均為含稅價格）</strong></p>
 <table style="width:100%;max-width:560px;border-collapse:collapse;border:1px solid #cbd5e1;margin:12px 0;text-align:center;">
   <thead>
     <tr style="background:#f1f5f9;">
@@ -375,7 +376,36 @@ function er_seed_default_news_posts() {
     </tr>
   </tbody>
 </table>
-<p style="font-size:13px;font-weight:600;">*書本 DGR $11,500 / 人；電子版 e-DGR 請與我們聯繫。</p>';
+<p style="font-size:13px;font-weight:600;">*書本 DGR $11,500 / 人；電子版 e-DGR 請與我們聯繫。</p>
+
+<p style="margin-top:20px;"><strong>3. 授課方式：</strong></p>
+<ol style="padding-left:20px;margin:8px 0;line-height:1.8;">
+  <li>採線上教學，請學員務必自備筆記型電腦（具備網路連線、攝影鏡頭、音響及麥克風功能），並且能熟悉電腦軟體操作（ex: Microsoft Office）。</li>
+  <li>上課軟體平台：<strong>Zoom</strong>。</li>
+  <li>報名學員必須具備基礎英語閱讀能力，以理解法規及課程內容。</li>
+</ol>
+
+<p style="margin-top:20px;"><strong>4. 報名方式：</strong>請先於 Google 表單進行報名作業（各班人數有限名額）</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin:12px 0;">
+  <a href="https://forms.gle/rnHw4rfrNdmUAQgJ8" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 20px;background:#005ea8;color:#ffffff;font-weight:700;text-decoration:none;border-radius:4px;">初訓報名連結 ↗</a>
+  <a href="https://forms.gle/oApy7AmZpXJ5ugry7" target="_blank" rel="noopener noreferrer" style="display:inline-block;padding:10px 20px;background:#091a30;color:#ffffff;font-weight:700;text-decoration:none;border-radius:4px;">複訓報名連結 ↗</a>
+</div>
+<p style="color:#dc2626;font-size:13px;font-weight:600;">（報名複訓者，請確保您報名該班時 DGR 證書仍處於有效期限內！）</p>
+<p style="font-size:13px;color:#475569;">*報名完成後，請儘速於一周內完成匯款。最先完成匯款作業者，優先保留其該班次名額。</p>
+
+<p style="margin-top:20px;"><strong>5. 匯款資訊：</strong></p>
+<div style="background:#f8fafc;border:1px solid #cbd5e1;padding:16px;margin:10px 0;line-height:1.8;">
+  <p style="margin:0;"><strong>帳戶名稱：</strong>乘譽國際有限公司</p>
+  <p style="margin:0;"><strong>銀行：</strong>台灣銀行 (004)，南崁分行 (1230)</p>
+  <p style="margin:0;"><strong>帳號：</strong><span style="font-family:monospace;font-weight:700;font-size:15px;">123001028929</span></p>
+</div>
+<p style="font-size:13px;color:#475569;margin-bottom:4px;">*網銀匯款時請務必註記學員「中文全名」，以供我們查詢確認。</p>
+<p style="font-size:13px;color:#475569;">*臨櫃或 ATM 匯款完後，請 Email 告知我們：您的全名 &amp; 匯款帳號末 5 碼。</p>
+<p style="margin-top:12px;line-height:1.8;">
+  <strong>聯絡信箱：</strong><a href="mailto:stacy@everrepute.com.tw">stacy@everrepute.com.tw</a> ／ <a href="mailto:training_er@everrepute.com.tw">training_er@everrepute.com.tw</a><br />
+  <strong>聯絡電話：</strong>03-3212151 Stacy<br />
+  <strong>公司地址：</strong>乘譽國際有限公司｜桃園市蘆竹區南崁路一段83號12F-4
+</p>';
 
     $en_map = array(
         '鋰電池' => array('Regulation', 'Registration: 2027 Lithium Battery Rules & DGR Update', 'In-depth briefing on the 2027 IATA DGR amendments and updated lithium-ion / lithium-metal air transport requirements.'),
@@ -395,7 +425,7 @@ function er_seed_default_news_posts() {
                         update_post_meta($ep->ID, '_er_post_title_en', $en[1]);
                         update_post_meta($ep->ID, '_er_post_excerpt_en', $en[2]);
                     }
-                    if ($kw === 'CBTA' && strpos($ep->post_content, '<table') === false) {
+                    if ($kw === 'CBTA' && strpos($ep->post_content, 'rnHw4rfrNdmUAQgJ8') === false) {
                         wp_update_post(array('ID' => $ep->ID, 'post_content' => $cbta_html));
                     }
                 }
@@ -403,7 +433,7 @@ function er_seed_default_news_posts() {
         }
     }
     if ($has_real) {
-        update_option('er_news_seeded_v2', 1);
+        update_option('er_news_seeded_v3', 1);
         return;
     }
 
@@ -461,7 +491,7 @@ function er_seed_default_news_posts() {
         }
     }
 
-    update_option('er_news_seeded_v2', 1);
+    update_option('er_news_seeded_v3', 1);
 }
 add_action('init', 'er_seed_default_news_posts', 25);
 
