@@ -1301,3 +1301,94 @@ function er_render_smtp_settings_page() {
     <?php
 }
 
+/**
+ * 7. SEO 防 404 與內建 XML Sitemap（相容 WordPress 5.4.1，免裝外掛）
+ *    - 自動產生 /sitemap.xml（及 /wp-sitemap.xml、/sitemap_index.xml）
+ *    - 自動將舊官網 .html 及找不到的 404 頁面 301 永久轉址至新版對應區塊
+ */
+function er_serve_xml_sitemap() {
+    if (empty($_SERVER['REQUEST_URI'])) return;
+    $req_path = strtolower(trim((string)parse_url(wp_unslash($_SERVER['REQUEST_URI']), PHP_URL_PATH), '/'));
+    if (!in_array($req_path, array('sitemap.xml', 'wp-sitemap.xml', 'sitemap_index.xml'), true)) {
+        return;
+    }
+
+    $posts = get_posts(array(
+        'post_type'      => 'post',
+        'post_status'    => 'publish',
+        'posts_per_page' => 100,
+        'orderby'        => 'modified',
+        'order'          => 'DESC',
+    ));
+
+    $home_lastmod = !empty($posts) ? get_post_modified_time('c', true, $posts[0]) : gmdate('c');
+
+    status_header(200);
+    header('Content-Type: application/xml; charset=UTF-8');
+    header('X-Robots-Tag: noindex, follow');
+
+    echo '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+    echo '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+    echo "  <url>\n";
+    echo '    <loc>' . esc_url(home_url('/')) . "</loc>\n";
+    echo '    <lastmod>' . esc_html($home_lastmod) . "</lastmod>\n";
+    echo "    <changefreq>weekly</changefreq>\n";
+    echo "    <priority>1.0</priority>\n";
+    echo "  </url>\n";
+
+    foreach ($posts as $p) {
+        if ($p->post_title === 'Hello world!' || $p->post_title === '網站第一篇文章') {
+            continue;
+        }
+        echo "  <url>\n";
+        echo '    <loc>' . esc_url(get_permalink($p)) . "</loc>\n";
+        echo '    <lastmod>' . esc_html(get_post_modified_time('c', true, $p)) . "</lastmod>\n";
+        echo "    <changefreq>monthly</changefreq>\n";
+        echo "    <priority>0.8</priority>\n";
+        echo "  </url>\n";
+    }
+    echo "</urlset>\n";
+    exit;
+}
+add_action('init', 'er_serve_xml_sitemap', 1);
+
+function er_add_sitemap_to_robots($output, $public) {
+    if ($public && stripos($output, 'Sitemap:') === false) {
+        $output .= "\nSitemap: " . esc_url(home_url('/sitemap.xml')) . "\n";
+    }
+    return $output;
+}
+add_filter('robots_txt', 'er_add_sitemap_to_robots', 10, 2);
+
+function er_redirect_legacy_404() {
+    if (!is_404() || is_admin() || (function_exists('wp_doing_ajax') && wp_doing_ajax())) {
+        return;
+    }
+
+    $req_uri  = isset($_SERVER['REQUEST_URI']) ? (string)wp_unslash($_SERVER['REQUEST_URI']) : '';
+    $req_path = strtolower((string)parse_url($req_uri, PHP_URL_PATH));
+
+    // 靜態資源檔維持正常 404，避免圖片或樣式表誤轉址
+    if (preg_match('/\.(jpg|jpeg|png|gif|webp|svg|ico|css|js|map|woff|woff2|ttf|eot|pdf|zip|xml|txt)$/i', $req_path)) {
+        return;
+    }
+
+    $target = home_url('/');
+    if (preg_match('/contact/i', $req_path)) {
+        $target = home_url('/#contact');
+    } elseif (preg_match('/(service|product|pack|box|dgd|sds|lithium|label|imdg)/i', $req_path)) {
+        $target = home_url('/#services');
+    } elseif (preg_match('/(about|company|profile|history)/i', $req_path)) {
+        $target = home_url('/#about');
+    } elseif (preg_match('/(news|course|training|class|cbta|dgr|bulletin)/i', $req_path)) {
+        $target = home_url('/#news');
+    } elseif (preg_match('/solution/i', $req_path)) {
+        $target = home_url('/#solutions');
+    }
+
+    wp_redirect($target, 301);
+    exit;
+}
+add_action('template_redirect', 'er_redirect_legacy_404', 99);
+
+
